@@ -1,0 +1,17 @@
+{
+  "hash": "89405014",
+  "tarih": "2026-12-01T16:29:44.670Z",
+  "dosyalar": {
+    "patcher.js": "67352a2a48bd7aac24c1c1d473b28b928243a17e623a3c01364f54633f1192c8",
+    "preload.js": "30c89c9cb6e5e33576452fcae05c567df29bf32d4e0c1f6afd9966db1d709daa",
+    "renderer.js": "0c4d53ac2e7294e4adac1261f98f8bbbb1f9ef924e5e03941c19e916b6673f07",
+    "renderer.css": "c5c465b80de6fc45725561b049487bfccd8b128bc12e998acb6ee6499c975d14"
+  },
+  "degisiklikler": [
+    {
+      "hash": "89405014",
+      "author": "Turkcord",
+      "message": "Türkcord ilk sürüm"
+    }
+  ]
+}
