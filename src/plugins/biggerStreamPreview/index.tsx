@@ -67,7 +67,7 @@ export const addViewStreamContext: NavContextMenuPatchCallback = (children, { us
 
     const streamPreviewItem = (
         <Menu.MenuItem
-            label="View Stream Preview"
+            label="Yayın Önizlemesini Görüntüle"
             id="view-stream-preview"
             icon={ScreenshareIcon}
             leadingAccessory={{ type: "icon", icon: ScreenshareIcon }}
@@ -89,7 +89,7 @@ export const userContextPatch: NavContextMenuPatchCallback = (children, { user }
 
 export default definePlugin({
     name: "BiggerStreamPreview",
-    description: "This plugin allows you to enlarge stream previews",
+    description: "Bu eklenti yayın önizlemelerini büyütmeni sağlar",
     tags: ["Media", "Appearance"],
     authors: [Devs.phil],
     contextMenus: {

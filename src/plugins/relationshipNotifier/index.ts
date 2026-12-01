@@ -25,7 +25,7 @@ import { syncAndRunChecks, syncFriends, syncGroups, syncGuilds } from "./utils";
 
 export default definePlugin({
     name: "RelationshipNotifier",
-    description: "Notifies you when a friend, group chat, or server removes you.",
+    description: "Bir arkadaş, grup sohbeti veya sunucu seni çıkardığında bildirim gönderir.",
     tags: ["Friends", "Notifications"],
     authors: [Devs.nick],
     settings,

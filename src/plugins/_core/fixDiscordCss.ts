@@ -43,7 +43,7 @@ function handleNode(node: Node) {
 
 export default definePlugin({
     name: "FixDiscordCss",
-    description: "Fixes Discord's css lag",
+    description: "Discord'un CSS kaynaklı takılmalarını düzeltir",
     authors: [Devs.Ven],
     required: true,
 

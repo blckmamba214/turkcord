@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "FixCodeblockGap",
-    description: "Removes the gap between codeblocks and text below it",
+    description: "Kod blokları ile altlarındaki metin arasındaki boşluğu kaldırır",
     tags: ["Appearance"],
     authors: [Devs.Grzesiek11],
     patches: [

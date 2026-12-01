@@ -48,8 +48,8 @@ export async function putCloudSettings(manual?: boolean) {
         if (!res.ok) {
             logger.error(`Failed to sync up, API returned ${res.status}`);
             showNotification({
-                title: "Cloud Settings",
-                body: `Could not synchronize settings to cloud (API returned ${res.status}).`,
+                title: "Bulut Ayarları",
+                body: `Ayarlar buluta eşitlenemedi (API ${res.status} döndürdü).`,
                 color: "var(--red-360)"
             });
             return;
@@ -63,8 +63,8 @@ export async function putCloudSettings(manual?: boolean) {
 
         if (manual) {
             showNotification({
-                title: "Cloud Settings",
-                body: "Synchronized settings to the cloud!",
+                title: "Bulut Ayarları",
+                body: "Ayarlar buluta eşitlendi!",
                 noPersist: true,
             });
         }
@@ -73,8 +73,8 @@ export async function putCloudSettings(manual?: boolean) {
     } catch (e: any) {
         logger.error("Failed to sync up", e);
         showNotification({
-            title: "Cloud Settings",
-            body: `Could not synchronize settings to the cloud (${e.toString()}).`,
+            title: "Bulut Ayarları",
+            body: `Ayarlar buluta eşitlenemedi (${e.toString()}).`,
             color: "var(--red-360)"
         });
     }
@@ -97,8 +97,8 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
             logger.info("No settings on the cloud");
             if (shouldNotify)
                 showNotification({
-                    title: "Cloud Settings",
-                    body: "There are no settings in the cloud.",
+                    title: "Bulut Ayarları",
+                    body: "Bulutta kayıtlı ayar yok.",
                     noPersist: true
                 });
             return false;
@@ -108,8 +108,8 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
             logger.info("Settings up to date");
             if (shouldNotify)
                 showNotification({
-                    title: "Cloud Settings",
-                    body: "Your settings are up to date.",
+                    title: "Bulut Ayarları",
+                    body: "Ayarların güncel.",
                     noPersist: true
                 });
             return false;
@@ -118,8 +118,8 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
         if (!res.ok) {
             logger.error(`Failed to sync down, API returned ${res.status}`);
             showNotification({
-                title: "Cloud Settings",
-                body: `Could not synchronize settings from the cloud (API returned ${res.status}).`,
+                title: "Bulut Ayarları",
+                body: `Ayarlar buluttan eşitlenemedi (API ${res.status} döndürdü).`,
                 color: "var(--red-360)"
             });
             return false;
@@ -132,8 +132,8 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
         if (!force && written < localWritten) {
             if (shouldNotify)
                 showNotification({
-                    title: "Cloud Settings",
-                    body: "Your local settings are newer than the cloud ones.",
+                    title: "Bulut Ayarları",
+                    body: "Yerel ayarların buluttakilerden daha yeni.",
                     noPersist: true,
                 });
             return;
@@ -151,8 +151,8 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
         logger.info("Settings loaded from cloud successfully");
         if (shouldNotify)
             showNotification({
-                title: "Cloud Settings",
-                body: "Your settings have been updated! Click here to restart to fully apply changes!",
+                title: "Bulut Ayarları",
+                body: "Ayarların güncellendi! Değişiklikleri tam olarak uygulamak üzere yeniden başlatmak için buraya tıkla!",
                 color: "var(--green-360)",
                 onClick: IS_WEB ? () => location.reload() : relaunch,
                 noPersist: true
@@ -164,8 +164,8 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
     } catch (e: any) {
         logger.error("Failed to sync down", e);
         showNotification({
-            title: "Cloud Settings",
-            body: `Could not synchronize settings from the cloud (${e.toString()}).`,
+            title: "Bulut Ayarları",
+            body: `Ayarlar buluttan eşitlenemedi (${e.toString()}).`,
             color: "var(--red-360)"
         });
 
@@ -185,8 +185,8 @@ export async function deleteCloudSettings() {
         if (!res.ok) {
             logger.error(`Failed to delete, API returned ${res.status}`);
             showNotification({
-                title: "Cloud Settings",
-                body: `Could not delete settings (API returned ${res.status}).`,
+                title: "Bulut Ayarları",
+                body: `Ayarlar silinemedi (API ${res.status} döndürdü).`,
                 color: "var(--red-360)"
             });
             return;
@@ -194,15 +194,15 @@ export async function deleteCloudSettings() {
 
         logger.info("Settings deleted from cloud successfully");
         showNotification({
-            title: "Cloud Settings",
-            body: "Settings deleted from cloud!",
+            title: "Bulut Ayarları",
+            body: "Ayarlar buluttan silindi!",
             color: "var(--green-360)"
         });
     } catch (e: any) {
         logger.error("Failed to delete", e);
         showNotification({
-            title: "Cloud Settings",
-            body: `Could not delete settings (${e.toString()}).`,
+            title: "Bulut Ayarları",
+            body: `Ayarlar silinemedi (${e.toString()}).`,
             color: "var(--red-360)"
         });
     }
@@ -219,8 +219,8 @@ export async function eraseAllCloudData() {
     if (!res.ok) {
         logger.error(`Failed to erase data, API returned ${res.status}`);
         showNotification({
-            title: "Cloud Integrations",
-            body: `Could not erase all data (API returned ${res.status}), please contact support.`,
+            title: "Bulut Entegrasyonları",
+            body: `Tüm veriler silinemedi (API ${res.status} döndürdü), lütfen destek ekibiyle iletişime geç.`,
             color: "var(--red-360)"
         });
         return;
@@ -230,8 +230,8 @@ export async function eraseAllCloudData() {
     await deauthorizeCloud();
 
     showNotification({
-        title: "Cloud Integrations",
-        body: "Successfully erased all data.",
+        title: "Bulut Entegrasyonları",
+        body: "Tüm veriler başarıyla silindi.",
         color: "var(--green-360)"
     });
 }

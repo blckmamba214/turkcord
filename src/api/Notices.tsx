@@ -76,11 +76,11 @@ export function showNotice(messageOrNotice: ReactNode | NoticeOptions, buttonTex
         : buildLegacyNotice(messageOrNotice, buttonText!, onOkClick!);
 
     if (!isPrimitiveReactNode(notice.message))
-        messageOrNotice = <ErrorBoundary fallback={() => "Error Showing Notice"}>{notice.message}</ErrorBoundary>;
+        messageOrNotice = <ErrorBoundary fallback={() => "Bildirim gösterilirken hata oluştu"}>{notice.message}</ErrorBoundary>;
 
     const fullNotice: Notice = {
         id: crypto.randomUUID(),
-        buttonText: notice.buttonText || "Dismiss",
+        buttonText: notice.buttonText || "Kapat",
         ...notice,
         callback(event: MouseEvent<HTMLButtonElement>) {
             const dismiss = async () => {

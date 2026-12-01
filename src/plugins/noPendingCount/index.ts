@@ -24,19 +24,19 @@ import { MessageRequestStore } from "@webpack/common";
 const settings = definePluginSettings({
     hideFriendRequestsCount: {
         type: OptionType.BOOLEAN,
-        description: "Hide incoming friend requests count",
+        description: "Gelen arkadaşlık isteklerinin sayısını gizle",
         default: true,
         restartNeeded: true
     },
     hideMessageRequestsCount: {
         type: OptionType.BOOLEAN,
-        description: "Hide message requests count",
+        description: "Mesaj isteklerinin sayısını gizle",
         default: true,
         restartNeeded: true
     },
     hidePremiumOffersCount: {
         type: OptionType.BOOLEAN,
-        description: "Hide nitro offers count",
+        description: "Nitro tekliflerinin sayısını gizle",
         default: true,
         restartNeeded: true
     }
@@ -44,7 +44,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "NoPendingCount",
-    description: "Removes the ping count of incoming friend requests, message requests, and nitro offers.",
+    description: "Gelen arkadaşlık istekleri, mesaj istekleri ve Nitro tekliflerinin bildirim sayısını kaldırır.",
     tags: ["Notifications", "Appearance"],
     authors: [Devs.amia],
 

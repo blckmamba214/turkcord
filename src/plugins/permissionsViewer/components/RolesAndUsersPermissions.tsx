@@ -78,11 +78,11 @@ function RolesAndUsersPermissionsComponent({ permissions, guild, modalProps, hea
         <Modal
             {...modalProps}
             size="xl"
-            title={`${header} Permissions`}
+            title={`${header} — İzinler`}
         >
             {!selectedItem && (
                 <div className={cl("modal-no-perms")}>
-                    <Paragraph size="lg">No permissions to display!</Paragraph>
+                    <Paragraph size="lg">Gösterilecek izin yok!</Paragraph>
                 </div>
             )}
 
@@ -143,9 +143,9 @@ function RolesAndUsersPermissionsComponent({ permissions, guild, modalProps, hea
                                         <Paragraph size="md" className={cl("modal-list-item-text")}>
                                             {
                                                 permission.type === PermissionOverwriteType.ROLE
-                                                    ? role?.name ?? "Unknown Role"
+                                                    ? role?.name ?? "Bilinmeyen Rol"
                                                     : permission.type === PermissionOverwriteType.MEMBER
-                                                        ? (user != null && getUniqueUsername(user)) ?? "Unknown User"
+                                                        ? (user != null && getUniqueUsername(user)) ?? "Bilinmeyen Kullanıcı"
                                                         : (
                                                             <Flex gap="0.2em">
                                                                 @owner
@@ -223,7 +223,7 @@ function RoleContextMenu({ guild, roleId, onClose }: { guild: Guild; roleId: str
         <Menu.Menu
             navId={cl("role-context-menu")}
             onClose={ContextMenuApi.closeContextMenu}
-            aria-label="Role Options"
+            aria-label="Rol Seçenekleri"
         >
             {before}
 
@@ -267,7 +267,7 @@ function UserContextMenu({ userId }: { userId: string; }) {
         <Menu.Menu
             navId={cl("user-context-menu")}
             onClose={ContextMenuApi.closeContextMenu}
-            aria-label="User Options"
+            aria-label="Kullanıcı Seçenekleri"
         >
             <Menu.MenuItem
                 id={cl("copy-user-id")}

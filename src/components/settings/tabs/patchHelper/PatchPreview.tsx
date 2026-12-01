@@ -80,7 +80,7 @@ function previewReplacements(source: string, replacements: PatchReplacement[]) {
             );
 
             if (source === patchedSource) {
-                previews.push({ match, error: "Had no effect" });
+                previews.push({ match, error: "Hiçbir etkisi olmadı" });
             } else {
                 previews.push({
                     match,
@@ -99,11 +99,11 @@ function previewReplacements(source: string, replacements: PatchReplacement[]) {
 
 function Match({ match }: { match: string[]; }) {
     const [fullMatch, ...groups] = match;
-    const groupsCode = groups.map((value, index) => `Group ${index + 1}: ${value}`).join("\n");
+    const groupsCode = groups.map((value, index) => `Grup ${index + 1}: ${value}`).join("\n");
 
     return (
         <details className="vc-patch-helper-disclosure">
-            <summary>Match</summary>
+            <summary>Eşleşme</summary>
             <Flex flexDirection="column" gap={8}>
                 {fullMatch && <CodeBlock lang="js" content={fullMatch} />}
                 {groupsCode && <CodeBlock lang="yml" content={groupsCode} />}
@@ -125,25 +125,25 @@ export function PatchPreview({ target, replacements }: PatchPreviewProps) {
     return (
         <Flex flexDirection="column" gap={16}>
             <Flex alignItems="center" justifyContent="space-between" flexWrap="wrap" gap={8}>
-                <Heading tag="h4" style={{ userSelect: "text" }}>Module {moduleId}</Heading>
+                <Heading tag="h4" style={{ userSelect: "text" }}>Modül {moduleId}</Heading>
                 <Button onClick={compile}>
-                    {replacements.length > 1 ? "Compile all replacements" : "Compile"}
+                    {replacements.length > 1 ? "Tüm değişiklikleri derle" : "Derle"}
                 </Button>
             </Flex>
             {compileResult?.previews === previews && (
                 <Paragraph style={{ color: compileResult.error ? "var(--text-feedback-critical)" : "var(--status-positive)" }}>
-                    {compileResult.error ?? "Compiled successfully"}
+                    {compileResult.error ?? "Başarıyla derlendi"}
                 </Paragraph>
             )}
 
             {previews.map(({ match, diff, error }, index) => (
                 <Card key={index}>
                     <Flex flexDirection="column" gap={12}>
-                        <Heading>{replacements.length > 1 ? `Replacement ${index + 1}` : "Replacement preview"}</Heading>
+                        <Heading>{replacements.length > 1 ? `Değişiklik ${index + 1}` : "Değişiklik önizlemesi"}</Heading>
                         {diff && (
                             <>
                                 <CodeBlock className="vc-patch-helper-diff" lang="diff" content={diff.content} />
-                                {diff.truncated && <Paragraph>Diff preview truncated.</Paragraph>}
+                                {diff.truncated && <Paragraph>Fark önizlemesi kısaltıldı.</Paragraph>}
                             </>
                         )}
                         {match && <Match match={match} />}

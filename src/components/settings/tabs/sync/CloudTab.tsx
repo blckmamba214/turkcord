@@ -41,7 +41,7 @@ function validateUrl(url: string) {
         new URL(url);
         return true;
     } catch {
-        return "Invalid URL";
+        return "Geçersiz URL";
     }
 }
 
@@ -65,18 +65,18 @@ function CloudSetupSection() {
 
     return (
         <section>
-            <SectionHeading text="Cloud Integrations" />
+            <SectionHeading text="Bulut Entegrasyonları" />
 
             <Paragraph size="md" className={Margins.bottom20}>
-                Vencord comes with a cloud integration that adds goodies like settings sync across devices.
-                It <Link href="https://vencord.dev/cloud/privacy">respects your privacy</Link>, and
-                the <Link href="https://github.com/Vencord/Backend">source code</Link> is AGPL 3.0 licensed so you
-                can host it yourself.
+                Türkcord, cihazlar arası ayar eşitleme gibi güzellikler sunan bir bulut entegrasyonuyla (Vencord Cloud) birlikte gelir.
+                Bu hizmet <Link href="https://vencord.dev/cloud/privacy">gizliliğine saygı duyar</Link> ve{" "}
+                <Link href="https://github.com/Vencord/Backend">kaynak kodu</Link> AGPL 3.0 lisanslıdır; yani
+                istersen kendi sunucunda barındırabilirsin.
             </Paragraph>
             <FormSwitch
                 key="backend"
-                title="Enable Cloud Integrations"
-                description="This will request authorization if you have not yet set up cloud integrations."
+                title="Bulut Entegrasyonlarını Etkinleştir"
+                description="Bulut entegrasyonlarını henüz kurmadıysan bu işlem yetkilendirme isteyecektir."
                 value={cloud.authenticated}
                 onChange={v => {
                     if (v)
@@ -85,9 +85,9 @@ function CloudSetupSection() {
                         cloud.authenticated = v;
                 }}
             />
-            <Heading className={classes(Margins.top16, Margins.bottom8)}>Backend URL</Heading>
+            <Heading className={classes(Margins.top16, Margins.bottom8)}>Sunucu (Backend) URL'si</Heading>
             <Paragraph className={Margins.bottom8}>
-                Which backend to use when using cloud integrations.
+                Bulut entegrasyonları için hangi arka uç sunucusunun kullanılacağı.
             </Paragraph>
             <CheckedTextInput
                 key="backendUrl"
@@ -111,7 +111,7 @@ function CloudSetupSection() {
                     }}
                     Icon={RestartIcon}
                 >
-                    Reauthorise
+                    Yeniden Yetkilendir
                 </ButtonWithIcon>
             </Grid>
         </section>
@@ -125,12 +125,12 @@ function SettingsSyncSection() {
 
     return (
         <section>
-            <SectionHeading text="Settings Sync" />
+            <SectionHeading text="Ayar Eşitleme" />
             <Flex flexDirection="column" gap="1em">
                 <FormSwitch
                     key="cloud-sync"
-                    title="Enable Settings Sync"
-                    description="Save your Vencord settings to the cloud so you can easily keep them the same on all your devices"
+                    title="Ayar Eşitlemeyi Etkinleştir"
+                    description="Türkcord ayarlarını buluta kaydet; böylece tüm cihazlarında kolayca aynı ayarları kullanabilirsin"
                     value={cloud.settingsSync}
                     onChange={v => { cloud.settingsSync = v; }}
                     disabled={!cloud.authenticated}
@@ -139,29 +139,29 @@ function SettingsSyncSection() {
 
                 <div>
                     <Heading className={Margins.bottom8}>
-                        Sync Rules for This Device
+                        Bu Cihaz İçin Eşitleme Kuralları
                     </Heading>
                     <Paragraph className={Margins.bottom8}>
-                        This setting controls how settings move between <strong>this device</strong> and the cloud.
-                        You can let changes flow both ways, or choose one place to be the main source of truth.
+                        Bu ayar, ayarların <strong>bu cihaz</strong> ile bulut arasında nasıl aktarılacağını belirler.
+                        Değişikliklerin iki yönde de akmasına izin verebilir ya da tek bir yeri ana kaynak olarak seçebilirsin.
                     </Paragraph>
                     <Select
                         options={[
                             {
-                                label: "Two-way sync (changes go both directions)",
+                                label: "İki yönlü eşitleme (değişiklikler her iki yöne de gider)",
                                 value: "both",
                                 default: true,
                             },
                             {
-                                label: "This device is the source (upload only)",
+                                label: "Kaynak bu cihaz (yalnızca yükleme)",
                                 value: "push",
                             },
                             {
-                                label: "The cloud is the source (download only)",
+                                label: "Kaynak bulut (yalnızca indirme)",
                                 value: "pull",
                             },
                             {
-                                label: "Do not sync automatically (manual sync via buttons below only)",
+                                label: "Otomatik eşitleme yapma (yalnızca aşağıdaki butonlarla elle eşitleme)",
                                 value: "manual",
                             }
                         ]}
@@ -182,9 +182,9 @@ function SettingsSyncSection() {
                         onClick={() => putCloudSettings(true)}
                         Icon={CloudUploadIcon}
                     >
-                        Upload Settings
+                        Ayarları Yükle
                     </ButtonWithIcon>
-                    <Tooltip text="This will replace your current settings with the ones saved in the cloud. Be careful!">
+                    <Tooltip text="Bu işlem mevcut ayarlarını buluttaki kayıtlı ayarlarla değiştirir. Dikkatli ol!">
                         {({ onMouseLeave, onMouseEnter }) => (
                             <ButtonWithIcon
                                 variant="dangerPrimary"
@@ -194,7 +194,7 @@ function SettingsSyncSection() {
                                 onClick={() => getCloudSettings(true, true)}
                                 Icon={CloudDownloadIcon}
                             >
-                                Download Settings
+                                Ayarları İndir
                             </ButtonWithIcon>
                         )}
                     </Tooltip>
@@ -209,7 +209,7 @@ function ResetSection() {
 
     return (
         <section>
-            <SectionHeading text="Reset Cloud Data" />
+            <SectionHeading text="Bulut Verilerini Sıfırla" />
 
             <Grid columns={2} gap="1em">
                 <ButtonWithIcon
@@ -218,23 +218,23 @@ function ResetSection() {
                     onClick={() => deleteCloudSettings()}
                     Icon={DeleteIcon}
                 >
-                    Delete Settings from Cloud
+                    Ayarları Buluttan Sil
                 </ButtonWithIcon>
                 <ButtonWithIcon
                     variant="dangerPrimary"
                     disabled={!authenticated}
                     onClick={() =>
                         confirmAction({
-                            title: "Are you sure?",
-                            subtitle: "Once your data is erased, we cannot recover it. There's no going back!",
-                            confirmText: "Erase it!",
-                            cancelText: "Nevermind",
+                            title: "Emin misin?",
+                            subtitle: "Verilerin silindikten sonra geri getirilemez. Bunun geri dönüşü yok!",
+                            confirmText: "Sil gitsin!",
+                            cancelText: "Vazgeç",
                             onConfirm: eraseAllCloudData,
                         })
                     }
                     Icon={DeleteIcon}
                 >
-                    Delete your Cloud Account
+                    Bulut Hesabını Sil
                 </ButtonWithIcon>
             </Grid>
         </section>
@@ -255,4 +255,4 @@ function CloudTab() {
     );
 }
 
-export default wrapTab(CloudTab, "Cloud");
+export default wrapTab(CloudTab, "Bulut");

@@ -16,7 +16,7 @@ function saveAttachment(downloadURL: string) {
 
 export default definePlugin({
     name: "DirectFileDownload",
-    description: "Directly download files from Discord instead of opening them in the browser",
+    description: "Discord'daki dosyaları tarayıcıda açmak yerine doğrudan indirir",
     authors: [Devs.imnotplayinginreallife],
 
     patches: [

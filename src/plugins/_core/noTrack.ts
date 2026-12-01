@@ -26,13 +26,13 @@ import { Flux, FluxDispatcher } from "@webpack/common";
 const settings = definePluginSettings({
     disableAnalytics: {
         type: OptionType.BOOLEAN,
-        description: "Block Discord's tracking analytics",
+        description: "Discord'un izleme analitiğini engeller",
         default: true,
         restartNeeded: true
     },
     allowBadgeTracking: {
         type: OptionType.BOOLEAN,
-        description: "Still send the events needed for badges to track your progress (eg: hours played, hours streamed)",
+        description: "Rozetlerin ilerlemeni takip edebilmesi için gereken olayları yine de gönder (ör. oynanan saat, yayın yapılan saat)",
         default: true,
         restartNeeded: true,
         disabled() { return !this.store.disableAnalytics; }
@@ -44,7 +44,7 @@ const streamEvents = new Set(["media_session_joined", "video_stream_started", "v
 
 export default definePlugin({
     name: "NoTrack",
-    description: "Disable Discord's tracking (analytics/'science'), metrics and Sentry crash reporting",
+    description: "Discord'un izlemesini (analitik/'science'), metriklerini ve Sentry çökme raporlamasını devre dışı bırakır",
     authors: [Devs.Cyn, Devs.Ven, Devs.Nuckyz, Devs.Arrow, Devs.Cramber],
     required: true,
 

@@ -16,10 +16,10 @@ import { CosmeticType, getShopProduct } from "./shop";
 const cl = classNameFactory("vc-editUsers-");
 
 const cosmeticTypes = [
-    { key: "decoration", label: "Avatar Decoration", type: CosmeticType.AvatarDecoration },
-    { key: "profileEffect", label: "Profile Effect", type: CosmeticType.ProfileEffect },
-    { key: "nameplate", label: "Nameplate", type: CosmeticType.Nameplate },
-    { key: "profileFrame", label: "Profile Frame", type: CosmeticType.ProfileFrame },
+    { key: "decoration", label: "Avatar Dekorasyonu", type: CosmeticType.AvatarDecoration },
+    { key: "profileEffect", label: "Profil Efekti", type: CosmeticType.ProfileEffect },
+    { key: "nameplate", label: "İsim Plakası", type: CosmeticType.Nameplate },
+    { key: "profileFrame", label: "Profil Çerçevesi", type: CosmeticType.ProfileFrame },
 ] as const;
 
 type Cosmetic = typeof cosmeticTypes[number]["key"];
@@ -168,10 +168,10 @@ function OverrideRow({ title, value, src, onReset, busy }: {
             {src && <img src={src} className={cl("decorationPreview")} alt="" />}
             <div className={cl("cosmeticLabel")}>
                 <Span size="sm" weight="medium">{title}</Span>
-                <Paragraph size="sm" className={cl("description")}>{name || sku || "Discord default"}</Paragraph>
+                <Paragraph size="sm" className={cl("description")}>{name || sku || "Discord varsayılanı"}</Paragraph>
                 {name && <Paragraph size="xs" className={cl("description")}>SKU {sku}</Paragraph>}
             </div>
-            {value && <Button variant="secondary" disabled={busy} onClick={onReset}>Reset</Button>}
+            {value && <Button variant="secondary" disabled={busy} onClick={onReset}>Sıfırla</Button>}
         </div>
     );
 }
@@ -192,7 +192,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
         onError("");
         const sku = getShopSku(link.trim());
         if (!sku) {
-            onError("Paste a Discord Shop share link or enter a SKU ID.");
+            onError("Bir Discord Mağaza paylaşım bağlantısı yapıştır veya bir SKU ID'si gir.");
             return;
         }
 
@@ -200,7 +200,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
         try {
             const product = await getShopProduct(sku);
             if (!product) {
-                onError("Could not load that shop item.");
+                onError("Bu mağaza ürünü yüklenemedi.");
                 return;
             }
 
@@ -224,13 +224,13 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
             }
 
             if (!applied) {
-                onError("That shop item has no supported cosmetics.");
+                onError("Bu mağaza ürününde desteklenen bir kozmetik yok.");
                 return;
             }
             setLink("");
         } catch (error) {
             logger.error("Could not load shop item", error);
-            onError("Could not load that shop item.");
+            onError("Bu mağaza ürünü yüklenemedi.");
         } finally {
             onBusy(false);
         }
@@ -240,7 +240,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
         onError("");
         const id = userId.trim();
         if (!snowflake.test(id)) {
-            onError("Enter a Discord user ID.");
+            onError("Bir Discord kullanıcı ID'si gir.");
             return;
         }
 
@@ -248,7 +248,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
         try {
             const cosmetics = await getProfileCosmetics(id);
             if (!Object.keys(cosmetics).length) {
-                onError("That user has no equipped cosmetics to copy.");
+                onError("Bu kullanıcının kopyalanacak kuşanılmış bir kozmetiği yok.");
                 return;
             }
 
@@ -261,7 +261,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
             setUserId("");
         } catch (error) {
             logger.error("Could not copy profile cosmetics", error);
-            onError("Could not load that user's profile.");
+            onError("Bu kullanıcının profili yüklenemedi.");
         } finally {
             onBusy(false);
         }
@@ -270,7 +270,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
     return (
         <>
             <section className={cl("section")}>
-                <Heading>Cosmetic Overrides</Heading>
+                <Heading>Özel Kozmetikler</Heading>
                 <Card className={cl("cosmeticList")} defaultPadding={false}>
                     {cosmeticTypes.map(({ key, label }) => (
                         <OverrideRow
@@ -286,19 +286,19 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
             </section>
 
             <section className={cl("section")}>
-                <Heading>Add From the Shop</Heading>
+                <Heading>Mağazadan Ekle</Heading>
                 <Paragraph size="sm" className={cl("description")}>
-                    Use Share on a shop item to copy its link, or enter its SKU ID.
+                    Bağlantısını kopyalamak için bir mağaza ürününde Paylaş'ı kullan veya ürünün SKU ID'sini gir.
                 </Paragraph>
                 <div className={cl("inputRow")}>
                     <TextInput
-                        aria-label="Shop link or SKU ID"
-                        placeholder="Shop link or SKU ID"
+                        aria-label="Mağaza bağlantısı veya SKU ID'si"
+                        placeholder="Mağaza bağlantısı veya SKU ID'si"
                         value={link}
                         onChange={setLink}
                         disabled={busy}
                     />
-                    <Button variant="secondary" disabled={busy || !link.trim()} onClick={addShopItem}>Apply Item</Button>
+                    <Button variant="secondary" disabled={busy || !link.trim()} onClick={addShopItem}>Ürünü Uygula</Button>
                 </div>
                 <Button
                     className={cl("shopButton")}
@@ -306,24 +306,24 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
                     disabled={busy}
                     onClick={onOpenShop}
                 >
-                    Save and Open Shop
+                    Kaydet ve Mağazayı Aç
                 </Button>
             </section>
 
             <section className={cl("section")}>
-                <Heading>Copy From a User</Heading>
+                <Heading>Bir Kullanıcıdan Kopyala</Heading>
                 <Paragraph size="sm" className={cl("description")}>
-                    Copy someone's cosmetics. Will prefer decorations from the currently selected server's profile if available.
+                    Birinin kozmetiklerini kopyala. Varsa, şu an seçili sunucudaki profilin dekorasyonları tercih edilir.
                 </Paragraph>
                 <div className={cl("inputRow")}>
                     <TextInput
-                        aria-label="User ID"
-                        placeholder="User ID"
+                        aria-label="Kullanıcı ID'si"
+                        placeholder="Kullanıcı ID'si"
                         value={userId}
                         onChange={setUserId}
                         disabled={busy}
                     />
-                    <Button variant="secondary" disabled={busy || !userId.trim()} onClick={copyProfile}>Copy Cosmetics</Button>
+                    <Button variant="secondary" disabled={busy || !userId.trim()} onClick={copyProfile}>Kozmetikleri Kopyala</Button>
                 </div>
             </section>
         </>

@@ -98,33 +98,43 @@ function cleanMessage(msg: Message) {
     return msg;
 }
 
+const typeLabels: Record<string, string> = {
+    Guild: "Sunucu",
+    Role: "Rol",
+    User: "Kullanıcı",
+    Channel: "Kanal",
+    Message: "Mesaj",
+    Profile: "Profil"
+};
+
 function openViewRawModal(data: object, type: string, msgContent?: string) {
     const json = JSON.stringify(sortObject(data), null, 4);
+    const typeLabel = typeLabels[type] ?? type;
 
     openModal(props => (
         <ErrorBoundary>
             <Modal
                 {...props}
-                title={`Raw ${type} Data`}
+                title={`Ham ${typeLabel} Verisi`}
                 size="xl"
                 actions={[
                     {
-                        text: `Copy ${type} Data`,
+                        text: `${typeLabel} Verisini Kopyala`,
                         variant: "secondary",
-                        onClick: () => copyWithToast(json, `${type} data copied to clipboard!`)
+                        onClick: () => copyWithToast(json, `${typeLabel} verisi panoya kopyalandı!`)
                     },
                     msgContent && {
-                        text: "Copy Raw Content",
+                        text: "Ham İçeriği Kopyala",
                         variant: "secondary",
-                        onClick: () => copyWithToast(msgContent, "Content copied to clipboard!")
+                        onClick: () => copyWithToast(msgContent, "İçerik panoya kopyalandı!")
                     }
                 ].filter(isTruthy)}
             >
                 {!!msgContent && (
                     <>
-                        <Heading className={Margins.bottom8}>Message Content</Heading>
+                        <Heading className={Margins.bottom8}>Mesaj İçeriği</Heading>
                         <CodeBlock className="vc-viewRaw-codeBlock" content={msgContent} lang="" />
-                        <Heading className={classes(Margins.top16, Margins.bottom8)}>Message Data</Heading>
+                        <Heading className={classes(Margins.top16, Margins.bottom8)}>Mesaj Verisi</Heading>
                     </>
                 )}
                 <CodeBlock className="vc-viewRaw-codeBlock" content={json} lang="json" />
@@ -137,31 +147,31 @@ const openViewRawModalMessage = (msg: Message) => openViewRawModal(cleanMessage(
 
 const copyMessage = (msg: Message) => {
     const message = msg.messageSnapshots?.[0]?.message ?? msg;
-    if (!message.content) return showToast({ text: "Can't copy empty message.", variant: "critical" });
+    if (!message.content) return showToast({ text: "Boş mesaj kopyalanamaz.", variant: "critical" });
     copyWithToast(message.content);
 };
 
 const settings = definePluginSettings({
     clickMethod: {
-        description: "Change the button to view the raw content/data of any message.",
+        description: "Bir mesajın ham içeriğini/verisini görüntüleme tuşunu değiştir.",
         type: OptionType.SELECT,
         options: [
-            { label: "Left Click to view the raw content.", value: "Left", default: true },
-            { label: "Right click to view the raw content.", value: "Right" }
+            { label: "Ham içeriği görüntülemek için sol tık.", value: "Left", default: true },
+            { label: "Ham içeriği görüntülemek için sağ tık.", value: "Right" }
         ]
     },
     messageContextMenu: {
-        description: "Show in message context menu",
+        description: "Mesaj sağ tık menüsünde göster",
         type: OptionType.BOOLEAN,
         default: false
     },
     sortKeys: {
-        description: "Alphabetically sort the keys of the raw data.",
+        description: "Ham verinin anahtarlarını alfabetik olarak sırala.",
         type: OptionType.BOOLEAN,
         default: true
     },
     stripSensitiveData: {
-        description: "Remove sensitive data from the raw data, such as your email and phone number.",
+        description: "E-posta ve telefon numaran gibi hassas verileri ham veriden çıkar.",
         type: OptionType.BOOLEAN,
         default: true
     }
@@ -188,7 +198,7 @@ function MakeContextCallback(name: "Guild" | "Role" | "User" | "Channel" | "Mess
         (devContainer ?? children).splice(-1, 0,
             <Menu.MenuItem
                 id={id}
-                label="View Raw"
+                label="Ham Veriyi Görüntüle"
                 action={action}
                 icon={CopyRawIcon}
                 leadingAccessory={{ type: "icon", icon: CopyRawIcon }}
@@ -207,7 +217,7 @@ const devContextCallback: NavContextMenuPatchCallback = (children, { id }: { id:
     children.push(
         <Menu.MenuItem
             id={"vc-view-role-raw"}
-            label="View Raw"
+            label="Ham Veriyi Görüntüle"
             action={() => openViewRawModal(role, "Role")}
             icon={CopyRawIcon}
             leadingAccessory={{ type: "icon", icon: CopyRawIcon }}
@@ -217,7 +227,7 @@ const devContextCallback: NavContextMenuPatchCallback = (children, { id }: { id:
 
 export default definePlugin({
     name: "ViewRaw",
-    description: "Copy and view the raw content/data of any message, channel or guild",
+    description: "Herhangi bir mesajın, kanalın veya sunucunun ham içeriğini/verisini kopyala ve görüntüle",
     tags: ["Chat", "Developers"],
     authors: [Devs.KingFish, Devs.Ven, Devs.rad, Devs.ImLvna],
     settings,
@@ -256,8 +266,8 @@ export default definePlugin({
             };
 
             const label = settings.store.clickMethod === "Right"
-                ? "Copy Raw (Left Click) / View Raw (Right Click)"
-                : "View Raw (Left Click) / Copy Raw (Right Click)";
+                ? "Ham İçeriği Kopyala (Sol Tık) / Ham Veriyi Görüntüle (Sağ Tık)"
+                : "Ham Veriyi Görüntüle (Sol Tık) / Ham İçeriği Kopyala (Sağ Tık)";
 
             return {
                 label,

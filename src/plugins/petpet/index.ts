@@ -60,7 +60,7 @@ async function resolveImage(options: CommandArgument[], ctx: CommandContext, noS
                 if (upload) {
                     if (!upload.isImage) {
                         UploadManager.clearAll(ctx.channel.id, DraftType.SlashCommand);
-                        throw "Upload is not an image";
+                        throw "Yüklenen dosya bir görsel değil";
                     }
                     return upload.item.file;
                 }
@@ -74,7 +74,7 @@ async function resolveImage(options: CommandArgument[], ctx: CommandContext, noS
                 } catch (err) {
                     console.error("[petpet] Failed to fetch user\n", err);
                     UploadManager.clearAll(ctx.channel.id, DraftType.SlashCommand);
-                    throw "Failed to fetch user. Check the console for more info.";
+                    throw "Kullanıcı alınamadı. Daha fazla bilgi için konsola bak.";
                 }
         }
     }
@@ -107,43 +107,43 @@ function applyPaletteTransparent(data: Uint8Array | Uint8ClampedArray, palette: 
 
 export default definePlugin({
     name: "petpet",
-    description: "Adds a /petpet slash command to create headpet gifs from any image",
+    description: "Herhangi bir görselden kafa okşama GIF'leri oluşturmak için /petpet slash komutunu ekler",
     tags: ["Fun", "Commands"],
     authors: [Devs.Ven, Devs.u32],
     commands: [
         {
             inputType: ApplicationCommandInputType.BUILT_IN,
             name: "petpet",
-            description: "Create a petpet gif. You can only specify one of the image options",
+            description: "Bir petpet GIF'i oluştur. Görsel seçeneklerinden yalnızca birini belirtebilirsin",
             options: [
                 {
                     name: "delay",
-                    description: "The delay between each frame in ms. Rounded to nearest 10ms. Defaults to the minimum value of 20.",
+                    description: "Kareler arasındaki ms cinsinden gecikme. En yakın 10 ms'ye yuvarlanır. Varsayılan, en düşük değer olan 20'dir.",
                     type: ApplicationCommandOptionType.INTEGER
                 },
                 {
                     name: "resolution",
-                    description: "Resolution for the gif. Defaults to 120. If you enter an insane number and it freezes Discord that's your fault.",
+                    description: "GIF'in çözünürlüğü. Varsayılan 120'dir. Uçuk bir sayı girip Discord'u dondurursan suç sende.",
                     type: ApplicationCommandOptionType.INTEGER
                 },
                 {
                     name: "image",
-                    description: "Image attachment to use",
+                    description: "Kullanılacak görsel eki",
                     type: ApplicationCommandOptionType.ATTACHMENT
                 },
                 {
                     name: "url",
-                    description: "URL to fetch image from",
+                    description: "Görselin alınacağı URL",
                     type: ApplicationCommandOptionType.STRING
                 },
                 {
                     name: "user",
-                    description: "User whose avatar to use as image",
+                    description: "Avatarı görsel olarak kullanılacak kullanıcı",
                     type: ApplicationCommandOptionType.USER
                 },
                 {
                     name: "no-server-pfp",
-                    description: "Use the normal avatar instead of the server specific one when using the 'user' option",
+                    description: "'user' seçeneğini kullanırken sunucuya özel avatar yerine normal avatarı kullan",
                     type: ApplicationCommandOptionType.BOOLEAN
                 }
             ],
@@ -153,7 +153,7 @@ export default definePlugin({
                 const noServerPfp = findOption(opts, "no-server-pfp", false);
                 try {
                     var url = await resolveImage(opts, cmdCtx, noServerPfp);
-                    if (!url) throw "No Image specified!";
+                    if (!url) throw "Görsel belirtilmedi!";
                 } catch (err) {
                     UploadManager.clearAll(cmdCtx.channel.id, DraftType.SlashCommand);
                     sendBotMessage(cmdCtx.channel.id, {
@@ -166,7 +166,7 @@ export default definePlugin({
 
                 const delay = findOption(opts, "delay", DEFAULT_DELAY);
                 // Frame delays < 20ms don't function correctly on chromium and firefox
-                if (delay < 20) return sendBotMessage(cmdCtx.channel.id, { content: "Delay must be at least 20." });
+                if (delay < 20) return sendBotMessage(cmdCtx.channel.id, { content: "Gecikme en az 20 olmalı." });
 
                 const resolution = findOption(opts, "resolution", DEFAULT_RESOLUTION);
 

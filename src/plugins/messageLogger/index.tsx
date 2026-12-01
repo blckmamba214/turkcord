@@ -57,66 +57,66 @@ const MessageClasses = findCssClassesLazy("edited", "communicationDisabled", "is
 const settings = definePluginSettings({
     deleteStyle: {
         type: OptionType.SELECT,
-        description: "The style of deleted messages",
+        description: "Silinen mesajların stili",
         default: "text",
         options: [
-            { label: "Red text", value: "text", default: true },
-            { label: "Red overlay", value: "overlay" }
+            { label: "Kırmızı metin", value: "text", default: true },
+            { label: "Kırmızı kaplama", value: "overlay" }
         ],
         onChange: () => addDeleteStyle()
     },
     logDeletes: {
         type: OptionType.BOOLEAN,
-        description: "Whether to log deleted messages",
+        description: "Silinen mesajları kaydet",
         default: true,
     },
     collapseDeleted: {
         type: OptionType.BOOLEAN,
-        description: "Whether to collapse deleted messages, similar to blocked messages",
+        description: "Silinen mesajları, engellenen mesajlara benzer şekilde daralt",
         default: false,
         restartNeeded: true,
     },
     logEdits: {
         type: OptionType.BOOLEAN,
-        description: "Whether to log edited messages",
+        description: "Düzenlenen mesajları kaydet",
         default: true,
     },
     logDeletedAttachments: {
         type: OptionType.BOOLEAN,
-        description: "Whether to log deleted attachments",
+        description: "Silinen ekleri kaydet",
         default: true,
         restartNeeded: true,
     },
     inlineEdits: {
         type: OptionType.BOOLEAN,
-        description: "Whether to display edit history as part of message content",
+        description: "Düzenleme geçmişini mesaj içeriğinin bir parçası olarak göster",
         default: true
     },
     ignoreBots: {
         type: OptionType.BOOLEAN,
-        description: "Whether to ignore messages by bots",
+        description: "Botların mesajlarını yok say",
         default: true
     },
     ignoreSelf: {
         type: OptionType.BOOLEAN,
-        description: "Whether to ignore messages by yourself",
+        description: "Kendi mesajlarını yok say",
         default: false
     },
     ignoreUsers: {
         type: OptionType.STRING,
-        description: "Comma-separated list of user IDs to ignore",
+        description: "Yok sayılacak kullanıcı ID'lerinin virgülle ayrılmış listesi",
         default: "",
         multiline: true
     },
     ignoreChannels: {
         type: OptionType.STRING,
-        description: "Comma-separated list of channel IDs to ignore",
+        description: "Yok sayılacak kanal ID'lerinin virgülle ayrılmış listesi",
         default: "",
         multiline: true
     },
     ignoreGuilds: {
         type: OptionType.STRING,
-        description: "Comma-separated list of guild IDs to ignore",
+        description: "Yok sayılacak sunucu ID'lerinin virgülle ayrılmış listesi",
         default: "",
         multiline: true
     },
@@ -204,7 +204,7 @@ const patchMessageContextMenu: NavContextMenuPatchCallback = (children, { messag
             <Menu.MenuItem
                 id={TOGGLE_DELETE_STYLE_ID}
                 key={TOGGLE_DELETE_STYLE_ID}
-                label="Toggle Deleted Highlight"
+                label="Silinmiş Vurgusunu Aç/Kapat"
                 leadingAccessory={{ type: "icon", icon: EyeIcon }}
                 action={() => domElement.classList.toggle("messagelogger-deleted")}
             />
@@ -215,7 +215,7 @@ const patchMessageContextMenu: NavContextMenuPatchCallback = (children, { messag
         <Menu.MenuItem
             id={REMOVE_HISTORY_ID}
             key={REMOVE_HISTORY_ID}
-            label="Clear Message History"
+            label="Mesaj Geçmişini Temizle"
             leadingAccessory={{ type: "icon", icon: HistoryIcon }}
             color="danger"
             action={() => {
@@ -233,7 +233,7 @@ const patchChannelContextMenu: NavContextMenuPatchCallback = (children, { channe
     group.push(
         <Menu.MenuItem
             id="vc-ml-clear-channel"
-            label="Clear Message Log"
+            label="Mesaj Kaydını Temizle"
             color="danger"
             action={() => {
                 messages.forEach(msg => {
@@ -258,7 +258,7 @@ export function parseEditContent(content: string, message: Message) {
 
 export default definePlugin({
     name: "MessageLogger",
-    description: "Temporarily logs deleted and edited messages.",
+    description: "Silinen ve düzenlenen mesajları geçici olarak kaydeder.",
     tags: ["Chat", "Utility"],
     authors: [Devs.rushii, Devs.Ven, Devs.AutumnVN, Devs.Nickyux, Devs.Kyuuhachi, Devs.sadan, Devs.f3tch],
     dependencies: ["MessageUpdaterAPI"],
@@ -284,7 +284,7 @@ export default definePlugin({
                 return null;
 
             return {
-                label: "Clear history",
+                label: "Geçmişi temizle",
                 icon: HistoryIcon,
                 onClick: () => {
                     const latest = MessageStore.getMessage(message.channel_id, message.id) as MLMessage | undefined;
@@ -437,20 +437,20 @@ export default definePlugin({
             6,
             "count",
             {
-                "=0": ["No deleted messages"],
+                "=0": ["Silinmiş mesaj yok"],
                 one: [
                     [
                         1,
                         "count"
                     ],
-                    " deleted message"
+                    " silinmiş mesaj"
                 ],
                 other: [
                     [
                         1,
                         "count"
                     ],
-                    " deleted messages"
+                    " silinmiş mesaj"
                 ]
             },
             0,

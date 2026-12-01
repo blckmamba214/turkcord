@@ -28,22 +28,22 @@ const settings = definePluginSettings({
     showIcon: {
         type: OptionType.BOOLEAN,
         default: false,
-        description: "Show an icon for toggling the plugin",
+        description: "Eklentiyi açıp kapatmak için bir simge göster",
         restartNeeded: true,
     },
     contextMenu: {
         type: OptionType.BOOLEAN,
-        description: "Add option to toggle the functionality in the chat input context menu",
+        description: "Sohbet giriş kutusunun sağ tık menüsüne özelliği açıp kapatma seçeneği ekle",
         default: true
     },
     isEnabled: {
         type: OptionType.BOOLEAN,
-        description: "Toggle functionality",
+        description: "Özelliği aç/kapat",
         default: true,
     },
     showTypingIn: {
         type: OptionType.STRING,
-        description: "Comma-separated list of channel IDs to always show typing in",
+        description: "Yazıyor göstergesinin her zaman gösterileceği kanal ID'lerinin virgülle ayrılmış listesi",
         default: ""
     },
 });
@@ -83,7 +83,7 @@ const SilentTypingToggle: ChatBarButtonFactory = ({ isMainChat }) => {
 
     return (
         <ChatBarButton
-            tooltip={isEnabled ? "Disable Silent Typing" : "Enable Silent Typing"}
+            tooltip={isEnabled ? "Sessiz Yazmayı Devre Dışı Bırak" : "Sessiz Yazmayı Etkinleştir"}
             onClick={toggle}
         >
             {isEnabled ? <SilentTypingEnabledIcon /> : <SilentTypingIcon />}
@@ -105,7 +105,7 @@ const ChatBarContextCheckbox: NavContextMenuPatchCallback = children => {
     group.splice(idx + 1, 0,
         <Menu.MenuCheckboxItem
             id="vc-silent-typing"
-            label="Enable Silent Typing"
+            label="Sessiz Yazmayı Etkinleştir"
             checked={isEnabled}
             action={() => settings.store.isEnabled = !settings.store.isEnabled}
         />
@@ -116,7 +116,7 @@ const ChatBarContextCheckbox: NavContextMenuPatchCallback = children => {
 export default definePlugin({
     name: "SilentTyping",
     authors: [Devs.Ven, Devs.Rini, Devs.ImBanana],
-    description: "Hide that you are typing",
+    description: "Yazıyor olduğunu gizler",
     tags: ["Chat", "Privacy"],
     settings,
 
@@ -136,12 +136,12 @@ export default definePlugin({
 
     commands: [{
         name: "silenttype",
-        description: "Toggle whether you're hiding that you're typing or not.",
+        description: "Yazıyor olduğunu gizlemeyi açar/kapatır.",
         inputType: ApplicationCommandInputType.BUILT_IN,
         options: [
             {
                 name: "value",
-                description: "Whether to hide or not that you're typing (default is toggle)",
+                description: "Yazıyor olduğun gizlensin mi (varsayılan: aç/kapat)",
                 required: false,
                 type: ApplicationCommandOptionType.BOOLEAN,
             },
@@ -149,7 +149,7 @@ export default definePlugin({
         execute: async (args, ctx) => {
             settings.store.isEnabled = !!findOption(args, "value", !settings.store.isEnabled);
             sendBotMessage(ctx.channel.id, {
-                content: settings.store.isEnabled ? "Silent typing enabled!" : "Silent typing disabled!",
+                content: settings.store.isEnabled ? "Sessiz yazma etkinleştirildi!" : "Sessiz yazma devre dışı bırakıldı!",
             });
         },
     }],

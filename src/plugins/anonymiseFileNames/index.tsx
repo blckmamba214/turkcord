@@ -37,27 +37,27 @@ const tarExtMatcher = /\.tar\.\w+$/;
 
 const settings = definePluginSettings({
     anonymiseByDefault: {
-        description: "Whether to anonymise file names by default",
+        description: "Dosya adları varsayılan olarak anonimleştirilsin mi",
         type: OptionType.BOOLEAN,
         default: true,
     },
     method: {
-        description: "Anonymising method",
+        description: "Anonimleştirme yöntemi",
         type: OptionType.SELECT,
         options: [
-            { label: "Random Characters", value: Methods.Random, default: true },
-            { label: "Consistent", value: Methods.Consistent },
-            { label: "Timestamp", value: Methods.Timestamp },
+            { label: "Rastgele Karakterler", value: Methods.Random, default: true },
+            { label: "Sabit Ad", value: Methods.Consistent },
+            { label: "Zaman Damgası", value: Methods.Timestamp },
         ],
     },
     randomisedLength: {
-        description: "Random characters length",
+        description: "Rastgele karakter uzunluğu",
         type: OptionType.NUMBER,
         default: 7,
         min: 1
     },
     consistent: {
-        description: "Consistent filename",
+        description: "Sabit dosya adı",
         type: OptionType.STRING,
         default: "image"
     },
@@ -73,7 +73,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "AnonymiseFileNames",
     authors: [Devs.fawn],
-    description: "Anonymise uploaded file names",
+    description: "Yüklenen dosyaların adlarını anonimleştirir",
     tags: ["Privacy", "Utility"],
     settings,
 
@@ -106,7 +106,7 @@ export default definePlugin({
 
         return (
             <ActionBarIcon
-                tooltip={anonymise ? "Using anonymous file name" : "Using normal file name"}
+                tooltip={anonymise ? "Anonim dosya adı kullanılıyor" : "Normal dosya adı kullanılıyor"}
                 onClick={onToggleAnonymise}
             >
                 {anonymise

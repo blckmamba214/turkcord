@@ -134,7 +134,7 @@ if (!IS_VANILLA) {
         s.set("DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOURE_DOING", true);
     });
 
-    process.env.DATA_DIR = join(app.getPath("userData"), "..", "Vencord");
+    process.env.DATA_DIR = join(app.getPath("userData"), "..", "Turkcord");
 
     if (settings.disableBackgroundOptimization !== false) {
         app.commandLine.appendSwitch("disable-backgrounding-occluded-windows");

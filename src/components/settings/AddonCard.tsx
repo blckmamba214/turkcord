@@ -71,7 +71,7 @@ export function AddonCard({ disabled, isNew, name, infoButton, footer, author, e
                                 {name}
                             </div>
                         </div>
-                        {isNew && <AddonBadge text="NEW" color="#ED4245" />}
+                        {isNew && <AddonBadge text="YENİ" color="#ED4245" />}
                     </Text>
 
                     {!!author && (

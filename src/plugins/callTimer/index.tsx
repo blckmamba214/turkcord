@@ -29,7 +29,7 @@ import alignedChatInputFix from "./alignedChatInputFix.css?managed";
 const settings = definePluginSettings({
     format: {
         type: OptionType.SELECT,
-        description: "The timer format. This can be any valid moment.js format",
+        description: "Zamanlayıcı biçimi. Geçerli herhangi bir moment.js biçimi olabilir",
         options: [
             {
                 label: "30d 23:00:42",
@@ -51,7 +51,7 @@ function useConnectedAt(channelId: string) {
 
 export default definePlugin({
     name: "CallTimer",
-    description: "Adds a timer to vcs",
+    description: "Ses kanallarına bir zamanlayıcı ekler",
     tags: ["Voice", "Utility"],
     authors: [Devs.Ven],
     managedStyle: alignedChatInputFix,

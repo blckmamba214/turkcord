@@ -127,22 +127,22 @@ export function LocalThemesTab() {
     return (
         <Flex flexDirection="column" gap="1em">
             <Card>
-                <Heading className={Margins.bottom8}>Find Themes:</Heading>
+                <Heading className={Margins.bottom8}>Tema Bul:</Heading>
                 <Flex gap="0.4em" flexDirection="column" justifyContent="flex-start" className={Margins.bottom8}>
-                    <span>&ndash; <Link href="https://betterdiscord.app/themes">BetterDiscord theme list</Link></span>
+                    <span>&ndash; <Link href="https://betterdiscord.app/themes">BetterDiscord tema listesi</Link></span>
                     <span>&ndash; <Link href="https://github.com/search?q=discord+theme">GitHub</Link></span>
                 </Flex>
-                <Paragraph>If using the BD site, click on "Download" and place the downloaded .theme.css file into your themes folder.</Paragraph>
+                <Paragraph>BD sitesini kullanıyorsan "Download" butonuna tıkla ve indirilen .theme.css dosyasını temalar klasörüne koy.</Paragraph>
             </Card>
 
             <Card>
-                <Heading className={Margins.bottom8}>External Resources</Heading>
-                <Paragraph>For security reasons, loading resources (styles, fonts, images, ...) from most sites is blocked.</Paragraph>
-                <Paragraph>Make sure all your assets are hosted on GitHub, GitLab, Codeberg, Imgur, Discord or Google Fonts.</Paragraph>
+                <Heading className={Margins.bottom8}>Harici Kaynaklar</Heading>
+                <Paragraph>Güvenlik nedeniyle çoğu siteden kaynak (stil, yazı tipi, görsel, ...) yüklenmesi engellenir.</Paragraph>
+                <Paragraph>Tüm dosyalarının GitHub, GitLab, Codeberg, Imgur, Discord veya Google Fonts üzerinde barındırıldığından emin ol.</Paragraph>
             </Card>
 
             <section>
-                <Heading className={Margins.bottom8}>Local Themes</Heading>
+                <Heading className={Margins.bottom8}>Yerel Temalar</Heading>
                 <QuickActionCard>
                     <>
                         {IS_WEB ?
@@ -150,7 +150,7 @@ export function LocalThemesTab() {
                                 <QuickAction
                                     text={
                                         <span>
-                                            Upload Theme
+                                            Tema Yükle
                                             <FileInput
                                                 ref={fileInputRef}
                                                 onChange={async e => {
@@ -167,25 +167,25 @@ export function LocalThemesTab() {
                                 />
                             ) : (
                                 <QuickAction
-                                    text="Open Themes Folder"
+                                    text="Temalar Klasörünü Aç"
                                     action={() => VencordNative.themes.openFolder()}
                                     Icon={FolderIcon}
                                 />
                             )}
                         <QuickAction
-                            text="Load missing Themes"
+                            text="Eksik Temaları Yükle"
                             action={refreshLocalThemes}
                             Icon={RestartIcon}
                         />
                         <QuickAction
-                            text="Edit QuickCSS"
+                            text="QuickCSS'i Düzenle"
                             action={() => VencordNative.quickCss.openEditor()}
                             Icon={PaintbrushIcon}
                         />
 
                         {isPluginEnabled(ClientThemePlugin.name) && (
                             <QuickAction
-                                text="Edit ClientTheme"
+                                text="ClientTheme'i Düzenle"
                                 action={() => openPluginModal(ClientThemePlugin)}
                                 Icon={PencilIcon}
                             />

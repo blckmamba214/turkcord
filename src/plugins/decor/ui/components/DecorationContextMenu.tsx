@@ -18,11 +18,11 @@ export default function DecorationContextMenu({ decoration }: { decoration: Deco
     return <Menu.Menu
         navId={cl("decoration-context-menu")}
         onClose={ContextMenuApi.closeContextMenu}
-        aria-label="Decoration Options"
+        aria-label="Süsleme Seçenekleri"
     >
         <Menu.MenuItem
             id={cl("decoration-context-menu-copy-hash")}
-            label="Copy Decoration Hash"
+            label="Süsleme Hash'ini Kopyala"
             icon={CopyIcon}
             leadingAccessory={{ type: "icon", icon: CopyIcon }}
             action={() => copyToClipboard(decoration.hash)}
@@ -30,16 +30,16 @@ export default function DecorationContextMenu({ decoration }: { decoration: Deco
         {decoration.authorId === UserStore.getCurrentUser().id &&
             <Menu.MenuItem
                 id={cl("decoration-context-menu-delete")}
-                label="Delete Decoration"
+                label="Süslemeyi Sil"
                 color="danger"
                 icon={DeleteIcon}
                 leadingAccessory={{ type: "icon", icon: DeleteIcon }}
                 action={() => {
                     confirmAction({
-                        title: "Delete Decoration",
-                        subtitle: `Are you sure you want to delete ${decoration.alt}?`,
-                        confirmText: "Delete",
-                        cancelText: "Cancel",
+                        title: "Süslemeyi Sil",
+                        subtitle: `${decoration.alt} süslemesini silmek istediğine emin misin?`,
+                        confirmText: "Sil",
+                        cancelText: "İptal",
                         onConfirm: () => deleteDecoration(decoration)
                     });
                 }}

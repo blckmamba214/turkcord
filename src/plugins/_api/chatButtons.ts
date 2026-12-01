@@ -9,7 +9,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "ChatInputButtonAPI",
-    description: "API to add buttons to the chat input",
+    description: "Sohbet giriş alanına buton eklemek için API",
     authors: [Devs.Ven],
 
     patches: [

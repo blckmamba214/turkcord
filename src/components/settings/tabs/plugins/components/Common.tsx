@@ -40,7 +40,7 @@ export function useSettingState<T>(value: T) {
 export function resolveError(isValidResult: boolean | string) {
     if (typeof isValidResult === "string") return isValidResult;
 
-    return isValidResult ? null : "Invalid input provided";
+    return isValidResult ? null : "Geçersiz bir değer girildi";
 }
 
 interface SettingsSectionProps extends PropsWithChildren {
@@ -57,8 +57,9 @@ export function SettingsSection({ tag: Tag = "div", name, id, description, error
         <Tag className={cl("section")}>
             <div className={classes(cl("content"), inlineSetting && cl("inline"))}>
                 <div className={cl("label")}>
-                    <Paragraph size="md" weight="medium" className={cl("title")}>{name ?? wordsToTitle(wordsFromCamel(id))}</Paragraph>
-                    {description && <Paragraph className={cl("description")}>{description}</Paragraph>}
+                    {/* Türkcord: anahtardan üretilen İngilizce başlık yerine Türkçe açıklama başlık olarak gösterilir */}
+                    <Paragraph size="md" weight="medium" className={cl("title")}>{name ?? (description || wordsToTitle(wordsFromCamel(id)))}</Paragraph>
+                    {name && description && <Paragraph className={cl("description")}>{description}</Paragraph>}
                 </div>
                 {children}
             </div>

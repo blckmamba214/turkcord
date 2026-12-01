@@ -135,38 +135,38 @@ function TypingIndicator({ channelId, guildId }: { channelId: string; guildId: s
 const settings = definePluginSettings({
     includeCurrentChannel: {
         type: OptionType.BOOLEAN,
-        description: "Whether to show the typing indicator for the currently selected channel",
+        description: "Yazıyor göstergesi o an seçili kanal için gösterilsin mi",
         default: true
     },
     includeMutedChannels: {
         type: OptionType.BOOLEAN,
-        description: "Whether to show the typing indicator for muted channels.",
+        description: "Yazıyor göstergesi susturulmuş kanallar için gösterilsin mi.",
         default: false
     },
     includeIgnoredUsers: {
         type: OptionType.BOOLEAN,
-        description: "Whether to show the typing indicator for ignored users.",
+        description: "Yazıyor göstergesi yok sayılan kullanıcılar için gösterilsin mi.",
         default: false
     },
     includeBlockedUsers: {
         type: OptionType.BOOLEAN,
-        description: "Whether to show the typing indicator for blocked users.",
+        description: "Yazıyor göstergesi engellenen kullanıcılar için gösterilsin mi.",
         default: false
     },
     indicatorMode: {
         type: OptionType.SELECT,
-        description: "How should the indicator be displayed?",
+        description: "Gösterge nasıl görüntülensin?",
         options: [
-            { label: "Avatars and animated dots", value: IndicatorMode.Dots | IndicatorMode.Avatars, default: true },
-            { label: "Animated dots", value: IndicatorMode.Dots },
-            { label: "Avatars", value: IndicatorMode.Avatars },
+            { label: "Avatarlar ve animasyonlu noktalar", value: IndicatorMode.Dots | IndicatorMode.Avatars, default: true },
+            { label: "Animasyonlu noktalar", value: IndicatorMode.Dots },
+            { label: "Avatarlar", value: IndicatorMode.Avatars },
         ],
     }
 });
 
 export default definePlugin({
     name: "TypingIndicator",
-    description: "Adds an indicator if someone is typing on a channel.",
+    description: "Bir kanalda biri yazıyorsa bir gösterge ekler.",
     tags: ["Notifications", "Appearance", "Servers"],
     authors: [Devs.Nuckyz, Devs.fawn, Devs.Sqaaakoi],
     settings,

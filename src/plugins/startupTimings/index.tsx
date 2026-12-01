@@ -26,13 +26,13 @@ import StartupTimingPage from "./StartupTimingPage";
 
 export default definePlugin({
     name: "StartupTimings",
-    description: "Adds Startup Timings to the Settings menu",
+    description: "Ayarlar menüsüne Başlangıç Süreleri sayfasını ekler",
     tags: ["Developers"],
     authors: [Devs.Megu],
     start() {
         SettingsPlugin.customEntries.push({
             key: "vencord_startup_timings",
-            title: "Startup Timings",
+            title: "Başlangıç Süreleri",
             Component: StartupTimingPage,
             Icon: ClockIcon
         });

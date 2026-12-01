@@ -44,17 +44,17 @@ export const logger = new Logger("ExpressionManager");
 export const settings = definePluginSettings({
     editAndDelete: {
         type: OptionType.BOOLEAN,
-        description: 'Add "Edit" and "Delete" options to the expression picker context menu',
+        description: 'İfade seçicinin sağ tık menüsüne "Düzenle" ve "Sil" seçeneklerini ekle',
         default: true
     },
     stickerCopyAndOpen: {
         type: OptionType.BOOLEAN,
-        description: 'Add "Copy Sticker Link" and "Open Sticker Link" options to the sticker context menu',
+        description: 'Çıkartma sağ tık menüsüne "Çıkartma Bağlantısını Kopyala" ve "Çıkartma Bağlantısını Aç" seçeneklerini ekle',
         default: true
     },
     recents: {
         type: OptionType.BOOLEAN,
-        description: 'Add "Remove from Recents" option to the context menu of frequently used expressions',
+        description: 'Sık kullanılan ifadelerin sağ tık menüsüne "Son Kullanılanlardan Kaldır" seçeneğini ekle',
         default: true
     }
 });
@@ -64,7 +64,7 @@ export function buildCloneItem(type: string, action: () => void) {
         <Menu.MenuItem
             id="vc-em-clone"
             key="vc-em-clone"
-            label={`Clone ${type}`}
+            label={`${type} Klonla`}
             leadingAccessory={{ type: "icon", icon: PlusIcon }}
             action={action}
         />
@@ -92,14 +92,14 @@ function buildManageExpressionItems(id: string, type: string) {
 
     if (!guild || !PermissionStore.can(PermissionsBits.MANAGE_GUILD_EXPRESSIONS, guild)) return null;
 
-    const expressionName = type === "emoji" ? "Emoji" : "Sticker";
+    const expressionName = type === "emoji" ? "Emoji" : "Çıkartma";
 
     return (
         <>
             <Menu.MenuItem
                 key="vc-em-edit"
                 id="vc-em-edit"
-                label={`Edit ${expressionName}`}
+                label={`${expressionName} Düzenle`}
                 leadingAccessory={{ type: "icon", icon: PencilIcon }}
                 action={() => {
                     if (type === "sticker") {
@@ -112,22 +112,22 @@ function buildManageExpressionItems(id: string, type: string) {
             <Menu.MenuItem
                 key="vc-em-delete"
                 id="vc-em-delete"
-                label={`Delete ${expressionName}`}
+                label={`${expressionName} Sil`}
                 leadingAccessory={{ type: "icon", icon: DeleteIcon }}
                 color="danger"
                 action={() => {
                     confirmAction({
-                        title: `Delete ${expression.name}`,
-                        subtitle: `Are you sure you want to delete this ${type}?`,
-                        confirmText: "Delete",
+                        title: `Sil: ${expression.name}`,
+                        subtitle: `Bu ${type === "emoji" ? "emojiyi" : "çıkartmayı"} silmek istediğine emin misin?`,
+                        confirmText: "Sil",
                         async onConfirm() {
                             const url = type === "emoji"
                                 ? Constants.Endpoints.GUILD_EMOJI(guild.id, id)
                                 : Constants.Endpoints.GUILD_STICKER(guild.id, id);
 
                             await RestAPI.del(url).then(
-                                () => showToast({ text: `${expressionName} deleted successfully.`, variant: "success" }),
-                                () => showToast({ text: `Failed to delete ${expressionName}`, variant: "critical" })
+                                () => showToast({ text: `${expressionName} başarıyla silindi.`, variant: "success" }),
+                                () => showToast({ text: `${expressionName} silinemedi`, variant: "critical" })
                             );
                         }
                     });
@@ -182,7 +182,7 @@ function buildRemoveFrecentItem({ type, id, name }: Record<"type" | "id" | "name
         <Menu.MenuItem
             id="vc-em-remove-frecent"
             key="vc-em-remove-frecent"
-            label="Remove From Recents"
+            label="Son Kullanılanlardan Kaldır"
             leadingAccessory={{ type: "icon", icon: HistoryIcon }}
             action={async e => {
                 const onConfirm = () => {
@@ -196,9 +196,9 @@ function buildRemoveFrecentItem({ type, id, name }: Record<"type" | "id" | "name
                 // The confirm modal closes the reaction popup, so skip confirmation
                 const confirmed = e.shiftKey || isReaction ||
                     await confirmAction({
-                        title: "Remove From Recents",
-                        subtitle: `This will reset all usage history for this ${type} and cannot be undone. Are you sure?`,
-                        confirmText: "Do it"
+                        title: "Son Kullanılanlardan Kaldır",
+                        subtitle: `Bu işlem, bu ${type === "emoji" ? "emojinin" : "çıkartmanın"} tüm kullanım geçmişini sıfırlar ve geri alınamaz. Emin misin?`,
+                        confirmText: "Kaldır"
                     });
 
                 if (confirmed) onConfirm();
@@ -320,7 +320,7 @@ const patchMessageContextMenu: NavContextMenuPatchCallback = (children, props: R
             <Menu.MenuItem
                 key="vc-em-upload-as-emoji"
                 id="vc-em-upload-as-emoji"
-                label="Upload as Emoji"
+                label="Emoji Olarak Yükle"
                 leadingAccessory={{ type: "icon", icon: PlusIcon }}
                 action={() => openEmojiUploadModal(mediaItem.url)}
             />
@@ -347,7 +347,7 @@ const patchForumTagContextMenu: NavContextMenuPatchCallback = (children, { tag }
 migratePluginSettings("ExpressionManager", "ExpressionCloner", "EmoteCloner");
 export default definePlugin({
     name: "ExpressionManager",
-    description: "Clone Emotes & Stickers. Adds context menu options to quickly clone, edit, or delete them. Also adds Copy & Save options for stickers",
+    description: "Emoji ve çıkartmaları klonla. Onları hızlıca klonlamak, düzenlemek veya silmek için sağ tık menüsüne seçenekler ekler. Ayrıca çıkartmalar için Kopyala ve Kaydet seçenekleri de ekler",
     tags: ["Emotes", "Servers"],
     searchTerms: ["StickerCloner", "ExpressionCloner", "EmoteCloner", "EmojiCloner"],
     authors: [Devs.Ven, Devs.Nuckyz, Devs.scattagain, Devs.sadan],

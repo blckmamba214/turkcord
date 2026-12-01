@@ -157,22 +157,22 @@ function ModalComponent({ modalProps, submit, close, options }: {
                 size="lg"
                 actionBarInput={
                     <div className={cl("summary")}>
-                        <Paragraph size="md" weight="semibold" style={{ color: "var(--text-strong, var(--text-default))" }} className={cl("source-or-preset-name")}>{liveSettings.contentHint === "motion" ? "Gaming" : liveSettings.contentHint === "detail" ? "Screenshare" : "Custom"}</Paragraph>
+                        <Paragraph size="md" weight="semibold" style={{ color: "var(--text-strong, var(--text-default))" }} className={cl("source-or-preset-name")}>{liveSettings.contentHint === "motion" ? "Oyun" : liveSettings.contentHint === "detail" ? "Ekran Paylaşımı" : "Özel"}</Paragraph>
                         <Paragraph size="xs" weight="medium" style={{ color: "var(--text-muted, var(--text-default))" }} className={cl("summary-detail")}>
-                            <span>{liveSettings.contentHint === "motion" ? "Smoother video" : liveSettings.contentHint === "detail" ? "Cleaner text" : "User preset"}</span>
+                            <span>{liveSettings.contentHint === "motion" ? "Daha akıcı video" : liveSettings.contentHint === "detail" ? "Daha net metin" : "Kullanıcı ön ayarı"}</span>
                             <span className={cl("ellipsis")}>•</span>
-                            <span>{quality.resolution === 0 ? "Source" : `${quality.resolution}p`}</span>
+                            <span>{quality.resolution === 0 ? "Kaynak" :`${quality.resolution}p`}</span>
                             <span className={cl("ellipsis")}>•</span>
                             <span>{quality.frameRate}fps</span>
                             {!quality.soundshareEnabled ? <span className={cl("ellipsis")}>•</span> : ""}
-                            {!quality.soundshareEnabled ? <span>Stream Muted</span> : ""}
+                            {!quality.soundshareEnabled ? <span>Yayın Sesi Kapalı</span> : ""}
                         </Paragraph>
                     </div>
                 }
                 actions={[
                     {
                         variant: "primary",
-                        text: "Stream",
+                        text: "Yayınla",
                         onClick: stream
                     }
                 ]}
@@ -181,7 +181,7 @@ function ModalComponent({ modalProps, submit, close, options }: {
                 <div>
                     <div className={cl("flex", "padding")}>
                         <section className={cl("quality-section")}>
-                            <Heading tag="h4">Resolution</Heading>
+                            <Heading tag="h4">Çözünürlük</Heading>
                             <OptionRadio
                                 options={StreamResolution}
                                 labels={StreamResolutionLabels}
@@ -192,7 +192,7 @@ function ModalComponent({ modalProps, submit, close, options }: {
                         </section>
 
                         <section className={cl("quality-section")}>
-                            <Heading tag="h4">Frame Rate</Heading>
+                            <Heading tag="h4">Kare Hızı</Heading>
                             <OptionRadio
                                 options={StreamFps}
                                 settings={quality}
@@ -202,11 +202,11 @@ function ModalComponent({ modalProps, submit, close, options }: {
                         </section>
                     </div>
                     <div>
-                        <Heading tag="h4">Stream Mode</Heading>
+                        <Heading tag="h4">Yayın Modu</Heading>
                         <div>
                             <OptionRadio
                                 options={StreamContentHint}
-                                labels={["Smoother video", "Cleaner text", "Custom"]}
+                                labels={["Daha akıcı video", "Daha net metin", "Özel"]}
                                 settings={liveSettings}
                                 settingsKey="contentHint"
                                 onChange={option => (liveSettings.contentHint = option)}
@@ -221,8 +221,8 @@ function ModalComponent({ modalProps, submit, close, options }: {
                             shape="box"
                             reverse={true}>
                             <div className={cl("control-content")}>
-                                <Heading tag="h4">Mute Stream Audio</Heading>
-                                <Paragraph style={{ color: "var(--text-subtle, var(--text-default))" }}>Prevents system audio from being included in your stream.</Paragraph>
+                                <Heading tag="h4">Yayın Sesini Kapat</Heading>
+                                <Paragraph style={{ color: "var(--text-subtle, var(--text-default))" }}>Sistem sesinin yayınına dahil edilmesini engeller.</Paragraph>
                             </div>
                         </Checkbox>
                     </div>
@@ -233,8 +233,8 @@ function ModalComponent({ modalProps, submit, close, options }: {
                             shape="box"
                             reverse={true}>
                             <div className={cl("control-content")}>
-                                <Heading tag="h4">Show Stream Previews</Heading>
-                                <Paragraph style={{ color: "var(--text-subtle, var(--text-default))" }}>Allows others to see a preview of your stream before they join.</Paragraph>
+                                <Heading tag="h4">Yayın Önizlemelerini Göster</Heading>
+                                <Paragraph style={{ color: "var(--text-subtle, var(--text-default))" }}>Başkalarının katılmadan önce yayınının önizlemesini görmesine izin verir.</Paragraph>
                             </div>
                         </Checkbox>
                     </div>
@@ -246,7 +246,7 @@ function ModalComponent({ modalProps, submit, close, options }: {
 }
 
 const StreamResolution = [480, 720, 1080, 1440, 2160, 0] as const;
-const StreamResolutionLabels = ["480", "720", "1080", "1440", "2160", "Source"];
+const StreamResolutionLabels = ["480", "720", "1080", "1440", "2160", "Kaynak"];
 const StreamFps = [15, 30, 60, 120] as const;
 const StreamContentHint = ["motion", "detail", ""] as const;
 
@@ -290,7 +290,7 @@ function applyStreamQuality(conn: WebRTCConnection, track: MediaStreamTrack, { r
 const settings = definePluginSettings({
     contentHint: {
         type: OptionType.SELECT,
-        description: "Content Hint",
+        description: "İçerik İpucu",
         hidden: true,
         options: StreamContentHint.map(hint => ({ label: hint, value: hint, default: hint === "motion" }))
     }
@@ -301,7 +301,7 @@ const disableStreamPreviews = getUserSettingLazy<boolean>("voiceAndVideo", "disa
 export default definePlugin({
     name: "WebScreenShare",
     authors: [Devs.ThaUnknown],
-    description: "Adds a screenshare options menu. Allows for changing resolution, framerate, encoding hints, and system audio settings.",
+    description: "Ekran paylaşımı seçenekleri menüsü ekler. Çözünürlük, kare hızı, kodlama ipuçları ve sistem sesi ayarlarını değiştirmeni sağlar.",
     tags: ["Voice", "Utility"],
     enabledByDefault: true,
     settings,

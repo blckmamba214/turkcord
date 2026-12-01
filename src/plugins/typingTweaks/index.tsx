@@ -37,30 +37,30 @@ const settings = definePluginSettings({
     showAvatars: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Show avatars in the typing indicator"
+        description: "Yazıyor göstergesinde avatarları göster"
     },
     showRoleColors: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Show role colors in the typing indicator"
+        description: "Yazıyor göstergesinde rol renklerini göster"
     },
     alternativeFormatting: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Show a more useful message when several users are typing"
+        description: "Birkaç kullanıcı aynı anda yazarken daha kullanışlı bir mesaj göster"
     }
 });
 
 export const buildSeveralUsers = ErrorBoundary.wrap(function buildSeveralUsers({ users, count, guildId }: { users: User[], count: number; guildId: string; }) {
     return (
         <>
-            {users.slice(0, count).map(user => (
+            {users.slice(0, count).map((user, i, liste) => (
                 <React.Fragment key={user.id}>
                     <TypingUser user={user} guildId={guildId} />
-                    {", "}
+                    {i < liste.length - 1 ? ", " : " "}
                 </React.Fragment>
             ))}
-            and {count} others are typing...
+            ve {count} kişi daha yazıyor...
         </>
     );
 }, { noop: true });
@@ -101,7 +101,7 @@ const TypingUser = ErrorBoundary.wrap(function TypingUser({ user, guildId }: Typ
 
 export default definePlugin({
     name: "TypingTweaks",
-    description: "Show avatars and role colours in the typing indicator",
+    description: "Yazıyor göstergesinde avatarları ve rol renklerini gösterir",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.zt, Devs.sadan],
     settings,

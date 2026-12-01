@@ -20,26 +20,26 @@ export const settings = definePluginSettings({
         type: OptionType.COMPONENT,
         component({ closePluginSettings }) {
             if (!DecorPlugin.started) return <Paragraph>
-                Enable Decor and restart your client to change your avatar decoration.
+                Avatar süslemeni değiştirmek için Decor'u etkinleştir ve istemcini yeniden başlat.
             </Paragraph>;
 
             return <div>
                 <DecorSection hideTitle hideDivider noMargin />
                 <Paragraph className={classes(Margins.top8, Margins.bottom8)}>
-                    You can also access Decor decorations from the <TextButton
+                    Decor süslemelerine <TextButton
                         variant="link"
                         onClick={async () => {
                             closePluginSettings();
                             SettingsRouter.openUserSettings("profile_panel");
                         }}
-                    >Profiles</TextButton> page.
+                    >Profiller</TextButton> sayfasından da ulaşabilirsin.
                 </Paragraph>
             </div>;
         }
     },
     agreedToGuidelines: {
         type: OptionType.BOOLEAN,
-        description: "Agreed to guidelines",
+        description: "Kurallar kabul edildi",
         hidden: true,
         default: false
     }

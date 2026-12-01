@@ -19,61 +19,61 @@ export function MacOSVibrancySettings() {
 
     return (
         <ErrorBoundary noop>
-            <Heading className={Margins.bottom8}>MacOS Window vibrancy style (requires restart)</Heading>
+            <Heading className={Margins.bottom8}>MacOS pencere canlılık (vibrancy) stili (yeniden başlatma gerekir)</Heading>
             <Select
                 className={Margins.bottom20}
-                placeholder="Window vibrancy style"
+                placeholder="Pencere canlılık stili"
                 options={[
                     // Sorted from most opaque to most transparent
                     {
-                        label: "No vibrancy", value: undefined
+                        label: "Canlılık yok", value: undefined
                     },
                     {
-                        label: "Under Page (window tinting)",
+                        label: "Sayfa Altı (pencere renklendirme)",
                         value: "under-page"
                     },
                     {
-                        label: "Content",
+                        label: "İçerik",
                         value: "content"
                     },
                     {
-                        label: "Window",
+                        label: "Pencere",
                         value: "window"
                     },
                     {
-                        label: "Selection",
+                        label: "Seçim",
                         value: "selection"
                     },
                     {
-                        label: "Titlebar",
+                        label: "Başlık Çubuğu",
                         value: "titlebar"
                     },
                     {
-                        label: "Header",
+                        label: "Üst Bilgi",
                         value: "header"
                     },
                     {
-                        label: "Sidebar",
+                        label: "Kenar Çubuğu",
                         value: "sidebar"
                     },
                     {
-                        label: "Tooltip",
+                        label: "İpucu Balonu",
                         value: "tooltip"
                     },
                     {
-                        label: "Menu",
+                        label: "Menü",
                         value: "menu"
                     },
                     {
-                        label: "Popover",
+                        label: "Açılır Pencere",
                         value: "popover"
                     },
                     {
-                        label: "Fullscreen UI (transparent but slightly muted)",
+                        label: "Tam Ekran Arayüzü (saydam ama biraz soluk)",
                         value: "fullscreen-ui"
                     },
                     {
-                        label: "HUD (Most transparent)",
+                        label: "HUD (en saydam)",
                         value: "hud"
                     },
                 ]}

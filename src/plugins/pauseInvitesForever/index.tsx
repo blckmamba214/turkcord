@@ -44,7 +44,7 @@ function disableInvites(guildId: string) {
 export default definePlugin({
     name: "PauseInvitesForever",
     searchTerms: ["DisableInvitesForever"],
-    description: "Brings back the option to pause invites indefinitely that stupit Discord removed.",
+    description: "Aptal Discord'un kaldırdığı davetleri süresiz olarak duraklatma seçeneğini geri getirir.",
     tags: ["Servers"],
     authors: [Devs.Dolfies, Devs.amia],
 
@@ -72,7 +72,7 @@ export default definePlugin({
                 {showDisableInvites(guildId) && <a role="button" onClick={() => {
                     setChecked(true);
                     disableInvites(guildId);
-                }}> Pause Indefinitely.</a>}
+                }}> Süresiz Olarak Duraklat.</a>}
             </div>
         );
     }, { noop: true })

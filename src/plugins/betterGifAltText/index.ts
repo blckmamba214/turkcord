@@ -22,7 +22,7 @@ import definePlugin from "@utils/types";
 export default definePlugin({
     name: "BetterGifAltText",
     authors: [Devs.Ven],
-    description: "Change GIF alt text from simply being 'GIF' to containing the gif tags / filename",
+    description: "GIF alternatif metnini yalnızca 'GIF' olmaktan çıkarıp GIF etiketlerini / dosya adını içerecek şekilde değiştirir",
     tags: ["Media", "Accessibility", "Customisation"],
     patches: [
         {

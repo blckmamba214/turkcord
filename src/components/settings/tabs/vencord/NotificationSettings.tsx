@@ -18,17 +18,17 @@ import { Modal, openModal, Select, Slider } from "@webpack/common";
 export function NotificationSection() {
     return (
         <section className={Margins.top16}>
-            <Heading className={Margins.bottom8}>Notifications</Heading>
+            <Heading className={Margins.bottom8}>Bildirimler</Heading>
             <Paragraph className={Margins.bottom8}>
-                Settings for Notifications sent by Vencord.
-                This does NOT include Discord notifications (messages, etc)
+                Türkcord'un gönderdiği bildirimlerin ayarları.
+                Discord bildirimlerini (mesajlar vb.) KAPSAMAZ
             </Paragraph>
             <Flex>
                 <Button onClick={openNotificationSettingsModal}>
-                    Notification Settings
+                    Bildirim Ayarları
                 </Button>
                 <Button onClick={openNotificationLogModal}>
-                    View Notification Log
+                    Bildirim Geçmişini Görüntüle
                 </Button>
             </Flex>
         </section>
@@ -40,7 +40,7 @@ export function openNotificationSettingsModal() {
         <Modal
             {...props}
             size="lg"
-            title="Notification Settings"
+            title="Bildirim Ayarları"
         >
             <NotificationSettings />
         </Modal>
@@ -52,26 +52,26 @@ function NotificationSettings() {
 
     return (
         <>
-            <Heading className={Margins.bottom8}>Notification Style</Heading>
+            <Heading className={Margins.bottom8}>Bildirim Stili</Heading>
             {settings.useNative !== "never" && Notification?.permission === "denied" && (
                 <ErrorCard style={{ padding: "1em" }} className={Margins.bottom8}>
-                    <Heading className={Margins.bottom8}>Desktop Notification Permission denied</Heading>
-                    <Paragraph>You have denied Notification Permissions. Thus, Desktop notifications will not work!</Paragraph>
+                    <Heading className={Margins.bottom8}>Masaüstü Bildirim İzni reddedildi</Heading>
+                    <Paragraph>Bildirim iznini reddetmişsin. Bu yüzden masaüstü bildirimleri çalışmayacak!</Paragraph>
                 </ErrorCard>
             )}
             <Paragraph className={Margins.bottom8}>
-                Some plugins may show you notifications. These come in two styles:
+                Bazı eklentiler sana bildirim gösterebilir. Bunların iki stili vardır:
                 <ul>
-                    <li><strong>Vencord Notifications</strong>: These are in-app notifications</li>
-                    <li><strong>Desktop Notifications</strong>: Native Desktop notifications (like when you get a ping)</li>
+                    <li><strong>Türkcord Bildirimleri</strong>: Uygulama içi bildirimlerdir</li>
+                    <li><strong>Masaüstü Bildirimleri</strong>: Sistemin kendi masaüstü bildirimleridir (biri senden bahsettiğinde gelenler gibi)</li>
                 </ul>
             </Paragraph>
             <Select
-                placeholder="Notification Style"
+                placeholder="Bildirim Stili"
                 options={[
-                    { label: "Only use Desktop notifications when Discord is not focused", value: "not-focused", default: true },
-                    { label: "Always use Desktop notifications", value: "always" },
-                    { label: "Always use Vencord notifications", value: "never" },
+                    { label: "Masaüstü bildirimlerini yalnızca Discord odakta değilken kullan", value: "not-focused", default: true },
+                    { label: "Her zaman masaüstü bildirimlerini kullan", value: "always" },
+                    { label: "Her zaman Türkcord bildirimlerini kullan", value: "never" },
                 ] satisfies Array<{ value: typeof settings["useNative"]; } & Record<string, any>>}
                 closeOnSelect={true}
                 select={v => settings.useNative = v}
@@ -79,21 +79,21 @@ function NotificationSettings() {
                 serialize={identity}
             />
 
-            <Heading className={Margins.top16 + " " + Margins.bottom8}>Notification Position</Heading>
+            <Heading className={Margins.top16 + " " + Margins.bottom8}>Bildirim Konumu</Heading>
             <Select
                 isDisabled={settings.useNative === "always"}
-                placeholder="Notification Position"
+                placeholder="Bildirim Konumu"
                 options={[
-                    { label: "Bottom Right", value: "bottom-right", default: true },
-                    { label: "Top Right", value: "top-right" },
+                    { label: "Sağ Alt", value: "bottom-right", default: true },
+                    { label: "Sağ Üst", value: "top-right" },
                 ] satisfies Array<{ value: typeof settings["position"]; } & Record<string, any>>}
                 select={v => settings.position = v}
                 isSelected={v => v === settings.position}
                 serialize={identity}
             />
 
-            <Heading className={Margins.top16 + " " + Margins.bottom8}>Notification Timeout</Heading>
-            <Paragraph className={Margins.bottom16}>Set to 0s to never automatically time out</Paragraph>
+            <Heading className={Margins.top16 + " " + Margins.bottom8}>Bildirim Süresi</Heading>
+            <Paragraph className={Margins.bottom16}>Bildirimlerin kendiliğinden kapanmaması için 0s olarak ayarla</Paragraph>
             <Slider
                 disabled={settings.useNative === "always"}
                 markers={[0, 1000, 2500, 5000, 10_000, 20_000]}
@@ -106,10 +106,10 @@ function NotificationSettings() {
                 stickToMarkers={false}
             />
 
-            <Heading className={Margins.top16 + " " + Margins.bottom8}>Notification Log Limit</Heading>
+            <Heading className={Margins.top16 + " " + Margins.bottom8}>Bildirim Geçmişi Sınırı</Heading>
             <Paragraph className={Margins.bottom16}>
-                The amount of notifications to save in the log until old ones are removed.
-                Set to <code>0</code> to disable Notification log and <code>∞</code> to never automatically remove old Notifications
+                Eskileri silinmeden önce geçmişte saklanacak bildirim sayısı.
+                Bildirim geçmişini kapatmak için <code>0</code>, eski bildirimlerin hiç otomatik silinmemesi için <code>∞</code> olarak ayarla
             </Paragraph>
             <Slider
                 markers={[0, 25, 50, 75, 100, 200]}

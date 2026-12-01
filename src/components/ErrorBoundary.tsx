@@ -96,11 +96,11 @@ const ErrorBoundary = LazyComponent(() => {
                     </this.props.fallback>
                 );
 
-            const msg = this.props.message || "An error occurred while rendering this Component. More info can be found below and in your console.";
+            const msg = this.props.message || "Bu bileşen görüntülenirken bir hata oluştu. Ayrıntıları aşağıda ve konsolda bulabilirsin.";
 
             return (
                 <ErrorCard style={{ overflow: "hidden" }}>
-                    <h1>Oh no!</h1>
+                    <h1>Eyvah!</h1>
                     <p>{msg}</p>
                     <code>
                         {this.state.message}

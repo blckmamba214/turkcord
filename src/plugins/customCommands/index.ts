@@ -62,7 +62,7 @@ export function registerTagCommand(tag: Tag) {
             })),
             {
                 name: "ephemeral",
-                description: "Whether the response should only be visible to you",
+                description: "Yanıtı yalnızca senin görüp görmeyeceğin",
                 type: ApplicationCommandOptionType.BOOLEAN,
                 required: false
             }
@@ -90,7 +90,7 @@ export function registerTagCommand(tag: Tag) {
 migratePluginSettings("CustomCommands", "MessageTags");
 export default definePlugin({
     name: "CustomCommands",
-    description: "Allows you to create custom slash commands / tags",
+    description: "Özel slash komutları / etiketler oluşturmanı sağlar",
     searchTerms: ["MessageTags"],
     authors: [Devs.Ven, Devs.Luna,],
     tags: ["Commands", "Customisation", "Utility"],
@@ -107,28 +107,28 @@ export default definePlugin({
     commands: [
         {
             name: "tags",
-            description: "Manage all custom commands",
+            description: "Tüm özel komutları yönet",
             inputType: ApplicationCommandInputType.BUILT_IN,
             options: [
                 {
                     name: "create",
-                    description: "Create a new tag",
+                    description: "Yeni bir etiket oluştur",
                     type: ApplicationCommandOptionType.SUB_COMMAND,
                 },
                 {
                     name: "list",
-                    description: "List all your tags",
+                    description: "Tüm etiketlerini listele",
                     type: ApplicationCommandOptionType.SUB_COMMAND,
                     options: []
                 },
                 {
                     name: "delete",
-                    description: "Remove a tag by name",
+                    description: "Bir etiketi adına göre sil",
                     type: ApplicationCommandOptionType.SUB_COMMAND,
                     options: [
                         {
                             name: "tag-name",
-                            description: "The name of the tag",
+                            description: "Etiketin adı",
                             type: ApplicationCommandOptionType.STRING,
                             required: true
                         }
@@ -148,13 +148,13 @@ export default definePlugin({
 
                         if (!getTag(name))
                             return sendBotMessage(ctx.channel.id, {
-                                content: `A Tag with the name **${name}** does not exist!`
+                                content: `**${name}** adında bir etiket yok!`
                             });
 
                         removeTag(name);
 
                         sendBotMessage(ctx.channel.id, {
-                            content: `Successfully deleted the tag **${name}**!`
+                            content: `**${name}** etiketi başarıyla silindi!`
                         });
 
                         break;
@@ -166,7 +166,7 @@ export default definePlugin({
                             .join("\n");
 
                         sendBotMessage(ctx.channel.id, {
-                            content: content || "Woops! There are no tags yet, use `/tags create` to create one!",
+                            content: content || "Hay aksi! Henüz hiç etiket yok, oluşturmak için `/tags create` komutunu kullan!",
                         });
 
                         break;

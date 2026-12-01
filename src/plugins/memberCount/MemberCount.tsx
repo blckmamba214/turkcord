@@ -106,7 +106,7 @@ export function MemberCount({ isTooltip, tooltipGuildId }: { isTooltip?: true; t
 
     return (
         <div className={cl("widget", { tooltip: isTooltip, "member-list": !isTooltip })}>
-            <Tooltip text={`${formattedOnlineCount} online in this channel`} position="bottom">
+            <Tooltip text={`Bu kanalda ${formattedOnlineCount} çevrimiçi`} position="bottom">
                 {props => (
                     <div {...props} className={cl("container")}>
                         <CircleIcon className={cl("online-count")} />
@@ -115,7 +115,7 @@ export function MemberCount({ isTooltip, tooltipGuildId }: { isTooltip?: true; t
                 )}
             </Tooltip>
 
-            <Tooltip text={`${numberFormat(totalCount)} total server members`} position="bottom">
+            <Tooltip text={`Sunucuda toplam ${numberFormat(totalCount)} üye`} position="bottom">
                 {props => (
                     <div {...props} className={cl("container")}>
                         <CircleIcon className={cl("total-count")} />
@@ -125,7 +125,7 @@ export function MemberCount({ isTooltip, tooltipGuildId }: { isTooltip?: true; t
             </Tooltip>
 
             {includeVoice && voiceActivityCount > 0 &&
-                <Tooltip text={`${formattedVoiceCount} members in voice`} position="bottom">
+                <Tooltip text={`Seste ${formattedVoiceCount} üye`} position="bottom">
                     {props => (
                         <div {...props} className={cl("container")}>
                             <VoiceIcon className={cl("voice-icon")} />

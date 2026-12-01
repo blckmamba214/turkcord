@@ -75,46 +75,46 @@ const messageFetchQueue = new Queue();
 
 const settings = definePluginSettings({
     messageBackgroundColor: {
-        description: "Background color for messages in rich embeds",
+        description: "Zengin gömülü içeriklerdeki mesajlar için arka plan rengi",
         type: OptionType.BOOLEAN
     },
     automodEmbeds: {
-        description: "Use automod embeds instead of rich embeds (smaller but less info)",
+        description: "Zengin gömülü içerikler yerine AutoMod gömülü içeriklerini kullan (daha küçük ama daha az bilgi)",
         type: OptionType.SELECT,
         options: [
             {
-                label: "Always use automod embeds",
+                label: "Her zaman AutoMod gömülü içeriklerini kullan",
                 value: "always"
             },
             {
-                label: "Prefer automod embeds, but use rich embeds if some content can't be shown",
+                label: "AutoMod gömülü içeriklerini tercih et, ama bazı içerikler gösterilemiyorsa zengin gömülü içerik kullan",
                 value: "prefer"
             },
             {
-                label: "Never use automod embeds",
+                label: "AutoMod gömülü içeriklerini asla kullanma",
                 value: "never",
                 default: true
             }
         ]
     },
     listMode: {
-        description: "Whether to use ID list as blacklist or whitelist",
+        description: "ID listesi kara liste olarak mı yoksa beyaz liste olarak mı kullanılsın",
         type: OptionType.SELECT,
         options: [
             {
-                label: "Blacklist",
+                label: "Kara liste",
                 value: "blacklist",
                 default: true
             },
             {
-                label: "Whitelist",
+                label: "Beyaz liste",
                 value: "whitelist"
             }
         ]
     },
     idList: {
-        displayName: "ID List",
-        description: "Guild/channel/user IDs to blacklist or whitelist (separate with comma)",
+        displayName: "ID Listesi",
+        description: "Kara listeye veya beyaz listeye alınacak sunucu/kanal/kullanıcı ID'leri (virgülle ayır)",
         type: OptionType.STRING,
         default: "",
         multiline: true,
@@ -123,7 +123,7 @@ const settings = definePluginSettings({
         type: OptionType.COMPONENT,
         component: () => (
             <Button onClick={() => messageCache.clear()}>
-                Clear the linked message cache
+                Bağlantılı mesaj önbelleğini temizle
             </Button>
         )
     }
@@ -193,9 +193,9 @@ function getImages(message: Message): Attachment[] {
 
 function noContent(attachments: number, embeds: number) {
     if (!attachments && !embeds) return "";
-    if (!attachments) return `[no content, ${embeds} embed${embeds !== 1 ? "s" : ""}]`;
-    if (!embeds) return `[no content, ${attachments} attachment${attachments !== 1 ? "s" : ""}]`;
-    return `[no content, ${attachments} attachment${attachments !== 1 ? "s" : ""} and ${embeds} embed${embeds !== 1 ? "s" : ""}]`;
+    if (!attachments) return `[içerik yok, ${embeds} gömülü içerik]`;
+    if (!embeds) return `[içerik yok, ${attachments} ek]`;
+    return `[içerik yok, ${attachments} ek ve ${embeds} gömülü içerik]`;
 }
 
 function requiresRichEmbed(message: Message) {
@@ -290,9 +290,9 @@ function MessageEmbedAccessory({ message }: { message: Message; }) {
 }
 
 function getChannelLabelAndIconUrl(channel: Channel) {
-    if (channel.isDM()) return ["Direct Message", IconUtils.getUserAvatarURL(UserStore.getUser(channel.recipients[0]))];
-    if (channel.isGroupDM()) return ["Group DM", IconUtils.getChannelIconURL(channel)];
-    return ["Server", IconUtils.getGuildIconURL(GuildStore.getGuild(channel.guild_id))];
+    if (channel.isDM()) return ["Direkt Mesaj",IconUtils.getUserAvatarURL(UserStore.getUser(channel.recipients[0]))];
+    if (channel.isGroupDM()) return ["Grup DM",IconUtils.getChannelIconURL(channel)];
+    return ["Sunucu",IconUtils.getGuildIconURL(GuildStore.getGuild(channel.guild_id))];
 }
 
 function ChannelMessageEmbedAccessory({ message, channel }: MessageEmbedProps): JSX.Element | null {
@@ -382,7 +382,7 @@ function AutomodEmbedAccessory(props: MessageEmbedProps): JSX.Element | null {
 
 export default definePlugin({
     name: "MessageLinkEmbeds",
-    description: "Adds a preview to messages that link another message",
+    description: "Başka bir mesaja bağlantı veren mesajlara önizleme ekler",
     tags: ["Chat", "Appearance"],
     authors: [Devs.TheSun, Devs.Ven, Devs.RyanCaoDev],
     dependencies: ["MessageAccessoriesAPI", "MessageUpdaterAPI", "UserSettingsAPI"],

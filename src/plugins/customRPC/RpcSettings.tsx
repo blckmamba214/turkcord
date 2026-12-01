@@ -43,8 +43,8 @@ interface SelectOption<T> {
 }
 
 const makeValidator = (maxLength: number, isRequired = false) => (value: string) => {
-    if (isRequired && !value) return "This field is required.";
-    if (value.length > maxLength) return `Must be not longer than ${maxLength} characters.`;
+    if (isRequired && !value) return "Bu alan zorunludur.";
+    if (value.length > maxLength) return `En fazla ${maxLength} karakter olabilir.`;
     return true;
 };
 
@@ -52,7 +52,7 @@ const maxLength128 = makeValidator(128);
 
 function isAppIdValid(value: string) {
     if (value && !/^\d{16,21}$/.test(value)) {
-        return "Must be a valid Discord ID.";
+        return "Geçerli bir Discord ID'si olmalı.";
     }
     return true;
 }
@@ -72,8 +72,8 @@ function editProfile(changes: Partial<RpcProfile>) {
 }
 
 function isStreamLinkValid(value: string) {
-    if (!/https?:\/\/(www\.)?(twitch\.tv|youtube\.com)\/\w+/.test(value)) return "Streaming link must be a valid URL.";
-    if (value && value.length > 512) return "Streaming link must be not longer than 512 characters.";
+    if (!/https?:\/\/(www\.)?(twitch\.tv|youtube\.com)\/\w+/.test(value)) return "Yayın bağlantısı geçerli bir URL olmalı.";
+    if (value && value.length > 512) return "Yayın bağlantısı en fazla 512 karakter olabilir.";
     return true;
 }
 
@@ -82,20 +82,20 @@ function parseNumber(value: string) {
 }
 
 function isNumberValid(value: number) {
-    if (isNaN(value)) return "Must be a number.";
-    if (value < 0) return "Must be a positive number.";
+    if (isNaN(value)) return "Bir sayı olmalı.";
+    if (value < 0) return "Pozitif bir sayı olmalı.";
     return true;
 }
 
 function isUrlValid(value: string) {
-    if (value && !/^https?:\/\/.+/.test(value)) return "Must be a valid URL.";
+    if (value && !/^https?:\/\/.+/.test(value)) return "Geçerli bir URL olmalı.";
     return true;
 }
 
 function isImageKeyValid(value: string) {
-    if (/https?:\/\/(cdn|media)\.discordapp\.(com|net)\//.test(value)) return "Don't use a Discord link. Use an Imgur image link instead.";
-    if (/https?:\/\/(?!i\.)?imgur\.com\//.test(value)) return "Imgur link must be a direct link to the image (e.g. https://i.imgur.com/...). Right click the image and click 'Copy image address'";
-    if (/https?:\/\/(?!media\.)?tenor\.com\//.test(value)) return "Tenor link must be a direct link to the image (e.g. https://media.tenor.com/...). Right click the GIF and click 'Copy image address'";
+    if (/https?:\/\/(cdn|media)\.discordapp\.(com|net)\//.test(value)) return "Discord bağlantısı kullanma. Bunun yerine bir Imgur görsel bağlantısı kullan.";
+    if (/https?:\/\/(?!i\.)?imgur\.com\//.test(value)) return "Imgur bağlantısı doğrudan görsele gitmeli (ör. https://i.imgur.com/...). Görsele sağ tıkla ve 'Resim adresini kopyala'ya tıkla";
+    if (/https?:\/\/(?!media\.)?tenor\.com\//.test(value)) return "Tenor bağlantısı doğrudan görsele gitmeli (ör. https://media.tenor.com/...). GIF'e sağ tıkla ve 'Resim adresini kopyala'ya tıkla";
     return true;
 }
 
@@ -132,7 +132,7 @@ function SingleSetting<T>({ settingsKey, label, disabled, isValid, transform }: 
             <Heading>{label}</Heading>
             <TextInput
                 type="text"
-                placeholder={"Enter a value"}
+                placeholder={"Bir değer gir"}
                 value={state}
                 onChange={handleChange}
                 disabled={disabled}
@@ -147,7 +147,7 @@ function SelectSetting<T>({ settingsKey, label, options, disabled }: SelectOptio
         <div className={cl("single", { disabled })}>
             <Heading>{label}</Heading>
             <Select
-                placeholder={"Select an option"}
+                placeholder={"Bir seçenek seç"}
                 options={options}
                 maxVisibleItems={5}
                 closeOnSelect={true}
@@ -168,16 +168,16 @@ export function RPCSettings() {
 
     function addProfile() {
         const id = crypto.randomUUID();
-        const newProfile = { id, label: "New profile" };
+        const newProfile = { id, label: "Yeni profil" };
         settings.store.profiles = [...(settings.plain.profiles ?? []), newProfile];
         selectProfile(id);
     }
 
     function deleteProfile(target: RpcProfile) {
         confirmAction({
-            title: "Delete profile",
-            subtitle: `Delete "${target.label}"?`,
-            confirmText: "Delete",
+            title: "Profili sil",
+            subtitle: `"${target.label}" silinsin mi?`,
+            confirmText: "Sil",
             onConfirm() {
                 settings.store.profiles = settings.plain.profiles!.filter(p => p.id !== target.id);
                 selectProfile(selectedProfile()?.id);
@@ -187,12 +187,12 @@ export function RPCSettings() {
 
     return (
         <div className={cl("root")}>
-            <Heading>Profile</Heading>
+            <Heading>Profil</Heading>
             <Select
-                placeholder="Select a profile"
+                placeholder="Bir profil seç"
                 options={[
-                    ...profiles.map(p => ({ label: p.label || "Unnamed profile", value: p.id })),
-                    { label: "Add profile", value: "add" }
+                    ...profiles.map(p => ({ label: p.label || "Adsız profil", value: p.id })),
+                    { label: "Profil ekle", value: "add" }
                 ]}
                 renderOptionLabel={({ label, value }) => value === "add"
                     ? <Flex alignItems="center" gap=".5em"><PlusIcon width={16} height={16} />{label}</Flex>
@@ -211,14 +211,14 @@ export function RPCSettings() {
             />
             {profile && (
                 <Card key={profile.id} className={cl("root")} defaultPadding>
-                    <Heading>Profile name</Heading>
+                    <Heading>Profil adı</Heading>
                     <TextInput value={profile.label} onChange={label => editProfile({ label })} />
 
                     <ActivityPreview profile={profile} />
                     <ActivityEditor profile={profile} />
 
                     <Button variant="dangerSecondary" onClick={() => deleteProfile(profile)}>
-                        Delete profile
+                        Profili sil
                     </Button>
                 </Card>
             )}
@@ -231,50 +231,50 @@ function ActivityEditor({ profile: s }: { profile: RpcProfile; }) {
         <div className={cl("root")}>
             <SelectSetting
                 settingsKey="type"
-                label="Activity Type"
+                label="Etkinlik Türü"
                 options={[
                     {
-                        label: "Playing",
+                        label: "Oynuyor",
                         value: ActivityType.PLAYING,
                         default: true
                     },
                     {
-                        label: "Streaming",
+                        label: "Yayında",
                         value: ActivityType.STREAMING
                     },
                     {
-                        label: "Listening",
+                        label: "Dinliyor",
                         value: ActivityType.LISTENING
                     },
                     {
-                        label: "Watching",
+                        label: "İzliyor",
                         value: ActivityType.WATCHING
                     },
                     {
-                        label: "Competing",
+                        label: "Yarışıyor",
                         value: ActivityType.COMPETING
                     }
                 ]}
             />
 
             <PairSetting data={[
-                { settingsKey: "appID", label: "Application ID (optional)", isValid: isAppIdValid },
-                { settingsKey: "appName", label: "Application Name", isValid: makeValidator(128, true) },
+                { settingsKey: "appID", label: "Uygulama ID'si (isteğe bağlı)", isValid: isAppIdValid },
+                { settingsKey: "appName", label: "Uygulama Adı", isValid: makeValidator(128, true) },
             ]} />
 
             <PairSetting data={[
-                { settingsKey: "details", label: "Detail (line 1)", isValid: maxLength128 },
-                { settingsKey: "detailsURL", label: "Detail URL", isValid: isUrlValid },
+                { settingsKey: "details", label: "Ayrıntı (1. satır)", isValid: maxLength128 },
+                { settingsKey: "detailsURL", label: "Ayrıntı URL'si", isValid: isUrlValid },
             ]} />
 
             <PairSetting data={[
-                { settingsKey: "state", label: "State (line 2)", isValid: maxLength128 },
-                { settingsKey: "stateURL", label: "State URL", isValid: isUrlValid },
+                { settingsKey: "state", label: "Durum (2. satır)", isValid: maxLength128 },
+                { settingsKey: "stateURL", label: "Durum URL'si", isValid: isUrlValid },
             ]} />
 
             <SingleSetting
                 settingsKey="streamLink"
-                label="Stream Link (Twitch or YouTube, only if activity type is Streaming)"
+                label="Yayın Bağlantısı (Twitch veya YouTube, yalnızca etkinlik türü Yayında ise)"
                 disabled={s.type !== ActivityType.STREAMING}
                 isValid={isStreamLinkValid}
             />
@@ -282,14 +282,14 @@ function ActivityEditor({ profile: s }: { profile: RpcProfile; }) {
             <PairSetting data={[
                 {
                     settingsKey: "partySize",
-                    label: "Party Size",
+                    label: "Parti Boyutu",
                     transform: parseNumber,
                     isValid: isNumberValid,
                     disabled: s.type !== ActivityType.PLAYING,
                 },
                 {
                     settingsKey: "partyMaxSize",
-                    label: "Maximum Party Size",
+                    label: "Azami Parti Boyutu",
                     transform: parseNumber,
                     isValid: isNumberValid,
                     disabled: s.type !== ActivityType.PLAYING,
@@ -299,49 +299,49 @@ function ActivityEditor({ profile: s }: { profile: RpcProfile; }) {
             <Divider />
 
             <PairSetting data={[
-                { settingsKey: "imageBig", label: "Large Image URL/Key", isValid: isImageKeyValid },
-                { settingsKey: "imageBigTooltip", label: "Large Image Text", isValid: maxLength128 },
+                { settingsKey: "imageBig", label: "Büyük Görsel URL'si/Anahtarı", isValid: isImageKeyValid },
+                { settingsKey: "imageBigTooltip", label: "Büyük Görsel Metni", isValid: maxLength128 },
             ]} />
-            <SingleSetting settingsKey="imageBigURL" label="Large Image clickable URL" isValid={isUrlValid} />
+            <SingleSetting settingsKey="imageBigURL" label="Büyük Görselin tıklanabilir URL'si" isValid={isUrlValid} />
 
             <PairSetting data={[
-                { settingsKey: "imageSmall", label: "Small Image URL/Key", isValid: isImageKeyValid },
-                { settingsKey: "imageSmallTooltip", label: "Small Image Text", isValid: maxLength128 },
+                { settingsKey: "imageSmall", label: "Küçük Görsel URL'si/Anahtarı", isValid: isImageKeyValid },
+                { settingsKey: "imageSmallTooltip", label: "Küçük Görsel Metni", isValid: maxLength128 },
             ]} />
-            <SingleSetting settingsKey="imageSmallURL" label="Small Image clickable URL" isValid={isUrlValid} />
+            <SingleSetting settingsKey="imageSmallURL" label="Küçük Görselin tıklanabilir URL'si" isValid={isUrlValid} />
 
             <Divider />
 
             <PairSetting data={[
-                { settingsKey: "buttonOneText", label: "Button1 Text", isValid: makeValidator(31) },
-                { settingsKey: "buttonOneURL", label: "Button1 URL", isValid: isUrlValid },
+                { settingsKey: "buttonOneText", label: "1. Buton Metni", isValid: makeValidator(31) },
+                { settingsKey: "buttonOneURL", label: "1. Buton URL'si", isValid: isUrlValid },
             ]} />
             <PairSetting data={[
-                { settingsKey: "buttonTwoText", label: "Button2 Text", isValid: makeValidator(31) },
-                { settingsKey: "buttonTwoURL", label: "Button2 URL", isValid: isUrlValid },
+                { settingsKey: "buttonTwoText", label: "2. Buton Metni", isValid: makeValidator(31) },
+                { settingsKey: "buttonTwoURL", label: "2. Buton URL'si", isValid: isUrlValid },
             ]} />
 
             <Divider />
 
             <SelectSetting
                 settingsKey="timestampMode"
-                label="Timestamp Mode"
+                label="Zaman Damgası Modu"
                 options={[
                     {
-                        label: "None",
+                        label: "Yok",
                         value: TimestampMode.NONE,
                         default: true
                     },
                     {
-                        label: "Since discord open",
+                        label: "Discord açıldığından beri",
                         value: TimestampMode.NOW
                     },
                     {
-                        label: "Same as your current time (not reset after 24h)",
+                        label: "Şu anki saatinle aynı (24 saat sonra sıfırlanmaz)",
                         value: TimestampMode.TIME
                     },
                     {
-                        label: "Custom",
+                        label: "Özel",
                         value: TimestampMode.CUSTOM
                     }
                 ]}
@@ -350,14 +350,14 @@ function ActivityEditor({ profile: s }: { profile: RpcProfile; }) {
             <PairSetting data={[
                 {
                     settingsKey: "startTime",
-                    label: "Start Timestamp (in milliseconds)",
+                    label: "Başlangıç Zaman Damgası (milisaniye)",
                     transform: parseNumber,
                     isValid: isNumberValid,
                     disabled: s.timestampMode !== TimestampMode.CUSTOM,
                 },
                 {
                     settingsKey: "endTime",
-                    label: "End Timestamp (in milliseconds)",
+                    label: "Bitiş Zaman Damgası (milisaniye)",
                     transform: parseNumber,
                     isValid: isNumberValid,
                     disabled: s.timestampMode !== TimestampMode.CUSTOM,

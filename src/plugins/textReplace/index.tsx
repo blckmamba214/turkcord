@@ -75,13 +75,13 @@ const settings = definePluginSettings({
                 <>
                     <TextReplaceTesting />
                     <TextReplace
-                        title="Simple Replacements"
-                        description="Simple find and replace rules. For example, find 'brb' and replace it with 'be right back'"
+                        title="Basit Değiştirmeler"
+                        description="Basit bul ve değiştir kuralları. Örneğin 'slm' metnini bulup 'selam' ile değiştir"
                         rulesArray={stringRules}
                     />
                     <TextReplace
-                        title="Regex Replacements"
-                        description="More powerful replacements using Regular Expressions. This section is for advanced users. If you don't understand it, just ignore it"
+                        title="Regex Değiştirmeleri"
+                        description="Düzenli ifadeler (regex) kullanan daha güçlü değiştirmeler. Bu bölüm ileri düzey kullanıcılar içindir. Anlamıyorsan görmezden gel"
                         rulesArray={regexRules}
                         isRegex
                     />
@@ -92,12 +92,12 @@ const settings = definePluginSettings({
     stringRules: {
         type: OptionType.CUSTOM,
         default: makeEmptyRuleArray(),
-        description: "Rules for replacing text using string matching."
+        description: "Metin eşleştirmesiyle metin değiştirme kuralları."
     },
     regexRules: {
         type: OptionType.CUSTOM,
         default: makeEmptyRuleArray(),
-        description: "Rules for replacing text using regular expressions."
+        description: "Düzenli ifadelerle (regex) metin değiştirme kuralları."
     }
 });
 
@@ -241,7 +241,7 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
                 <Paragraph>{description}</Paragraph>
                 <div className={cl("search-input")}>
                     <TextInput
-                        placeholder="Search for a rule..."
+                        placeholder="Kural ara..."
                         value={searchQuery}
                         onChange={setSearchQuery}
                     />
@@ -249,7 +249,7 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
             </div>
             <Flex flexDirection="column" style={{ gap: "0.5em", paddingBottom: "1.25em" }}>
                 {!filteredRules.length && searchQuery && (
-                    <Paragraph>No rules match your search criteria.</Paragraph>
+                    <Paragraph>Arama ölçütlerinle eşleşen kural yok.</Paragraph>
                 )}
                 {filteredRules.map(({ rule, index }) =>
                     <div
@@ -269,26 +269,26 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
                                 <>
                                     <div className={cl("input-grid")}>
                                         <TextRow
-                                            label="Name"
-                                            description="An optional name to help you identify this rule."
+                                            label="Ad"
+                                            description="Bu kuralı tanımana yardımcı olacak isteğe bağlı bir ad."
                                             value={rule.name ?? ""}
                                             onChange={e => onChange(e, index, "name")}
                                         />
                                         <TextRow
-                                            label="Find"
-                                            description={isRegex ? "The regex pattern" : "The text to replace"}
+                                            label="Bul"
+                                            description={isRegex ? "Regex deseni" : "Değiştirilecek metin"}
                                             value={rule.find}
                                             onChange={e => onChange(e, index, "find")}
                                         />
                                         <TextRow
-                                            label="Replace"
-                                            description="The text to replace the found text with"
+                                            label="Değiştir"
+                                            description="Bulunan metnin yerine konacak metin"
                                             value={rule.replace}
                                             onChange={e => onChange(e, index, "replace")}
                                         />
                                         <TextRow
-                                            label="Only if includes"
-                                            description="Optionally, only apply this rule if the message includes this text."
+                                            label="Yalnızca şunu içeriyorsa"
+                                            description="İsteğe bağlı: bu kuralı yalnızca mesaj bu metni içeriyorsa uygula."
                                             value={rule.onlyIfIncludes}
                                             onChange={e => onChange(e, index, "onlyIfIncludes")}
                                         />
@@ -299,7 +299,7 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
                                         variant="dangerPrimary"
                                         onClick={() => onClickRemove(index)}
                                     >
-                                        Delete Rule
+                                        Kuralı Sil
                                     </Button>
                                 </>
                             )}
@@ -320,8 +320,8 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
                                     {rule.name
                                         ? rule.name
                                         : isEmptyRule(rule)
-                                            ? `Empty Rule ${index + 1}`
-                                            : `Rule ${index + 1} - ${rule.find}`
+                                            ? `Boş Kural ${index + 1}`
+                                            : `Kural ${index + 1} - ${rule.find}`
                                     }
                                 </Paragraph>
                             </div>
@@ -335,7 +335,7 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
                     }}
                     disabled={rulesArray.length > 0 && isEmptyRule(rulesArray[rulesArray.length - 1])}
                 >
-                    Add Rule
+                    Kural Ekle
                 </Button>
             </Flex>
         </>
@@ -347,10 +347,10 @@ function TextReplaceTesting() {
 
     return (
         <div>
-            <Heading className={Margins.bottom8}>Rule Tester</Heading>
+            <Heading className={Margins.bottom8}>Kural Test Aracı</Heading>
             <Flex flexDirection="column" gap={6}>
-                <TextInput placeholder="Type a message to test rules on" onChange={setValue} />
-                <TextInput placeholder="Message with rules applied" editable={false} value={applyRules(value)} style={{ opacity: 0.7 }} />
+                <TextInput placeholder="Kuralları denemek için bir mesaj yaz" onChange={setValue} />
+                <TextInput placeholder="Kuralların uygulandığı mesaj" editable={false} value={applyRules(value)} style={{ opacity: 0.7 }} />
             </Flex>
         </div>
     );
@@ -387,7 +387,7 @@ function applyRules(content: string): string {
 const TEXT_REPLACE_RULES_CHANNEL_ID = "1102784112584040479";
 export default definePlugin({
     name: "TextReplace",
-    description: "Replace text in your messages. You can find pre-made rules in the #textreplace-rules channel in Vencord's Server",
+    description: "Mesajlarındaki metinleri değiştirir. Hazır kuralları Vencord sunucusundaki #textreplace-rules kanalında bulabilirsin",
     tags: ["Chat", "Customisation", "Utility"],
     authors: [Devs.AutumnVN, Devs.TheKodeToad],
 

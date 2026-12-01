@@ -35,8 +35,8 @@ function makeHeader(fileName: string, opts: Partial<UserThemeHeader> = {}): User
     return {
         fileName,
         name: opts.name ?? fileName.replace(/\.css$/i, ""),
-        author: opts.author ?? "Unknown Author",
-        description: opts.description ?? "A Discord Theme.",
+        author: opts.author ?? "Bilinmeyen Yazar",
+        description: opts.description ?? "Bir Discord teması.",
         version: opts.version,
         license: opts.license,
         source: opts.source,

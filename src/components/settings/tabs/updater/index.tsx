@@ -44,19 +44,19 @@ function VesktopSection() {
     return (
         <Flex className={Margins.bottom20} flexDirection="column" gap="1em">
             <Card variant="info">
-                <Heading className={Margins.bottom8}>Vesktop & Vencord</Heading>
-                <Paragraph>Vesktop and Vencord are two separate things. This updater is for Vencord.</Paragraph>
+                <Heading className={Margins.bottom8}>Vesktop & Türkcord</Heading>
+                <Paragraph>Vesktop ve Türkcord iki ayrı şeydir. Bu güncelleyici Türkcord içindir.</Paragraph>
                 <Paragraph className={Margins.top8}>
-                    You receive separate popups for Vesktop updates. You can also manually update by installing the <Link href="https://vesktop.dev/install">latest version</Link>.
+                    Vesktop güncellemeleri için ayrı bildirim pencereleri alırsın. Ayrıca <Link href="https://vesktop.dev/install">en son sürümü</Link> kurarak elle de güncelleyebilirsin.
                 </Paragraph>
             </Card>
 
             {isVesktopOutdated && (
                 <Card variant="warning">
-                    <Heading className={Margins.bottom8}>Vesktop Outdated</Heading>
+                    <Heading className={Margins.bottom8}>Vesktop Güncel Değil</Heading>
                     <Flex flexDirection="column" gap="0.5em">
-                        <Paragraph>Your version of Vesktop is outdated!</Paragraph>
-                        <Button variant="link" onClick={() => VesktopNative.app.openUpdater()}>Open Vesktop Updater</Button>
+                        <Paragraph>Kullandığın Vesktop sürümü güncel değil!</Paragraph>
+                        <Button variant="link" onClick={() => VesktopNative.app.openUpdater()}>Vesktop Güncelleyicisini Aç</Button>
                     </Flex>
                 </Card>
             )}
@@ -68,7 +68,7 @@ function Updater() {
     const settings = useSettings(["autoUpdate", "autoUpdateNotification"]);
 
     const [repo, err, repoPending] = useAwaiter(getRepo, {
-        fallbackValue: "Loading...",
+        fallbackValue: "Yükleniyor...",
         onError: e => UpdateLogger.error("Failed to retrieve repo", err)
     });
 
@@ -83,15 +83,15 @@ function Updater() {
 
             <div className="vc-settings-switches">
                 <FormSwitch
-                    title="Automatically update"
-                    description="Automatically update Vencord without confirmation prompt"
+                    title="Otomatik güncelle"
+                    description="Türkcord'u onay istemeden otomatik olarak güncelle"
                     value={settings.autoUpdate}
                     onChange={(v: boolean) => settings.autoUpdate = v}
                     hideBorder
                 />
                 <FormSwitch
-                    title="Get notified when an automatic update completes"
-                    description="Show a notification when Vencord automatically updates"
+                    title="Otomatik güncelleme tamamlandığında bildirim al"
+                    description="Türkcord otomatik olarak güncellendiğinde bir bildirim göster"
                     value={settings.autoUpdateNotification}
                     onChange={(v: boolean) => settings.autoUpdateNotification = v}
                     disabled={!settings.autoUpdate}
@@ -99,13 +99,13 @@ function Updater() {
                 />
             </div>
 
-            <Heading className={classes(Margins.top20, Margins.bottom8)}>Repo</Heading>
+            <Heading className={classes(Margins.top20, Margins.bottom8)}>Depo</Heading>
 
             <Paragraph>
                 {repoPending
                     ? repo
                     : err
-                        ? "Failed to retrieve - check console"
+                        ? "Alınamadı - konsola bak"
                         : (
                             <Link href={repo}>
                                 {repo.split("/").slice(-2).join("/")}
@@ -118,7 +118,7 @@ function Updater() {
 
             <Divider className={classes(Margins.top16, Margins.bottom16)} />
 
-            <Heading className={Margins.bottom8}>Updates</Heading>
+            <Heading className={Margins.bottom8}>Güncellemeler</Heading>
 
             {isNewer
                 ? <Newer {...commonProps} />
@@ -130,4 +130,4 @@ function Updater() {
 
 export default IS_UPDATER_DISABLED
     ? null
-    : wrapTab(Updater, "Updater");
+    : wrapTab(Updater, "Güncelleyici");

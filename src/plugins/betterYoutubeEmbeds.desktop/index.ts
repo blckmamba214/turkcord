@@ -11,13 +11,13 @@ import definePlugin, { OptionType } from "@utils/types";
 const settings = definePluginSettings({
     fixBlockedEmbeds: {
         type: OptionType.BOOLEAN,
-        description: "Restore videos blocked from displaying in Discord, for example by UMG",
+        description: "Discord'da gösterilmesi engellenen (örneğin UMG tarafından) videoları geri getir",
         default: true,
         restartNeeded: true
     },
     blockAds: {
         type: OptionType.BOOLEAN,
-        description: "Blocks ads in YouTube embeds and WatchTogether. Video may take some seconds to load, due to YouTube's anti-ad measures",
+        description: "YouTube gömülerindeki ve WatchTogether'daki reklamları engeller. YouTube'un reklam engelleyici karşıtı önlemleri nedeniyle videonun yüklenmesi birkaç saniye sürebilir",
         default: true
     }
 });
@@ -31,7 +31,7 @@ if (!BetterYouTubeEmbeds && (FixYoutubeEmbeds?.enabled || YoutubeAdblock?.enable
 
 export default definePlugin({
     name: "BetterYouTubeEmbeds",
-    description: "Block ads & bypass UMG blocks",
+    description: "Reklamları engeller ve UMG engellerini aşar",
     tags: ["Media", "Utility"],
     searchTerms: ["YoutubeAdblock", "FixYoutubeEmbeds"],
     authors: [Devs.coolelectronics, Devs.ImLvna, Devs.Ven],

@@ -42,7 +42,7 @@ async function lookupApp(applicationId: string): Promise<string> {
 let ws: WebSocket;
 export default definePlugin({
     name: "WebRichPresence (arRPC)",
-    description: "Client plugin for arRPC to enable RPC on Discord Web (experimental)",
+    description: "Discord Web'de RPC'yi etkinleştirmek için arRPC istemci eklentisi (deneysel)",
     tags: ["Activity", "Utility"],
     authors: [Devs.Ducko],
     reporterTestable: ReporterTestable.None,
@@ -50,9 +50,9 @@ export default definePlugin({
 
     settingsAboutComponent: () => (
         <>
-            <Heading className={Margins.bottom8}>How to use arRPC</Heading>
+            <Heading className={Margins.bottom8}>arRPC nasıl kullanılır</Heading>
             <Paragraph>
-                <Link href="https://github.com/OpenAsar/arrpc/tree/main#server">Follow the instructions in the GitHub repo</Link> to get the server running, and then enable the plugin.
+                Sunucuyu çalıştırmak için <Link href="https://github.com/OpenAsar/arrpc/tree/main#server">GitHub deposundaki talimatları izle</Link>, ardından eklentiyi etkinleştir.
             </Paragraph>
         </>
     ),
@@ -86,8 +86,8 @@ export default definePlugin({
         const connectionSuccessful = await new Promise(res => setTimeout(() => res(ws.readyState === WebSocket.OPEN), 5000)); // check if open after 5s
         if (!connectionSuccessful) {
             showNotice({
-                message: "Failed to connect to arRPC, is it running?",
-                buttonText: "Retry",
+                message: "arRPC'ye bağlanılamadı, çalışıyor mu?",
+                buttonText: "Yeniden dene",
                 color: NoticeColors.WARNING,
                 callback: ({ dismiss }) => {
                     dismiss();
@@ -98,7 +98,7 @@ export default definePlugin({
             return;
         }
 
-        showToast({ text: "Connected to arRPC", variant: "success" });
+        showToast({ text: "arRPC'ye bağlanıldı", variant: "success" });
     },
 
     stop() {

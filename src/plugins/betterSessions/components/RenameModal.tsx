@@ -44,22 +44,22 @@ export function RenameModal({ props, session, state }: { props: RenderModalProps
     return (
         <Modal
             {...props}
-            title="Rename"
+            title="Yeniden Adlandır"
             actions={[
                 {
-                    text: "Cancel",
+                    text: "İptal",
                     variant: "secondary",
                     onClick: () => props.onClose()
                 },
                 {
-                    text: "Save",
+                    text: "Kaydet",
                     variant: "primary",
                     onClick: onSaveClick
                 }
             ]}
         >
             <div>
-                <Heading className={Margins.bottom8}>New device name</Heading>
+                <Heading className={Margins.bottom8}>Yeni cihaz adı</Heading>
                 <TextInput
                     style={{ marginBottom: "10px" }}
                     placeholder={getDefaultName(session.client_info)}
@@ -78,7 +78,7 @@ export function RenameModal({ props, session, state }: { props: RenderModalProps
                     }}
                     onClick={() => setValue("")}
                 >
-                    Reset Name
+                    Adı Sıfırla
                 </TextButton>
             </div>
         </Modal>

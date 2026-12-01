@@ -15,7 +15,7 @@ function preventMiddleClick(e: MouseEvent) {
 
 export default definePlugin({
     name: "NoMiddleClickPaste",
-    description: "Disable Linux middle-click paste - Linux only",
+    description: "Linux'taki orta tıkla yapıştırmayı devre dışı bırakır - yalnızca Linux",
     authors: [Devs.Darxoon],
     hidden: !IS_LINUX,
 

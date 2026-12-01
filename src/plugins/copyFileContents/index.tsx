@@ -21,7 +21,7 @@ const CheckMarkIcon = () => {
 
 export default definePlugin({
     name: "CopyFileContents",
-    description: "Adds a button to text file attachments to copy their contents",
+    description: "Metin dosyası eklerine içeriklerini kopyalamak için bir buton ekler",
     tags: ["Utility"],
     authors: [Devs.Obsidian, Devs.Nuckyz],
     patches: [
@@ -46,7 +46,7 @@ export default definePlugin({
         const [recentlyCopied, setRecentlyCopied] = useState(false);
 
         return (
-            <Tooltip text={recentlyCopied ? "Copied!" : bytesLeft > 0 ? "File too large to copy" : "Copy File Contents"}>
+            <Tooltip text={recentlyCopied ? "Kopyalandı!" : bytesLeft > 0 ? "Dosya kopyalanamayacak kadar büyük" : "Dosya İçeriğini Kopyala"}>
                 {tooltipProps => (
                     <div
                         {...tooltipProps}

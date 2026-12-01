@@ -57,11 +57,11 @@ async function setManifest() {
         orientation: "any",
         categories: ["social"],
         shortcuts: [
-            ["Friends", "/channels/@me"],
-            ["Message Requests", "/message-requests"],
-            ["Discover", "/discovery/servers"],
-            ["Quests", "/quest-home"],
-            ["Settings", "/settings/account"]
+            ["Arkadaşlar", "/channels/@me"],
+            ["Mesaj İstekleri", "/message-requests"],
+            ["Keşfet", "/discovery/servers"],
+            ["Görevler", "/quest-home"],
+            ["Ayarlar", "/settings/account"]
         ].map(([name, path]) => ({ name, url: endpoint + path, icons: [{ src: icon, sizes: "256x256" }] })),
         protocol_handlers: [{ protocol: "web+discord", url: appUrl + "?protocol=%s" }],
         launch_handler: { client_mode: "focus-existing" },
@@ -98,7 +98,7 @@ async function setManifest() {
 
 export default definePlugin({
     name: "WebPWA",
-    description: "Makes Discord installable as an App (PWA). Enables notification badges, global key-binds and Discord's custom title bar.",
+    description: "Discord'u uygulama (PWA) olarak yüklenebilir hale getirir. Bildirim rozetlerini, genel tuş atamalarını ve Discord'un özel başlık çubuğunu etkinleştirir.",
     authors: [Devs.ThaUnknown],
     tags: ["Utility"],
     managedStyle,
@@ -203,7 +203,7 @@ export default definePlugin({
 
     renderKeybindsButton: () => (
         <div>
-            Custom global Push To X keybinds are supported. Navigate to <a onClick={() => { window.postMessage({ type: "OPEN_SHORTCUTS" }, "*"); }}>about://extensions/shortcuts</a> to change them. Hold To X keybinds are not supported.
+            Özel genel bas-konuş türü (Push To X) tuş atamaları desteklenir. Bunları değiştirmek için <a onClick={() => { window.postMessage({ type: "OPEN_SHORTCUTS" }, "*"); }}>about://extensions/shortcuts</a> adresine git. Basılı tutmalı (Hold To X) tuş atamaları desteklenmez.
         </div>
     ),
 

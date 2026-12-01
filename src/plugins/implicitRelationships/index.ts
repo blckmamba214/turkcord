@@ -27,7 +27,7 @@ const settings = definePluginSettings(
         sortByAffinity: {
             type: OptionType.BOOLEAN,
             default: true,
-            description: "Whether to sort implicit relationships by their affinity to you.",
+            description: "Örtük ilişkilerin sana olan yakınlığına göre sıralanıp sıralanmayacağı.",
             restartNeeded: true
         },
     }
@@ -35,7 +35,7 @@ const settings = definePluginSettings(
 
 export default definePlugin({
     name: "ImplicitRelationships",
-    description: "Shows your implicit relationships in the Friends tab.",
+    description: "Örtük ilişkilerini Arkadaşlar sekmesinde gösterir.",
     tags: ["Friends", "Servers"],
     authors: [Devs.Dolfies],
     settings,

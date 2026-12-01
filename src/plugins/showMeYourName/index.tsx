@@ -25,38 +25,38 @@ interface UsernameProps {
 const settings = definePluginSettings({
     mode: {
         type: OptionType.SELECT,
-        description: "How to display usernames and nicks",
+        description: "Kullanıcı adları ve takma adların nasıl gösterileceği",
         options: [
-            { label: "Username then nickname", value: "user-nick", default: true },
-            { label: "Nickname then username", value: "nick-user" },
-            { label: "Username only", value: "user" },
-            { label: "Nickname only", value: "nick" },
+            { label: "Önce kullanıcı adı, sonra takma ad", value: "user-nick", default: true },
+            { label: "Önce takma ad, sonra kullanıcı adı", value: "nick-user" },
+            { label: "Yalnızca kullanıcı adı", value: "user" },
+            { label: "Yalnızca takma ad", value: "nick" },
         ],
     },
     friendNicknames: {
         type: OptionType.SELECT,
-        description: "How to prioritise friend nicknames over server nicknames",
+        description: "Arkadaş takma adlarının sunucu takma adlarına göre önceliği",
         options: [
-            { label: "Show friend nicknames only in direct messages", value: "dms", default: true },
-            { label: "Prefer friend nicknames over server nicknames", value: "always" },
-            { label: "Prefer server nicknames over friend nicknames", value: "fallback" }
+            { label: "Arkadaş takma adlarını yalnızca direkt mesajlarda göster", value: "dms", default: true },
+            { label: "Sunucu takma adları yerine arkadaş takma adlarını tercih et", value: "always" },
+            { label: "Arkadaş takma adları yerine sunucu takma adlarını tercih et", value: "fallback" }
         ]
     },
     displayNames: {
         type: OptionType.BOOLEAN,
-        description: "Use display names in place of usernames",
+        description: "Kullanıcı adları yerine görünen adları kullan",
         default: false
     },
     inReplies: {
         type: OptionType.BOOLEAN,
         default: false,
-        description: "Also apply functionality to reply previews",
+        description: "Yanıt önizlemelerinde de uygula",
     },
 });
 
 export default definePlugin({
     name: "ShowMeYourName",
-    description: "Display usernames next to nicks, or no nicks at all",
+    description: "Kullanıcı adlarını takma adların yanında gösterir ya da takma adları hiç göstermez",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.Rini, Devs.TheKodeToad, Devs.rae],
     patches: [

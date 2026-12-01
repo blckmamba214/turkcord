@@ -23,7 +23,7 @@ export function openCreateTagModal(initialValue: Tag = { name: "", message: "" }
     ));
 }
 
-const EXAMPLE_RESPONSE = "Hello {{user}}! I am feeling {{mood = great}}.";
+const EXAMPLE_RESPONSE = "Merhaba {{user}}! Bugün {{mood = harika}} hissediyorum.";
 
 function CreateTagDialog({ initialValue, modalProps }: { initialValue: Tag; modalProps: RenderModalProps; }) {
     const [name, setName] = useState(initialValue.name);
@@ -36,24 +36,24 @@ function CreateTagDialog({ initialValue, modalProps }: { initialValue: Tag; moda
     const nameAlreadyExists = name !== initialValue.name && getTag(name);
 
     const notice = hasReservedEphemeral
-        ? 'The argument name "ephemeral" is reserved and cannot be used.'
+        ? '"ephemeral" argüman adı ayrılmıştır ve kullanılamaz.'
         : nameAlreadyExists
-            ? `A tag with the name "${name}" already exists and will be overwritten.`
+            ? `"${name}" adında bir etiket zaten var, üzerine yazılacak.`
             : undefined;
 
     return (
         <Modal
             {...modalProps}
-            title={isEdit ? "Edit Tag" : "Create New Tag"}
-            subtitle={isEdit ? "Edit your custom command." : "Create a new tag which will be registered as a slash command."}
+            title={isEdit ? "Etiketi Düzenle" : "Yeni Etiket Oluştur"}
+            subtitle={isEdit ? "Özel komutunu düzenle." : "Slash komutu olarak kaydedilecek yeni bir etiket oluştur."}
             actions={[
                 {
-                    text: "Cancel",
+                    text: "İptal",
                     variant: "secondary",
                     onClick: modalProps.onClose
                 },
                 {
-                    text: isEdit ? "Save" : "Create",
+                    text: isEdit ? "Kaydet" : "Oluştur",
                     variant: "primary",
                     onClick: () => {
                         if (isEdit && initialValue.name !== name) {
@@ -71,23 +71,23 @@ function CreateTagDialog({ initialValue, modalProps }: { initialValue: Tag; moda
         >
             <Flex flexDirection="column" gap={12}>
                 <section>
-                    <Heading className={Margins.bottom8}>Name</Heading>
+                    <Heading className={Margins.bottom8}>Ad</Heading>
                     <TextInput value={name} onChange={setName} placeholder="greet" />
                 </section>
 
                 <section>
-                    <Heading className={Margins.bottom8}>Response</Heading>
+                    <Heading className={Margins.bottom8}>Yanıt</Heading>
                     <TextArea value={message} onChange={setMessage} placeholder={EXAMPLE_RESPONSE} autosize />
                 </section>
 
                 {detectedArguments.length > 0 && (
                     <section>
-                        <Heading className={Margins.bottom8}>Detected Arguments</Heading>
+                        <Heading className={Margins.bottom8}>Algılanan Argümanlar</Heading>
                         <Paragraph>
                             <ul>
                                 {detectedArguments.map(arg => (
                                     <li key={arg.name}>
-                                        &mdash; <b>{arg.name}</b>{arg.defaultValue ? ` (default: ${arg.defaultValue})` : ""}
+                                        &mdash; <b>{arg.name}</b>{arg.defaultValue ? ` (varsayılan: ${arg.defaultValue})` : ""}
                                     </li>
                                 ))}
                             </ul>
@@ -99,23 +99,23 @@ function CreateTagDialog({ initialValue, modalProps }: { initialValue: Tag; moda
                     renderContent={() => (
                         <Flex flexDirection="column" gap={12}>
                             <Paragraph>
-                                Your response can include variables wrapped in double curly braces which will become command arguments, for example <InlineCode>{"Hello {{user}}"}</InlineCode>.
+                                Yanıtın, çift süslü parantez içine alınmış değişkenler içerebilir; bunlar komut argümanlarına dönüşür. Örneğin: <InlineCode>{"Merhaba {{user}}"}</InlineCode>.
                             </Paragraph>
                             <Paragraph>
-                                You can specify arguments with default values by using an equals sign, for example <InlineCode>{"Hello {{user = pal}}"}</InlineCode>.
+                                Eşittir işareti kullanarak argümanlara varsayılan değer verebilirsin. Örneğin: <InlineCode>{"Merhaba {{user = dostum}}"}</InlineCode>.
                             </Paragraph>
 
                             <section>
-                                <Paragraph><b>Example Command response:</b> <InlineCode>{EXAMPLE_RESPONSE}</InlineCode></Paragraph>
-                                <Paragraph><b>Example usage:</b> <InlineCode>{"/greet user:@Clyde"}</InlineCode></Paragraph>
-                                <Paragraph><b>Example output:</b> <InlineCode>{"Hello @Clyde! I am feeling great."}</InlineCode></Paragraph>
+                                <Paragraph><b>Örnek komut yanıtı:</b> <InlineCode>{EXAMPLE_RESPONSE}</InlineCode></Paragraph>
+                                <Paragraph><b>Örnek kullanım:</b> <InlineCode>{"/greet user:@Clyde"}</InlineCode></Paragraph>
+                                <Paragraph><b>Örnek çıktı:</b> <InlineCode>{"Merhaba @Clyde! Bugün harika hissediyorum."}</InlineCode></Paragraph>
                             </section>
                         </Flex>
                     )}
                 >
                     <Flex alignItems="center" gap={8}>
                         <InfoIcon color="var(--text-muted)" height={16} width={16} />
-                        View Arguments guide
+                        Argüman rehberini görüntüle
                     </Flex>
                 </ExpandableSection>
             </Flex>

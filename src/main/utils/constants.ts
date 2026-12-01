@@ -17,13 +17,28 @@
 */
 
 import { app } from "electron";
+import { cpSync, existsSync } from "fs";
 import { join } from "path";
 
 export const DATA_DIR = process.env.VENCORD_USER_DATA_DIR ?? (
     process.env.DISCORD_USER_DATA_DIR
         ? join(process.env.DISCORD_USER_DATA_DIR, "..", "VencordData")
-        : join(app.getPath("userData"), "..", "Vencord")
+        : join(app.getPath("userData"), "..", "Turkcord")
 );
+
+// Türkcord: ilk açılışta mevcut Vencord ayarlarını/temalarını devral (orijinal klasöre dokunulmaz)
+if (!process.env.VENCORD_USER_DATA_DIR && !process.env.DISCORD_USER_DATA_DIR) {
+    try {
+        const eskiVencord = join(app.getPath("userData"), "..", "Vencord");
+        if (!existsSync(join(DATA_DIR, "settings")) && existsSync(join(eskiVencord, "settings"))) {
+            cpSync(join(eskiVencord, "settings"), join(DATA_DIR, "settings"), { recursive: true });
+            if (existsSync(join(eskiVencord, "themes")))
+                cpSync(join(eskiVencord, "themes"), join(DATA_DIR, "themes"), { recursive: true });
+        }
+    } catch (e) {
+        console.error("[Türkcord] Vencord ayarları devralınamadı", e);
+    }
+}
 export const SETTINGS_DIR = join(DATA_DIR, "settings");
 export const THEMES_DIR = join(DATA_DIR, "themes");
 export const QUICK_CSS_PATH = join(SETTINGS_DIR, "quickCss.css");

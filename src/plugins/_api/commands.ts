@@ -22,7 +22,7 @@ import definePlugin from "@utils/types";
 export default definePlugin({
     name: "CommandsAPI",
     authors: [Devs.Arjix],
-    description: "Api required by anything that uses commands",
+    description: "Komut kullanan her şeyin ihtiyaç duyduğu API",
     patches: [
         // obtain BUILT_IN_COMMANDS instance
         {

@@ -12,7 +12,7 @@ import { FluxDispatcher } from "@webpack/common";
 
 const settings = definePluginSettings({
     idleTimeout: {
-        description: "Minutes before Discord goes idle (0 to disable auto-idle)",
+        description: "Discord'un boşta durumuna geçmesi için gereken dakika (otomatik boşta durumunu devre dışı bırakmak için 0)",
         type: OptionType.SLIDER,
         markers: makeRange(0, 60, 5),
         default: 10,
@@ -20,7 +20,7 @@ const settings = definePluginSettings({
         restartNeeded: true // Because of the setInterval patch
     },
     remainInIdle: {
-        description: "When you come back to Discord, remain idle until you confirm you want to go online",
+        description: "Discord'a döndüğünde, çevrimiçi olmak istediğini onaylayana kadar boşta kal",
         type: OptionType.BOOLEAN,
         default: true
     }
@@ -28,7 +28,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "CustomIdle",
-    description: "Allows you to set the time before Discord goes idle (or disable auto-idle)",
+    description: "Discord'un boşta durumuna geçmeden önceki süreyi ayarlamanı (veya otomatik boşta durumunu devre dışı bırakmanı) sağlar",
     tags: ["Activity", "Customisation"],
     authors: [Devs.newwares],
     settings,
@@ -63,7 +63,7 @@ export default definePlugin({
             return;
         }
 
-        const backOnlineMessage = "Welcome back! Click the button to go online. Click the X to stay idle until reload.";
+        const backOnlineMessage = "Tekrar hoş geldin! Çevrimiçi olmak için butona tıkla. Yeniden yüklenene kadar boşta kalmak için X'e tıkla.";
         if (
             currentNotice?.message === backOnlineMessage ||
             noticesQueue.some(notice => notice.message === backOnlineMessage)
@@ -71,7 +71,7 @@ export default definePlugin({
 
         showNotice({
             message: backOnlineMessage,
-            buttonText: "Exit idle",
+            buttonText: "Boşta durumundan çık",
             color: NoticeColors.DEFAULT,
             callback({ dismiss }) {
                 dismiss();

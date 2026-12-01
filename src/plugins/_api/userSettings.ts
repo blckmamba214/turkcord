@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "UserSettingsAPI",
-    description: "Patches Discord's UserSettings to expose their group and name.",
+    description: "Discord'un UserSettings modülünü, grup ve adlarını açığa çıkaracak şekilde yamalar.",
     authors: [Devs.Nuckyz],
 
     patches: [

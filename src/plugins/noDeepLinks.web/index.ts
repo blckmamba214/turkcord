@@ -9,7 +9,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "DisableDeepLinks",
-    description: "Disables Discord's stupid deep linking feature which tries to force you to use their Desktop App",
+    description: "Discord'un seni masaüstü uygulamasını kullanmaya zorlamaya çalışan saçma derin bağlantı özelliğini devre dışı bırakır",
     tags: ["Utility"],
     authors: [Devs.Ven],
     required: true,

@@ -19,14 +19,14 @@ function createPinMenuItem(channelId: string) {
     return (
         <Menu.MenuItem
             id="vc-pin-dm"
-            label="Pin DMs"
+            label="DM'yi Sabitle"
         >
 
             {!pinned && (
                 <>
                     <Menu.MenuItem
                         id="vc-add-category"
-                        label="Add Category"
+                        label="Kategori Ekle"
                         color="brand"
                         action={() => openCategoryModal(null, channelId)}
                     />
@@ -49,7 +49,7 @@ function createPinMenuItem(channelId: string) {
                 <>
                     <Menu.MenuItem
                         id="vc-unpin-dm"
-                        label="Unpin DM"
+                        label="DM Sabitlemesini Kaldır"
                         color="danger"
                         action={() => removeChannelFromCategory(channelId)}
                     />
@@ -58,7 +58,7 @@ function createPinMenuItem(channelId: string) {
                         settings.store.pinOrder === PinOrder.Custom && canMoveChannelInDirection(channelId, -1) && (
                             <Menu.MenuItem
                                 id="move-up"
-                                label="Move Up"
+                                label="Yukarı Taşı"
                                 action={() => moveChannel(channelId, -1)}
                             />
                         )
@@ -68,7 +68,7 @@ function createPinMenuItem(channelId: string) {
                         settings.store.pinOrder === PinOrder.Custom && canMoveChannelInDirection(channelId, 1) && (
                             <Menu.MenuItem
                                 id="move-down"
-                                label="Move Down"
+                                label="Aşağı Taşı"
                                 action={() => moveChannel(channelId, 1)}
                             />
                         )

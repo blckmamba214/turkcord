@@ -16,6 +16,8 @@ import type { ReactNode } from "react";
 
 import { settings } from ".";
 
+const kisalt = (metin: string) => metin.length > 60 ? metin.slice(0, 57).trimEnd() + "…" : metin;
+
 function buildPluginMenu() {
     const { showPluginMenu } = settings.use(["showPluginMenu"]);
 
@@ -27,7 +29,7 @@ function buildPluginMenu() {
     return (
         <Menu.MenuItem
             id="plugins"
-            label="Plugins"
+            label="Eklentiler"
             action={() => openSettingsTabModal(PluginsTab)}
         >
             {pluginEntries}
@@ -91,7 +93,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
                         const baseProps = {
                             id: `${p.name}-${key}`,
                             key: key,
-                            label: wordsToTitle(wordsFromCamel(key)),
+                            label: (option as any).displayName ?? ((option as any).description ? kisalt((option as any).description) : wordsToTitle(wordsFromCamel(key))),
                             disabled: isSettingDisabled(p.settings, option)
                         };
 
@@ -103,7 +105,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
                                         checked={s[key]}
                                         action={() => {
                                             s[key] = !s[key];
-                                            if (option.restartNeeded) showToast({ text: "Restart to apply the change" });
+                                            if (option.restartNeeded) showToast({ text: "Değişikliğin uygulanması için yeniden başlat" });
                                         }}
                                     />
                                 );
@@ -120,7 +122,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
                                                 checked={s[key] === opt.value}
                                                 action={() => {
                                                     s[key] = opt.value;
-                                                    if (option.restartNeeded) showToast({ text: "Restart to apply the change" });
+                                                    if (option.restartNeeded) showToast({ text: "Değişikliğin uygulanması için yeniden başlat" });
                                                 }}
                                             />
                                         ))}
@@ -171,7 +173,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
 
                                     <Menu.MenuItem
                                         id={`${p.name}-open`}
-                                        label={"Open Settings"}
+                                        label={"Ayarları Aç"}
                                         action={() => openPluginModal(p)}
                                     />
                                 </>
@@ -188,7 +190,7 @@ export function buildThemeMenu() {
     return (
         <Menu.MenuItem
             id="themes"
-            label="Themes"
+            label="Temalar"
             action={() => openSettingsTabModal(ThemesTab)}
         >
             {buildThemeMenuEntries()}
@@ -205,19 +207,19 @@ export function buildThemeMenuEntries() {
             <Menu.MenuCheckboxItem
                 id="toggle-quickcss"
                 checked={useQuickCss}
-                label={"Enable QuickCSS"}
+                label={"QuickCSS'i Etkinleştir"}
                 action={() => {
                     Settings.useQuickCss = !useQuickCss;
                 }}
             />
             <Menu.MenuItem
                 id="edit-quickcss"
-                label="Edit QuickCSS"
+                label="QuickCSS'i Düzenle"
                 action={() => VencordNative.quickCss.openEditor()}
             />
             <Menu.MenuItem
                 id="manage-themes"
-                label="Manage Themes"
+                label="Temaları Yönet"
                 action={() => openSettingsTabModal(ThemesTab)}
             />
             {!!themes?.length && (
@@ -304,7 +306,7 @@ export function renderPopout(onClose: () => void) {
         >
             <Menu.MenuItem
                 id="notifications"
-                label="Open Notification Log"
+                label="Bildirim Geçmişini Aç"
                 action={openNotificationLogModal}
             />
 

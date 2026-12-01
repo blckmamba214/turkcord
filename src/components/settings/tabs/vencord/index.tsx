@@ -22,6 +22,7 @@ import { Divider } from "@components/Divider";
 import { FormSwitch } from "@components/FormSwitch";
 import { Heading } from "@components/Heading";
 import { FolderIcon, GithubIcon, LogIcon, PaintbrushIcon, RestartIcon } from "@components/Icons";
+import { Link } from "@components/Link";
 import { Paragraph } from "@components/Paragraph";
 import { QuickAction, QuickActionCard } from "@components/settings/QuickAction";
 import { SpecialCard } from "@components/settings/SpecialCard";
@@ -62,8 +63,8 @@ function Switches() {
     const Switches = [
         {
             key: "useQuickCss",
-            title: "Enable Custom CSS",
-            description: "Apply your configured QuickCSS"
+            title: "Özel CSS'i Etkinleştir",
+            description: "Ayarladığın QuickCSS'i uygular"
         },
         {
             value: disableAnalytics,
@@ -72,42 +73,42 @@ function Switches() {
             },
             reactKey: "NoTrack::disableAnalytics",
             key: null!,
-            title: "Block Discord Analytics",
+            title: "Discord Analitiğini Engelle",
             description: NoTrack.settings.def.disableAnalytics.description,
             restartRequired: NoTrack.settings.def.disableAnalytics.restartNeeded,
         },
         IS_DISCORD_DESKTOP && {
             key: "disableBackgroundOptimization",
-            title: "Disable Background Optimization",
-            description: "Keeps the app window updating even when it is not fully focused. Solves Discord unloading / disconnecting",
+            title: "Arka Plan Optimizasyonunu Devre Dışı Bırak",
+            description: "Uygulama penceresi tam olarak odakta değilken bile güncellenmeye devam eder. Discord'un bellekten boşaltılması / bağlantısının kopması sorununu çözer",
             restartRequired: true
         },
         IS_DISCORD_DESKTOP && {
             key: "nativeTitleBar",
-            title: "Enable the system's title bar in addition to Discord's custom one",
+            title: "Discord'un özel başlık çubuğuna ek olarak sistemin başlık çubuğunu da etkinleştir",
             restartRequired: true
         },
         !IS_WEB && {
             key: "transparent",
-            title: "Enable window transparency",
-            description: "A theme that supports transparency is required or this will do nothing. Stops the window from being resizable as a side effect",
+            title: "Pencere saydamlığını etkinleştir",
+            description: "Saydamlığı destekleyen bir tema gerekir, yoksa hiçbir etkisi olmaz. Yan etki olarak pencere yeniden boyutlandırılamaz hale gelir",
             restartRequired: true
         },
         IS_DISCORD_DESKTOP && {
             key: "disableMinSize",
-            title: "Disable minimum window size",
-            description: "Allows you to resize the window to any size, even smaller than Discord's minimum size",
+            title: "En küçük pencere boyutu sınırını kaldır",
+            description: "Pencereyi, Discord'un en küçük boyutundan bile küçük olacak şekilde istediğin boyuta getirmeni sağlar",
             restartRequired: true
         },
         !IS_WEB && IS_WINDOWS && {
             key: "winCtrlQ",
-            title: "Register Ctrl+Q as shortcut to close Discord (Alternative to Alt+F4)",
+            title: "Ctrl+Q'yu Discord'u kapatma kısayolu olarak ata (Alt+F4'e alternatif)",
             restartRequired: true
         },
         !IS_WEB && {
             key: "enableReactDevtools",
-            title: "Enable React Developer Tools",
-            description: "Mainly useful for plugin developers. Ignore this if you don't know what it is",
+            title: "React Geliştirici Araçlarını Etkinleştir",
+            description: "Çoğunlukla eklenti geliştiricilerinin işine yarar. Ne olduğunu bilmiyorsan boş ver",
             restartRequired: true
         },
     ] satisfies Array<false | {
@@ -159,9 +160,9 @@ function VencordSettings() {
             {isDonor(user?.id)
                 ? (
                     <SpecialCard
-                        title="Donations"
-                        subtitle="Thank you for donating!"
-                        description="You can manage your perks at any time by messaging @vending.machine."
+                        title="Bağışlar"
+                        subtitle="Bağışın için teşekkürler!"
+                        description="Ayrıcalıklarını istediğin zaman @vending.machine kullanıcısına mesaj atarak yönetebilirsin."
                         cardImage={VENNIE_DONATOR_IMAGE}
                         backgroundImage={DONOR_BACKGROUND_IMAGE}
                         backgroundColor="#ED87A9"
@@ -171,8 +172,8 @@ function VencordSettings() {
                 )
                 : (
                     <SpecialCard
-                        title="Support the Project"
-                        description="Please consider supporting the development of Vencord by donating!"
+                        title="Projeyi Destekle"
+                        description="Türkcord, Vencord tabanlıdır. Lütfen bağış yaparak Vencord'un geliştirilmesini desteklemeyi düşün!"
                         cardImage={donateImage}
                         backgroundImage={DONOR_BACKGROUND_IMAGE}
                         backgroundColor="#c3a3ce"
@@ -184,53 +185,53 @@ function VencordSettings() {
 
             {isPluginDev(user?.id) && (
                 <SpecialCard
-                    title="Contributions"
-                    subtitle="Thank you for contributing!"
-                    description="Since you've contributed to Vencord you now have a cool new badge!"
+                    title="Katkılar"
+                    subtitle="Katkıların için teşekkürler!"
+                    description="Vencord'a katkıda bulunduğun için artık havalı bir rozetin var!"
                     cardImage={COZY_CONTRIB_IMAGE}
                     backgroundImage={CONTRIB_BACKGROUND_IMAGE}
                     backgroundColor="#EDCC87"
-                    buttonTitle="See what you've contributed to"
+                    buttonTitle="Nelere katkıda bulunduğunu gör"
                     buttonOnClick={() => openContributorModal(user)}
                 />
             )}
 
             <section>
-                <Heading className={Margins.bottom8}>Quick Actions</Heading>
+                <Heading className={Margins.bottom8}>Hızlı İşlemler</Heading>
 
                 <QuickActionCard>
                     <QuickAction
                         Icon={LogIcon}
-                        text="Notification Log"
+                        text="Bildirim Geçmişi"
                         action={openNotificationLogModal}
                     />
                     <QuickAction
                         Icon={PaintbrushIcon}
-                        text="Edit QuickCSS"
+                        text="QuickCSS'i Düzenle"
                         action={() => VencordNative.quickCss.openEditor()}
                     />
                     {!IS_WEB && (
                         <>
                             <QuickAction
                                 Icon={RestartIcon}
-                                text="Relaunch Discord"
+                                text="Discord'u Yeniden Başlat"
                                 action={relaunch}
                             />
                             <QuickAction
                                 Icon={FolderIcon}
-                                text="Open Settings Folder"
+                                text="Ayarlar Klasörünü Aç"
                                 action={() => VencordNative.settings.openFolder()}
                             />
                         </>
                     )}
                     <QuickAction
                         Icon={GithubIcon}
-                        text="View Source Code"
+                        text="Kaynak Kodunu Görüntüle"
                         action={() => VencordNative.native.openExternal("https://github.com/" + gitRemote)}
                     />
                     {IS_DEV && <QuickAction
                         Icon={PaintbrushIcon}
-                        text="Open Component Playground"
+                        text="Bileşen Deneme Alanını Aç"
                         action={() => openPlayground()}
                     />}
                 </QuickActionCard>
@@ -239,12 +240,12 @@ function VencordSettings() {
             <Divider />
 
             <section className={Margins.top16}>
-                <Heading className={Margins.bottom8}>Settings</Heading>
+                <Heading className={Margins.bottom8}>Ayarlar</Heading>
                 <Paragraph className={Margins.bottom20} style={{ color: "var(--text-muted)" }}>
-                    Hint: You can change the position of this settings section in the{" "}
+                    İpucu: Bu ayarlar bölümünün konumunu{" "}
                     <a onClick={() => openPluginModal(SettingsPlugin)}>
-                        settings of the Settings plugin
-                    </a>!
+                        Settings eklentisinin ayarlarından
+                    </a>{" "}değiştirebilirsin!
                 </Paragraph>
 
                 <div className="vc-settings-switches">
@@ -257,8 +258,18 @@ function VencordSettings() {
             <WindowsMaterialSettings />
 
             <NotificationSection />
+
+            <Divider className={Margins.top16} />
+
+            <section className={Margins.top16}>
+                <Heading className={Margins.bottom8}>Hakkında</Heading>
+                <Paragraph style={{ color: "var(--text-muted)" }}>
+                    Türkcord, <Link href="https://github.com/Vendicated/Vencord">Vencord</Link> tabanlıdır (GPL-3.0).
+                    Vencord, Vendicated ve katkıda bulunanlar tarafından geliştirilmektedir; tüm emeğin hakkı onlara aittir.
+                </Paragraph>
+            </section>
         </SettingsTab>
     );
 }
 
-export default wrapTab(VencordSettings, "Vencord Settings");
+export default wrapTab(VencordSettings, "Türkcord Ayarları");

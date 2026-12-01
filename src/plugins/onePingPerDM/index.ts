@@ -14,28 +14,28 @@ import { ChannelStore, ReadStateStore, UserStore } from "@webpack/common";
 const settings = definePluginSettings({
     channelToAffect: {
         type: OptionType.SELECT,
-        description: "Select the type of DM for the plugin to affect",
+        description: "Eklentinin etkileyeceği DM türünü seç",
         options: [
-            { label: "Both", value: "both_dms", default: true },
-            { label: "User DMs", value: "user_dm" },
-            { label: "Group DMs", value: "group_dm" },
+            { label: "İkisi de", value: "both_dms", default: true },
+            { label: "Kullanıcı DM'leri", value: "user_dm" },
+            { label: "Grup DM'leri", value: "group_dm" },
         ]
     },
     allowMentions: {
         type: OptionType.BOOLEAN,
-        description: "Receive audio pings for @mentions",
+        description: "@bahsetmeler için sesli bildirim al",
         default: false,
     },
     allowEveryone: {
         type: OptionType.BOOLEAN,
-        description: "Receive audio pings for @everyone and @here in group DMs",
+        description: "Grup DM'lerinde @everyone ve @here için sesli bildirim al",
         default: false,
     },
 });
 
 export default definePlugin({
     name: "OnePingPerDM",
-    description: "If unread messages are sent by a user in DMs multiple times, you'll only receive one audio ping. Read the messages to reset the limit",
+    description: "Bir kullanıcı DM'den art arda okunmamış mesajlar gönderirse yalnızca tek bir sesli bildirim alırsın. Sınırı sıfırlamak için mesajları oku",
     tags: ["Notifications", "Customisation"],
     authors: [Devs.ProffDea],
     settings,

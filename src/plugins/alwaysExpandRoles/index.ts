@@ -23,7 +23,7 @@ import definePlugin from "@utils/types";
 migratePluginSettings("AlwaysExpandRoles", "ShowAllRoles");
 export default definePlugin({
     name: "AlwaysExpandRoles",
-    description: "Always expands the role list in profile popouts",
+    description: "Profil pencerelerindeki rol listesini her zaman genişletir",
     tags: ["Appearance", "Roles"],
     authors: [Devs.surgedevs],
     patches: [

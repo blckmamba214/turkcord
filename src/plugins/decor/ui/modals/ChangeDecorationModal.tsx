@@ -122,8 +122,8 @@ function ChangeDecorationModal(props: RenderModalProps) {
 
     const data = [
         {
-            title: "Your Decorations",
-            subtitle: "You can delete your own decorations by right clicking on them.",
+            title: "Süslemelerin",
+            subtitle: "Kendi süslemelerini üzerlerine sağ tıklayarak silebilirsin.",
             sectionKey: "ownDecorations",
             items: ["none", ...ownDecorations, "create"]
         },
@@ -138,16 +138,16 @@ function ChangeDecorationModal(props: RenderModalProps) {
 
     return <Modal
         {...props}
-        title="Change Decoration"
+        title="Süslemeyi Değiştir"
         size="lg"
         actions={[
             {
-                text: "Cancel",
+                text: "İptal",
                 variant: "secondary",
                 onClick: props.onClose
             },
             {
-                text: "Apply",
+                text: "Uygula",
                 variant: "primary",
                 onClick: () => {
                     selectDecoration(tryingDecoration!).then(props.onClose);
@@ -157,7 +157,7 @@ function ChangeDecorationModal(props: RenderModalProps) {
         ]}
         preview={
             <div className={cl("modal-footer-btn-container", Margins.top8)}>
-                <Tooltip text="Join Decor's Discord Server for notifications on your decoration's review, and when new presets are released">
+                <Tooltip text="Süslemenin inceleme durumu ve yeni setler hakkında bildirim almak için Decor'un Discord sunucusuna katıl">
                     {tooltipProps => <Button
                         {...tooltipProps}
                         onClick={async () => {
@@ -175,16 +175,16 @@ function ChangeDecorationModal(props: RenderModalProps) {
                         }}
                         variant="link"
                     >
-                        Discord Server
+                        Discord Sunucusu
                     </Button>}
                 </Tooltip>
                 <Button
                     onClick={() => {
                         confirmAction({
-                            title: "Log Out",
-                            subtitle: "Are you sure you want to log out of Decor?",
-                            confirmText: "Log Out",
-                            cancelText: "Cancel",
+                            title: "Çıkış Yap",
+                            subtitle: "Decor oturumunu kapatmak istediğine emin misin?",
+                            confirmText: "Çıkış Yap",
+                            cancelText: "İptal",
                             onConfirm() {
                                 useAuthorizationStore.getState().remove(UserStore.getCurrentUser().id);
                                 props.onClose();
@@ -193,7 +193,7 @@ function ChangeDecorationModal(props: RenderModalProps) {
                     }}
                     variant="dangerSecondary"
                 >
-                    Log Out
+                    Çıkış Yap
                 </Button>
             </div>
         }
@@ -210,7 +210,7 @@ function ChangeDecorationModal(props: RenderModalProps) {
                                     onSelect={() => setTryingDecoration(null)}
                                 />;
                             case "create":
-                                return <Tooltip text="You already have a decoration pending review" shouldShow={hasDecorationPendingReview}>
+                                return <Tooltip text="İnceleme bekleyen bir süslemen zaten var" shouldShow={hasDecorationPendingReview}>
                                     {tooltipProps => <DecorationGridCreate
                                         className={cl("change-decoration-modal-decoration")}
                                         {...tooltipProps}
@@ -219,7 +219,7 @@ function ChangeDecorationModal(props: RenderModalProps) {
                                 </Tooltip>;
                         }
                     } else {
-                        return <Tooltip text={"Pending review"} shouldShow={item.reviewed === false}>
+                        return <Tooltip text={"İnceleme bekliyor"} shouldShow={item.reviewed === false}>
                             {tooltipProps => (
                                 <DecorDecorationGridDecoration
                                     {...tooltipProps}
@@ -245,7 +245,7 @@ function ChangeDecorationModal(props: RenderModalProps) {
                 />
                 {isActiveDecorationPreset &&
                     <Heading className={Margins.bottom8} style={{ color: "var(--text-strong, var(--text-default))" }}>
-                        Part of the {activeDecorationPreset.name} Preset
+                        {activeDecorationPreset.name} Setinin Parçası
                     </Heading>
                 }
                 {typeof activeSelectedDecoration === "object" &&
@@ -258,12 +258,12 @@ function ChangeDecorationModal(props: RenderModalProps) {
                 }
                 {activeDecorationHasAuthor && (
                     <Paragraph key={`createdBy-${activeSelectedDecoration.authorId}`}>
-                        Created by {Parser.parse(`<@${activeSelectedDecoration.authorId}>`)}
+                        Oluşturan: {Parser.parse(`<@${activeSelectedDecoration.authorId}>`)}
                     </Paragraph>
                 )}
                 {isActiveDecorationPreset && (
                     <Button onClick={() => copyWithToast(activeDecorationPreset.id)}>
-                        Copy Preset ID
+                        Set ID'sini Kopyala
                     </Button>
                 )}
             </div>

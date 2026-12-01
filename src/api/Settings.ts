@@ -95,6 +95,7 @@ export interface Settings {
 }
 
 const DefaultSettings: Settings = {
+    // Türkcord: güncellemeler yayın deposunun "yayin" dalından otomatik alınır (bkz. src/main/updater/http.ts)
     autoUpdate: true,
     autoUpdateNotification: true,
     useQuickCss: true,

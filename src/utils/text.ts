@@ -41,10 +41,18 @@ export const wordsToTitle = (words: string[]) =>
 const units = ["years", "months", "weeks", "days", "hours", "minutes", "seconds"] as const;
 type Units = typeof units[number];
 
-function getUnitStr(unit: Units, isOne: boolean, short: boolean) {
-    if (short === false) return isOne ? unit.slice(0, -1) : unit;
+const birimler: Record<Units, [uzun: string, kisa: string]> = {
+    years: ["yıl", "y"],
+    months: ["ay", "ay"],
+    weeks: ["hafta", "h"],
+    days: ["gün", "g"],
+    hours: ["saat", "sa"],
+    minutes: ["dakika", "dk"],
+    seconds: ["saniye", "sn"]
+};
 
-    return unit[0];
+function getUnitStr(unit: Units, _isOne: boolean, short: boolean) {
+    return birimler[unit][short ? 1 : 0];
 }
 
 /**
@@ -85,7 +93,7 @@ export function formatDurationVerbose(time: number, unit: Units, short: boolean 
     while (unitsAmounts.length) {
         const { amount, unit } = unitsAmounts.shift()!;
 
-        if (res.length) res += unitsAmounts.length ? ", " : " and ";
+        if (res.length) res += unitsAmounts.length ? ", " : " ve ";
 
         if (amount > 0 || res.length) {
             res += `${amount} ${getUnitStr(unit, amount === 1, short)}`;
@@ -113,12 +121,12 @@ export function formatDuration(ms: number, human = false) {
     const showMinutes = showHours || minutes !== 0 || !human;
 
     const duration = [
-        showHours && `${pad(hours)}${unit("h")}`,
-        showMinutes && `${pad(minutes)}${unit("m")}`,
-        `${pad(seconds)}${unit("s")}`
+        showHours && `${pad(hours)}${unit("sa")}`,
+        showMinutes && `${pad(minutes)}${unit("dk")}`,
+        `${pad(seconds)}${unit("sn")}`
     ].filter(isTruthy).join(human ? " " : ":");
 
-    const prefix = showDays ? `${days}d ` : "";
+    const prefix = showDays ? `${days}g ` : "";
     return prefix + duration;
 }
 
@@ -147,7 +155,7 @@ export function humanFriendlyJoin(elements: any[], mapper: (e: any) => string = 
         if (length - i > 2)
             s += ", ";
         else if (length - i > 1)
-            s += " and ";
+            s += " ve ";
     }
 
     return s;

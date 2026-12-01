@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "NoSystemBadge",
-    description: "Disables the taskbar and system tray unread count badge.",
+    description: "Görev çubuğundaki ve sistem tepsisindeki okunmamış sayısı rozetini devre dışı bırakır.",
     tags: ["Notifications", "Appearance"],
     authors: [Devs.rushii],
     patches: [

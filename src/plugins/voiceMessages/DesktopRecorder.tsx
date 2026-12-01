@@ -51,7 +51,7 @@ export const VoiceRecorderDesktop: VoiceRecorder = ({ setAudioBlob, onRecordingC
                 if (buf)
                     setAudioBlob(new Blob([buf], { type: "audio/ogg; codecs=opus" }));
                 else
-                    showToast({ text: "Failed to finish recording", variant: "critical" });
+                    showToast({ text: "Kayıt tamamlanamadı", variant: "critical" });
             }
             changeRecording(false);
         });
@@ -79,7 +79,7 @@ export const VoiceRecorderDesktop: VoiceRecorder = ({ setAudioBlob, onRecordingC
                     if (success)
                         changeRecording(true);
                     else
-                        showToast({ text: "Failed to start recording", variant: "critical" });
+                        showToast({ text: "Kayıt başlatılamadı", variant: "critical" });
                 }
             );
         } else {
@@ -89,7 +89,7 @@ export const VoiceRecorderDesktop: VoiceRecorder = ({ setAudioBlob, onRecordingC
 
     return (
         <Button onClick={toggleRecording}>
-            {recording ? "Stop" : "Start"} recording
+            {recording ? "Kaydı Durdur" : "Kaydı Başlat"}
         </Button>
     );
 };

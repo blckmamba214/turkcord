@@ -34,7 +34,7 @@ import { Modal, openModal, Parser, useState } from "@webpack/common";
 
 const settings = definePluginSettings({
     replaceMessageContents: {
-        description: "Replace timestamps in message contents",
+        description: "Mesaj içeriğindeki zaman damgalarını değiştir",
         type: OptionType.BOOLEAN,
         default: true,
     },
@@ -69,17 +69,17 @@ function PickerModal(props: RenderModalProps) {
     return (
         <Modal
             {...props}
-            title="Timestamp Picker"
+            title="Zaman Damgası Seçici"
             actions={[
                 {
-                    text: "Copy",
+                    text: "Kopyala",
                     variant: "secondary",
                     onClick() {
                         copyWithToast(formatted);
                     }
                 },
                 {
-                    text: "Insert",
+                    text: "Ekle",
                     variant: "primary",
                     onClick() {
                         insertTextIntoChatInputBox(formatted + " ");
@@ -98,7 +98,7 @@ function PickerModal(props: RenderModalProps) {
                 }}
             />
 
-            <Heading className={cl("format-heading")}>Format</Heading>
+            <Heading className={cl("format-heading")}>Biçim</Heading>
             <Grid columns={3} className={cl("format-grid")}>
                 {Formats.map(m =>
                     <Button
@@ -112,7 +112,7 @@ function PickerModal(props: RenderModalProps) {
             </Grid>
 
             <Heading>
-                Raw Markdown:
+                Ham Markdown:
                 <InlineCode className={cl("raw-code")}>{formatted}</InlineCode>
             </Heading>
         </Modal>
@@ -143,7 +143,7 @@ const SendTimestampButton: ChatBarButtonFactory = ({ isAnyChat }) => {
 
     return (
         <ChatBarButton
-            tooltip="Insert Timestamp"
+            tooltip="Zaman Damgası Ekle"
             onClick={() => openModal(props => <PickerModal {...props} />)}
             buttonProps={{ "aria-haspopup": "dialog" }}
         >
@@ -154,7 +154,7 @@ const SendTimestampButton: ChatBarButtonFactory = ({ isAnyChat }) => {
 
 export default definePlugin({
     name: "SendTimestamps",
-    description: "Send timestamps easily via chat box button & text shortcuts. Read the extended description!",
+    description: "Sohbet kutusu butonu ve metin kısayollarıyla kolayca zaman damgası gönder. Ayrıntılı açıklamayı oku!",
     tags: ["Chat", "Commands"],
     authors: [Devs.Ven, Devs.Tyler, Devs.Grzesiek11],
     settings,
@@ -183,14 +183,14 @@ export default definePlugin({
         return (
             <>
                 <Paragraph>
-                    To quickly send time only timestamps, include timestamps formatted as `HH:MM` (including the backticks!) in your message.
+                    Yalnızca saat içeren zaman damgalarını hızlıca göndermek için mesajına `HH:MM` biçiminde (ters tırnaklar dahil!) zaman damgaları ekle.
                 </Paragraph>
                 <Paragraph>
-                    See below for examples.
-                    If you need anything more specific, use the Date button in the chat bar!
+                    Örnekler için aşağıya bak.
+                    Daha özel bir şeye ihtiyacın olursa sohbet çubuğundaki Tarih butonunu kullan!
                 </Paragraph>
                 <Paragraph>
-                    <Heading className={cl("desc-heading")}>Examples</Heading>
+                    <Heading className={cl("desc-heading")}>Örnekler</Heading>
                     <ul>
                         {samples.map(s => (
                             <li key={s}>

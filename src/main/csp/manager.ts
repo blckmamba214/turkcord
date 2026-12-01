@@ -36,11 +36,11 @@ function validate(url: string, directives: string[]) {
 function getMessage(url: string, directives: string[], callerName: string) {
     const domain = new URL(url).host;
 
-    const message = `${callerName} wants to allow connections to ${domain}`;
+    const message = `${callerName}, ${domain} adresine yapılacak bağlantılara izin vermek istiyor`;
 
     let detail =
-        `Unless you recognise and fully trust ${domain}, you should cancel this request!\n\n` +
-        `You will have to fully close and restart ${IS_DISCORD_DESKTOP ? "Discord" : "Vesktop"} for the changes to take effect.`;
+        `${domain} adresini tanımıyor ve ona tamamen güvenmiyorsan bu isteği iptal etmelisin!\n\n` +
+        `Değişikliklerin geçerli olması için ${IS_DISCORD_DESKTOP ? "Discord" : "Vesktop"} uygulamasını tamamen kapatıp yeniden başlatman gerekecek.`;
 
     if (directives.length === 1 && directives[0] === "connect-src") {
         return { message, detail };
@@ -51,11 +51,11 @@ function getMessage(url: string, directives: string[], callerName: string) {
         .map(type => {
             switch (type) {
                 case "img-src":
-                    return "Images";
+                    return "Görseller";
                 case "style-src":
-                    return "CSS & Themes";
+                    return "CSS ve Temalar";
                 case "font-src":
-                    return "Fonts";
+                    return "Yazı Tipleri";
                 default:
                     throw new Error(`Illegal CSP directive: ${type}`);
             }
@@ -63,7 +63,7 @@ function getMessage(url: string, directives: string[], callerName: string) {
         .sort()
         .join(", ");
 
-    detail = `The following types of content will be allowed to load from ${domain}:\n${contentTypes}\n\n${detail}`;
+    detail = `${domain} adresinden şu içerik türlerinin yüklenmesine izin verilecek:\n${contentTypes}\n\n${detail}`;
 
     return { message, detail };
 }
@@ -82,11 +82,11 @@ async function addCspRule(_: IpcMainInvokeEvent, url: string, directives: string
     const { checkboxChecked, response } = await dialog.showMessageBox({
         ...getMessage(url, directives, callerName),
         type: callerName ? "info" : "warning",
-        title: "Vencord Host Permissions",
-        buttons: ["Cancel", "Allow"],
+        title: "Türkcord Alan Adı İzinleri",
+        buttons: ["İptal", "İzin Ver"],
         defaultId: 0,
         cancelId: 0,
-        checkboxLabel: `I fully trust ${domain} and understand the risks of allowing connections to it.`,
+        checkboxLabel: `${domain} adresine tamamen güveniyorum ve ona bağlantı izni vermenin risklerini anlıyorum.`,
         checkboxChecked: false,
     });
 

@@ -123,7 +123,7 @@ async function getUrls(
                     ? url(`/release-group/${release["release-group"].id}/`)
                     : undefined,
             artistURL: artist?.id ? url(`/artist/${artist.id}/`) : undefined,
-            album: additionalInfo?.release_name ?? release?.title ?? "Unknown",
+            album: additionalInfo?.release_name ?? release?.title ?? "Bilinmiyor",
         };
         metadataCache.set(query, data);
         return data;
@@ -153,9 +153,9 @@ export const ListenBrainzScrobbler: ScrobblerBackend = {
             const { track_name, artist_name, release_name, additional_info } = data.track_metadata;
 
             const trackData = {
-                name: track_name || "Unknown",
+                name: track_name || "Bilinmiyor",
                 artist: artist_name,
-                album: release_name || "Unknown",
+                album: release_name || "Bilinmiyor",
                 serviceName: additional_info?.music_service_name || additional_info?.submission_client,
                 ...await getUrls(additional_info, track_name, artist_name, release_name)
             } as TrackData;

@@ -26,11 +26,11 @@ export async function checkCloudUrlCsp() {
         return true;
     }
 
-    const res = await VencordNative.csp.requestAddOverride(Settings.cloud.url, ["connect-src"], "Cloud Sync");
+    const res = await VencordNative.csp.requestAddOverride(Settings.cloud.url, ["connect-src"], "Bulut Eşitleme");
     if (res === "ok") {
         promptToRestart("relaunch", {
-            title: "Cloud Integration enabled",
-            subtitle: `${host} has been added to the whitelist. Please restart the app for the changes to take effect.`
+            title: "Bulut Entegrasyonu etkinleştirildi",
+            subtitle: `${host} izin listesine eklendi. Değişikliklerin geçerli olması için lütfen uygulamayı yeniden başlat.`
         });
     }
     return false;
@@ -93,8 +93,8 @@ export async function authorizeCloud() {
         var { clientId, redirectUri } = await oauthConfiguration.json();
     } catch {
         showNotification({
-            title: "Cloud Integration",
-            body: "Setup failed (couldn't retrieve OAuth configuration)."
+            title: "Bulut Entegrasyonu",
+            body: "Kurulum başarısız oldu (OAuth yapılandırması alınamadı)."
         });
         Settings.cloud.authenticated = false;
         return;
@@ -123,22 +123,22 @@ export async function authorizeCloud() {
                     logger.info("Authorized with secret");
                     await setAuthorization(secret);
                     showNotification({
-                        title: "Cloud Integration",
-                        body: "Cloud integrations enabled!"
+                        title: "Bulut Entegrasyonu",
+                        body: "Bulut entegrasyonları etkinleştirildi!"
                     });
                     Settings.cloud.authenticated = true;
                 } else {
                     showNotification({
-                        title: "Cloud Integration",
-                        body: "Setup failed (no secret returned?)."
+                        title: "Bulut Entegrasyonu",
+                        body: "Kurulum başarısız oldu (gizli anahtar dönmedi mi?)."
                     });
                     Settings.cloud.authenticated = false;
                 }
             } catch (e: any) {
                 logger.error("Failed to authorize", e);
                 showNotification({
-                    title: "Cloud Integration",
-                    body: `Setup failed (${e.toString()}).`
+                    title: "Bulut Entegrasyonu",
+                    body: `Kurulum başarısız oldu (${e.toString()}).`
                 });
                 Settings.cloud.authenticated = false;
             }

@@ -144,10 +144,10 @@ export async function saveImageChanges(changes: ReadonlyMap<string, ImageChanges
 
 export async function validateImage(blob: Blob) {
     if (!imageTypes.split(",").includes(blob.type) || !blob.size) {
-        throw new Error("Choose a PNG, JPEG, GIF, WebP, or AVIF image.");
+        throw new Error("Bir PNG, JPEG, GIF, WebP veya AVIF görseli seç.");
     }
     if (blob.size > maxImageSize) {
-        throw new Error("Images must be 10 MB or smaller.");
+        throw new Error("Görseller en fazla 10 MB olabilir.");
     }
 
     const src = URL.createObjectURL(blob);
@@ -156,7 +156,7 @@ export async function validateImage(blob: Blob) {
         image.src = src;
         await image.decode();
     } catch {
-        throw new Error("The selected file could not be decoded as an image.");
+        throw new Error("Seçilen dosya bir görsel olarak çözümlenemedi.");
     } finally {
         URL.revokeObjectURL(src);
     }
@@ -197,11 +197,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 async function readBackupImage(data: unknown) {
     if (typeof data !== "string" || !dataUrlPattern.test(data)) {
-        throw new Error("The backup contains an invalid image URL.");
+        throw new Error("Yedek geçersiz bir görsel URL'si içeriyor.");
     }
     const encodedImageSize = data.length - data.indexOf(",") - 1;
     if (encodedImageSize > Math.ceil(maxImageSize / 3) * 4) {
-        throw new Error("Images must be 10 MB or smaller.");
+        throw new Error("Görseller en fazla 10 MB olabilir.");
     }
     const response = await fetch(data);
     const image = await response.blob();
@@ -212,19 +212,19 @@ async function readBackupImage(data: unknown) {
 export async function importImages(file: File) {
     const backup: unknown = JSON.parse(await file.text());
     if (!isRecord(backup)) {
-        throw new Error("The backup must be a JSON object mapping user IDs to images.");
+        throw new Error("Yedek, kullanıcı ID'lerini görsellerle eşleyen bir JSON nesnesi olmalıdır.");
     }
 
     const legacyKind = file.name.toLowerCase().startsWith("edit-users-banners") ? "banner" : "avatar";
     const changes = new Map<string, ImageChanges>();
     for (const [userId, data] of Object.entries(backup)) {
         if (!/^\d{17,20}$/.test(userId)) {
-            throw new Error("The backup contains an invalid user ID.");
+            throw new Error("Yedek geçersiz bir kullanıcı ID'si içeriyor.");
         }
 
         const entry = typeof data === "string" ? { [legacyKind]: data } : data;
         if (!isRecord(entry) || (!Object.hasOwn(entry, "avatar") && !Object.hasOwn(entry, "banner"))) {
-            throw new Error("Each backup entry must contain an avatar or banner.");
+            throw new Error("Her yedek girdisi bir avatar veya afiş içermelidir.");
         }
 
         const images: ImageChanges = {};

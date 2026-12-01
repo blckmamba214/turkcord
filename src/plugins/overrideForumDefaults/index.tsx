@@ -12,24 +12,24 @@ const settings = definePluginSettings({
     defaultLayout: {
         type: OptionType.SELECT,
         options: [
-            { label: "List", value: 1, default: true },
-            { label: "Gallery", value: 2 }
+            { label: "Liste", value: 1, default: true },
+            { label: "Galeri", value: 2 }
         ],
-        description: "Which layout to use as default"
+        description: "Varsayılan olarak kullanılacak düzen"
     },
     defaultSortOrder: {
         type: OptionType.SELECT,
         options: [
-            { label: "Recently Active", value: 0, default: true },
-            { label: "Date Posted", value: 1 }
+            { label: "Son Etkinlik", value: 0, default: true },
+            { label: "Gönderilme Tarihi", value: 1 }
         ],
-        description: "Which sort order to use as default"
+        description: "Varsayılan olarak kullanılacak sıralama düzeni"
     }
 });
 
 export default definePlugin({
     name: "OverrideForumDefaults",
-    description: "Allows you to override default forum layout/sort order. you can still change it on a per-channel basis",
+    description: "Varsayılan forum düzenini/sıralama düzenini değiştirmeni sağlar. Yine de her kanal için ayrı ayrı değiştirebilirsin",
     tags: ["Servers", "Organisation", "Customisation"],
     authors: [Devs.Inbestigator],
     patches: [

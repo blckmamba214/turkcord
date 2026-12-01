@@ -25,7 +25,7 @@ if (IS_REPORTER && !IS_VESKTOP) {
 
 export default definePlugin({
     name: "VesktopPatches",
-    description: "Contains patches for Vesktop",
+    description: "Vesktop için yamalar içerir",
     required: true,
     authors: [Devs.Ven],
 

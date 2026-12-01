@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "NoF1",
-    description: "Disables F1 help bind.",
+    description: "F1 yardım kısayolunu devre dışı bırakır.",
     tags: ["Utility"],
     authors: [Devs.Cyn],
     patches: [

@@ -34,21 +34,21 @@ export function FullPatchInput({ onPatch }: FullPatchInputProps) {
         try {
             const { find, replacement } = (0, eval)(`([${patch}][0])`) as Patch;
             if (!find || (typeof find !== "string" && !(find instanceof RegExp))) {
-                throw new Error("Expected a string or RegExp in 'find'");
+                throw new Error("'find' alanında bir string veya RegExp bekleniyordu");
             }
 
             const replacements = Array.isArray(replacement) ? replacement : [replacement];
             if (!replacement || replacements.length === 0) {
-                throw new Error("No replacements to test");
+                throw new Error("Test edilecek değişiklik (replacement) yok");
             }
 
             for (const [index, entry] of replacements.entries()) {
-                const label = `Replacement ${index + 1}`;
+                const label = `Değişiklik ${index + 1}`;
                 if (!entry?.match || (typeof entry.match !== "string" && !(entry.match instanceof RegExp))) {
-                    throw new Error(`${label} needs a string or RegExp match`);
+                    throw new Error(`${label} için string veya RegExp türünde bir match gerekli`);
                 }
                 if (typeof entry.replace !== "string" && typeof entry.replace !== "function") {
-                    throw new Error(`${label} needs a string or function replacement`);
+                    throw new Error(`${label} için string veya fonksiyon türünde bir replace gerekli`);
                 }
             }
 
@@ -71,10 +71,10 @@ export function FullPatchInput({ onPatch }: FullPatchInputProps) {
     return (
         <>
             <Paragraph>
-                Paste a full patch here. Edit replacement arrays in this field.
+                Tam bir yamayı buraya yapıştır. Replacement dizilerini bu alanda düzenle.
             </Paragraph>
             <TextArea
-                aria-label="Full patch"
+                aria-label="Tam yama"
                 rows={4}
                 inputRef={textAreaRef}
                 value={patch}

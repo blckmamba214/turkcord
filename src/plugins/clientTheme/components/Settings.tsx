@@ -69,8 +69,8 @@ export function ThemeSettingsComponent() {
         <div className={cl("settings")}>
             <div className={cl("container")}>
                 <div className={cl("settings-labels")}>
-                    <Heading className={Margins.bottom8}>Theme Color</Heading>
-                    <Paragraph>Add a color to your Discord client theme</Paragraph>
+                    <Heading className={Margins.bottom8}>Tema Rengi</Heading>
+                    <Paragraph>Discord istemci temana bir renk ekle</Paragraph>
                 </div>
                 <ColorPicker
                     color={parseInt(settings.store.color, 16)}
@@ -81,14 +81,14 @@ export function ThemeSettingsComponent() {
             </div>
             {(contrastWarning || nitroThemeEnabled) && (<>
                 <ErrorCard className={Margins.top8}>
-                    <Heading className={Margins.bottom8}>Your theme won't look good!</Heading>
+                    <Heading className={Margins.bottom8}>Teman iyi görünmeyecek!</Heading>
 
-                    {contrastWarning && <Paragraph>{">"} Selected color won't contrast well with text</Paragraph>}
-                    {nitroThemeEnabled && <Paragraph>{">"} Nitro themes aren't supported</Paragraph>}
+                    {contrastWarning && <Paragraph>{">"} Seçilen renk metinle yeterince kontrast oluşturmayacak</Paragraph>}
+                    {nitroThemeEnabled && <Paragraph>{">"} Nitro temaları desteklenmiyor</Paragraph>}
 
                     <div className={cl("buttons-container")}>
-                        {(contrastWarning && fixableContrast) && <Button onClick={() => setDiscordTheme(oppositeTheme)} variant="dangerPrimary">Switch to {oppositeTheme} mode</Button>}
-                        {(nitroThemeEnabled) && <Button onClick={() => setDiscordTheme(currentTheme)} variant="dangerPrimary">Disable Nitro Theme</Button>}
+                        {(contrastWarning && fixableContrast) && <Button onClick={() => setDiscordTheme(oppositeTheme)} variant="dangerPrimary">{isLightTheme ? "Koyu" : "Açık"} moda geç</Button>}
+                        {(nitroThemeEnabled) && <Button onClick={() => setDiscordTheme(currentTheme)} variant="dangerPrimary">Nitro Temasını Devre Dışı Bırak</Button>}
                     </div>
                 </ErrorCard>
             </>)}
@@ -99,7 +99,7 @@ export function ThemeSettingsComponent() {
 export function ResetThemeColorComponent() {
     return (
         <Button onClick={() => onPickColor(0x313338)}>
-            Reset Theme Color
+            Tema Rengini Sıfırla
         </Button>
     );
 }

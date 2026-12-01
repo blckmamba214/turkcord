@@ -28,30 +28,30 @@ const DISCORD_KT_DELAY = 1471228928;
 
 export default definePlugin({
     name: "MessageLatency",
-    description: "Displays an indicator for messages that took ≥n seconds to send",
+    description: "Gönderilmesi ≥n saniye süren mesajlar için bir gösterge gösterir",
     tags: ["Chat", "Utility"],
     authors: [Devs.arHSM],
 
     settings: definePluginSettings({
         latency: {
             type: OptionType.NUMBER,
-            description: "Threshold in seconds for latency indicator",
+            description: "Gecikme göstergesi için saniye cinsinden eşik",
             default: 2,
             min: 0
         },
         detectDiscordKotlin: {
             type: OptionType.BOOLEAN,
-            description: "Detect old Discord Android clients",
+            description: "Eski Discord Android istemcilerini algıla",
             default: true
         },
         showMillis: {
             type: OptionType.BOOLEAN,
-            description: "Show milliseconds",
+            description: "Milisaniyeleri göster",
             default: false
         },
         ignoreSelf: {
             type: OptionType.BOOLEAN,
-            description: "Don't add indicator to your own messages",
+            description: "Kendi mesajlarına gösterge ekleme",
             default: false
         }
     }),
@@ -75,7 +75,15 @@ export default definePlugin({
             milliseconds: Math.floor(delta % 1000)
         };
 
-        const str = (k: DiffKey) => diff[k] > 0 ? `${diff[k]} ${diff[k] > 1 ? k : k.substring(0, k.length - 1)}` : null;
+        const units: Record<DiffKey, string> = {
+            days: "gün",
+            hours: "saat",
+            minutes: "dakika",
+            seconds: "saniye",
+            milliseconds: "milisaniye"
+        };
+
+        const str = (k: DiffKey) => diff[k] > 0 ? `${diff[k]} ${units[k]}` : null;
         const keys = Object.keys(diff) as DiffKey[];
 
         const ts = keys.reduce((prev, k) => {
@@ -85,14 +93,14 @@ export default definePlugin({
                 isNonNullish(s)
                     ? (prev !== ""
                         ? (showMillis ? k === "milliseconds" : k === "seconds")
-                            ? " and "
+                            ? " ve "
                             : " "
                         : "") + s
                     : ""
             );
         }, "");
 
-        return ts || "0 seconds";
+        return ts || "0 saniye";
     },
 
     latencyTooltipData(message: Message) {
@@ -152,9 +160,9 @@ export default definePlugin({
 
             let text: string;
             if (!d.delta) {
-                text = "User is suspected to be on an old Discord Android client";
+                text = "Kullanıcının eski bir Discord Android istemcisi kullandığından şüpheleniliyor";
             } else {
-                text = (d.ahead ? `This user's clock is ${d.delta} ahead.` : `This message was sent with a delay of ${d.delta}.`) + (d.isDiscordKotlin ? " User is suspected to be on an old Discord Android client." : "");
+                text = (d.ahead ? `Bu kullanıcının saati ${d.delta} ileride.` : `Bu mesaj ${d.delta} gecikmeyle gönderildi.`) + (d.isDiscordKotlin ? " Kullanıcının eski bir Discord Android istemcisi kullandığından şüpheleniliyor." : "");
             }
 
             return <Tooltip
@@ -187,7 +195,7 @@ export default definePlugin({
             role="img"
             fill="none"
             style={{ marginRight: "8px", verticalAlign: -1 }}
-            aria-label={delta ?? "Old Discord Android client"}
+            aria-label={delta ?? "Eski Discord Android istemcisi"}
             aria-hidden="false"
             {...props}
         >

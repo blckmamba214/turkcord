@@ -37,8 +37,8 @@ export function NumberSetting({ setting, pluginSettings, definedSettings, id, on
         const { min, max } = setting;
         if ((min == null || value >= min) && (max == null || value <= max)) return null;
 
-        if (min != null && max != null) return `Value must be between ${min} and ${max}`;
-        return min != null ? `Value must be at least ${min}` : `Value must be at most ${max}`;
+        if (min != null && max != null) return `Değer ${min} ile ${max} arasında olmalı`;
+        return min != null ? `Değer en az ${min} olmalı` : `Değer en fazla ${max} olmalı`;
     }
 
     function handleChange(newValue: any) {
@@ -62,7 +62,7 @@ export function NumberSetting({ setting, pluginSettings, definedSettings, id, on
             <TextInput
                 type="number"
                 pattern="-?[0-9]+"
-                placeholder={setting.placeholder ?? "Enter a number"}
+                placeholder={setting.placeholder ?? "Bir sayı gir"}
                 value={state}
                 onChange={handleChange}
                 disabled={isSettingDisabled(definedSettings, setting)}

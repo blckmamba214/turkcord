@@ -62,7 +62,7 @@ export function Newer(props: CommonProps) {
     return (
         <>
             <Paragraph className={Margins.bottom8}>
-                Your local copy has more recent commits. Please stash or reset them.
+                Yerel kopyanda daha yeni commit'ler var. Lütfen bunları stash'le veya sıfırla.
             </Paragraph>
             <Changes {...props} updates={changes} />
         </>
@@ -80,14 +80,14 @@ export function Updatable(props: CommonProps) {
         <>
             {!updates && updateError ? (
                 <>
-                    <Paragraph>Failed to check updates. Check the console for more info</Paragraph>
+                    <Paragraph>Güncellemeler denetlenemedi. Ayrıntılar için konsola bak</Paragraph>
                     <ErrorCard style={{ padding: "1em" }}>
-                        <p>{updateError.stderr || updateError.stdout || "An unknown error occurred"}</p>
+                        <p>{updateError.stderr || updateError.stdout || "Bilinmeyen bir hata oluştu"}</p>
                     </ErrorCard>
                 </>
             ) : (
                 <Paragraph className={Margins.bottom8}>
-                    {isOutdated ? (updates.length === 1 ? "There is 1 Update" : `There are ${updates.length} Updates`) : "Up to Date!"}
+                    {isOutdated ? (updates.length === 1 ? "1 güncelleme var" : `${updates.length} güncelleme var`) : "Güncel!"}
                 </Paragraph>
             )}
 
@@ -102,15 +102,15 @@ export function Updatable(props: CommonProps) {
                                 setUpdates([]);
 
                                 promptToRestart("relaunch", {
-                                    title: "Update Success!",
-                                    subtitle: "Successfully updated. Restart now to apply the changes?",
-                                    confirmText: "Restart",
-                                    cancelText: "Not now!"
+                                    title: "Güncelleme Başarılı!",
+                                    subtitle: "Başarıyla güncellendi. Değişiklikleri uygulamak için şimdi yeniden başlatılsın mı?",
+                                    confirmText: "Yeniden Başlat",
+                                    cancelText: "Şimdi değil!"
                                 });
                             }
                         })}
                     >
-                        Update Now
+                        Şimdi Güncelle
                     </Button>
                 )}
                 <Button
@@ -123,11 +123,11 @@ export function Updatable(props: CommonProps) {
                         } else {
                             setUpdates([]);
 
-                            showToast({ text: "No updates found!", position: "bottom" });
+                            showToast({ text: "Güncelleme bulunamadı!", position: "bottom" });
                         }
                     })}
                 >
-                    Check for Updates
+                    Güncellemeleri Denetle
                 </Button>
             </Flex>
         </>

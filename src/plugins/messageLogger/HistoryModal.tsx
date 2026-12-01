@@ -40,7 +40,7 @@ export function HistoryModal({ modalProps, message }: { modalProps: RenderModalP
         <Modal
             {...modalProps}
             size="lg"
-            title="Message Edit History"
+            title="Mesaj Düzenleme Geçmişi"
         >
             <TabBar
                 type="top"
@@ -50,7 +50,7 @@ export function HistoryModal({ modalProps, message }: { modalProps: RenderModalP
                 onItemSelect={setCurrentTab}
             >
                 {message.firstEditTimestamp.getTime() !== message.timestamp.getTime() && (
-                    <TooltipContainer text="This edit state was not logged so it can't be displayed.">
+                    <TooltipContainer text="Bu düzenleme durumu kaydedilmediği için gösterilemiyor.">
                         <TabBar.Item
                             className="vc-settings-tab-bar-item"
                             id={-1}

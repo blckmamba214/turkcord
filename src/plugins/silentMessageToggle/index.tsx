@@ -28,7 +28,7 @@ let lastState = false;
 const settings = definePluginSettings({
     persistState: {
         type: OptionType.BOOLEAN,
-        description: "Whether to persist the state of the silent message toggle when changing channels",
+        description: "Kanal değiştirirken sessiz mesaj düğmesinin durumu korunsun mu",
         default: false,
         onChange(newValue: boolean) {
             if (newValue === false) lastState = false;
@@ -36,7 +36,7 @@ const settings = definePluginSettings({
     },
     autoDisable: {
         type: OptionType.BOOLEAN,
-        description: "Automatically disable the silent message toggle again after sending one",
+        description: "Sessiz bir mesaj gönderdikten sonra sessiz mesaj düğmesini otomatik olarak yeniden kapat",
         default: true
     }
 });
@@ -92,7 +92,7 @@ const SilentMessageToggle: ChatBarButtonFactory = ({ isMainChat }) => {
 
     return (
         <ChatBarButton
-            tooltip={enabled ? "Disable Silent Message" : "Enable Silent Message"}
+            tooltip={enabled ? "Sessiz Mesajı Devre Dışı Bırak" : "Sessiz Mesajı Etkinleştir"}
             onClick={() => setEnabledValue(!enabled)}
         >
             {enabled ? <SilentMessageIcon /> : <SilentMessageDisabledIcon />}
@@ -103,7 +103,7 @@ const SilentMessageToggle: ChatBarButtonFactory = ({ isMainChat }) => {
 export default definePlugin({
     name: "SilentMessageToggle",
     authors: [Devs.Nuckyz, Devs.CatNoir],
-    description: "Adds a button to the chat bar to toggle sending a silent message.",
+    description: "Sohbet çubuğuna sessiz mesaj göndermeyi açıp kapatan bir buton ekler.",
     tags: ["Chat", "Utility"],
     settings,
 

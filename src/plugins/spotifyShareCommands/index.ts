@@ -23,24 +23,24 @@ import definePlugin from "@utils/types";
 import { Command, SpotifyTrack } from "@vencord/discord-types";
 import { FluxDispatcher, MessageActions, PendingReplyStore, SpotifyStore } from "@webpack/common";
 
-function makeCommand(name: string, formatUrl: (track: SpotifyTrack) => string): Command {
+function makeCommand(name: string, label: string, formatUrl: (track: SpotifyTrack) => string): Command {
     return {
         name,
-        description: `Share your current Spotify ${name} in chat`,
+        description: `Şu an dinlediğin Spotify ${label} sohbette paylaş`,
         inputType: ApplicationCommandInputType.BUILT_IN,
         options: [OptionalMessageOption],
         execute(options, { channel }) {
             const track = SpotifyStore.getTrack();
             if (!track) {
                 return sendBotMessage(channel.id, {
-                    content: "You're not listening to any music."
+                    content: "Şu an müzik dinlemiyorsun."
                 });
             }
 
             // local tracks have an id of null
             if (track.id == null) {
                 return sendBotMessage(channel.id, {
-                    content: "Failed to find the track on spotify."
+                    content: "Parça Spotify'da bulunamadı."
                 });
             }
 
@@ -64,12 +64,12 @@ function makeCommand(name: string, formatUrl: (track: SpotifyTrack) => string): 
 
 export default definePlugin({
     name: "SpotifyShareCommands",
-    description: "Share your current Spotify track, album or artist via slash command (/track, /album, /artist)",
+    description: "Şu an dinlediğin Spotify parçasını, albümünü veya sanatçısını slash komutuyla paylaş (/track, /album, /artist)",
     tags: ["Media", "Commands"],
     authors: [Devs.katlyn],
     commands: [
-        makeCommand("track", track => `https://open.spotify.com/track/${track.id}`),
-        makeCommand("album", track => `https://open.spotify.com/album/${track.album.id}`),
-        makeCommand("artist", track => track.artists[0].external_urls.spotify)
+        makeCommand("track", "parçasını", track => `https://open.spotify.com/track/${track.id}`),
+        makeCommand("album", "albümünü", track => `https://open.spotify.com/album/${track.album.id}`),
+        makeCommand("artist", "sanatçısını", track => track.artists[0].external_urls.spotify)
     ]
 });

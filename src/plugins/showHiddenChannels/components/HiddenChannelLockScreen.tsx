@@ -51,26 +51,26 @@ const enum ChannelFlags {
 const ChatScrollClasses = findCssClassesLazy("auto", "managedReactiveScroller", "customTheme");
 
 const ChannelTypesToChannelNames = {
-    [ChannelType.GUILD_TEXT]: "text",
-    [ChannelType.GUILD_ANNOUNCEMENT]: "announcement",
+    [ChannelType.GUILD_TEXT]: "metin",
+    [ChannelType.GUILD_ANNOUNCEMENT]: "duyuru",
     [ChannelType.GUILD_FORUM]: "forum",
-    [ChannelType.GUILD_VOICE]: "voice",
-    [ChannelType.GUILD_STAGE_VOICE]: "stage"
+    [ChannelType.GUILD_VOICE]: "ses",
+    [ChannelType.GUILD_STAGE_VOICE]: "sahne"
 };
 
 const SortOrderTypesToNames = {
-    [SortOrderTypes.LATEST_ACTIVITY]: "Latest activity",
-    [SortOrderTypes.CREATION_DATE]: "Creation date"
+    [SortOrderTypes.LATEST_ACTIVITY]: "Son etkinlik",
+    [SortOrderTypes.CREATION_DATE]: "Oluşturulma tarihi"
 };
 
 const ForumLayoutTypesToNames = {
-    [ForumLayoutTypes.DEFAULT]: "Not set",
-    [ForumLayoutTypes.LIST]: "List view",
-    [ForumLayoutTypes.GRID]: "Gallery view"
+    [ForumLayoutTypes.DEFAULT]: "Ayarlanmamış",
+    [ForumLayoutTypes.LIST]: "Liste görünümü",
+    [ForumLayoutTypes.GRID]: "Galeri görünümü"
 };
 
 const VideoQualityModesToNames = {
-    [VideoQualityModes.AUTO]: "Automatic",
+    [VideoQualityModes.AUTO]: "Otomatik",
     [VideoQualityModes.FULL]: "720p"
 };
 
@@ -96,46 +96,46 @@ function HiddenChannelLockScreen({ channel }: { channel: Channel; }) {
                 <img className={cl("logo")} src={HiddenChannelLogo} />
 
                 <div className={cl("heading-container")}>
-                    <Heading tag="h1" size="xxl">This is a {!PermissionStore.can(PermissionsBits.VIEW_CHANNEL, channel) ? "hidden" : "locked"} {ChannelTypesToChannelNames[type]} channel</Heading>
+                    <Heading tag="h1" size="xxl">Bu, {!PermissionStore.can(PermissionsBits.VIEW_CHANNEL, channel) ? "gizli" : "kilitli"} bir {ChannelTypesToChannelNames[type]} kanalı</Heading>
                 </div>
 
                 {(!channel.isGuildVoice() && !channel.isGuildStageVoice()) && (
                     <Paragraph size="lg">
-                        You can not see the name or {channel.isForumChannel() ? "posts" : "messages"} of this channel.
+                        Bu kanalın adını veya {channel.isForumChannel() ? "gönderilerini" : "mesajlarını"} göremezsin.
                     </Paragraph>
                 )}
 
                 {(rateLimitPerUser ?? 0) > 0 &&
-                    <Paragraph size="md">Slowmode: {formatDurationVerbose(rateLimitPerUser!, "seconds")}</Paragraph>
+                    <Paragraph size="md">Yavaş mod: {formatDurationVerbose(rateLimitPerUser!, "seconds")}</Paragraph>
                 }
                 {(defaultThreadRateLimitPerUser ?? 0) > 0 &&
                     <Paragraph size="md">
-                        Default thread slowmode: {formatDurationVerbose(defaultThreadRateLimitPerUser!, "seconds")}
+                        Varsayılan alt başlık yavaş modu: {formatDurationVerbose(defaultThreadRateLimitPerUser!, "seconds")}
                     </Paragraph>
                 }
                 {((channel.isGuildVoice() || channel.isGuildStageVoice()) && bitrate != null) &&
-                    <Paragraph size="md">Bitrate: {bitrate} bits</Paragraph>
+                    <Paragraph size="md">Bit hızı: {bitrate} bit</Paragraph>
                 }
                 {rtcRegion !== undefined &&
-                    <Paragraph size="md">Region: {rtcRegion ?? "Automatic"}</Paragraph>
+                    <Paragraph size="md">Bölge: {rtcRegion ?? "Otomatik"}</Paragraph>
                 }
                 {(channel.isGuildVoice() || channel.isGuildStageVoice()) &&
-                    <Paragraph size="md">Video quality mode: {VideoQualityModesToNames[videoQualityMode ?? VideoQualityModes.AUTO]}</Paragraph>
+                    <Paragraph size="md">Video kalitesi modu: {VideoQualityModesToNames[videoQualityMode ?? VideoQualityModes.AUTO]}</Paragraph>
                 }
                 {(defaultAutoArchiveDuration ?? 0) > 0 &&
                     <Paragraph size="md">
-                        Default inactivity duration before archiving {channel.isForumChannel() ? "posts" : "threads"}:
+                        {channel.isForumChannel() ? "Gönderilerin" : "Alt başlıkların"} arşivlenmeden önceki varsayılan hareketsizlik süresi:
                         {" " + formatDurationVerbose(defaultAutoArchiveDuration!, "minutes")}
                     </Paragraph>
                 }
                 {defaultForumLayout != null &&
-                    <Paragraph size="md">Default layout: {ForumLayoutTypesToNames[defaultForumLayout]}</Paragraph>
+                    <Paragraph size="md">Varsayılan düzen: {ForumLayoutTypesToNames[defaultForumLayout]}</Paragraph>
                 }
                 {defaultSortOrder != null &&
-                    <Paragraph size="md">Default sort order: {SortOrderTypesToNames[defaultSortOrder]}</Paragraph>
+                    <Paragraph size="md">Varsayılan sıralama düzeni: {SortOrderTypesToNames[defaultSortOrder]}</Paragraph>
                 }
                 {channel.hasFlag(ChannelFlags.REQUIRE_TAG) &&
-                    <Paragraph size="md">Posts on this forum require a tag to be set.</Paragraph>
+                    <Paragraph size="md">Bu forumdaki gönderilerde bir etiket seçilmesi zorunludur.</Paragraph>
                 }
             </div>
         </div>

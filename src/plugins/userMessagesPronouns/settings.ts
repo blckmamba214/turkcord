@@ -27,22 +27,22 @@ export const enum PronounsFormat {
 export const settings = definePluginSettings({
     pronounsFormat: {
         type: OptionType.SELECT,
-        description: "The format for pronouns to appear in chat",
+        description: "Zamirlerin sohbette görüneceği biçim",
         options: [
             {
-                label: "Lowercase",
+                label: "Küçük harf",
                 value: PronounsFormat.Lowercase,
                 default: true
             },
             {
-                label: "Capitalized",
+                label: "İlk harfi büyük",
                 value: PronounsFormat.Capitalized
             }
         ]
     },
     showSelf: {
         type: OptionType.BOOLEAN,
-        description: "Enable or disable showing pronouns for yourself",
+        description: "Kendi zamirlerinin gösterilmesini etkinleştir veya devre dışı bırak",
         default: true
     }
 });

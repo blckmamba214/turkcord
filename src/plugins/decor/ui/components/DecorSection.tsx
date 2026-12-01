@@ -45,14 +45,14 @@ export default function DecorSection({ hideTitle = false, hideDivider = false, n
                 variant="primary"
                 size="small"
             >
-                Change Decoration
+                Süslemeyi Değiştir
             </Button>
             {selectedDecoration && authorization.isAuthorized() && <Button
                 onClick={() => selectDecoration(null)}
                 variant="secondary"
                 size={"small"}
             >
-                Remove Decoration
+                Süslemeyi Kaldır
             </Button>}
         </Flex>
     </CustomizationSection>;

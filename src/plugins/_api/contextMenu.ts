@@ -37,7 +37,7 @@ const nameMap = {
 
 export default definePlugin({
     name: "ContextMenuAPI",
-    description: "API for adding/removing items to/from context menus.",
+    description: "Sağ tık menülerine öğe eklemek/çıkarmak için API.",
     authors: [Devs.Nuckyz, Devs.Ven, Devs.Kyuuhachi],
     required: true,
 

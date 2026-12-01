@@ -23,32 +23,32 @@ import definePlugin, { OptionType } from "@utils/types";
 import presetQuotesText from "file://quotes.txt";
 
 const presetQuotes = presetQuotesText.split("\n").map(quote => /^\s*[^#\s]/.test(quote) && quote.trim()).filter(Boolean) as string[];
-const noQuotesQuote = "Did you really disable all loading quotes? What a buffoon you are...";
+const noQuotesQuote = "Gerçekten bütün yükleme sözlerini mi kapattın? Ne soytarısın be...";
 
 const settings = definePluginSettings({
     replaceEvents: {
-        description: "Should this plugin also apply during events with special event themed quotes? (e.g. Halloween)",
+        description: "Bu eklenti, etkinliğe özel sözlerin gösterildiği etkinlikler sırasında da (ör. Cadılar Bayramı) uygulansın mı?",
         type: OptionType.BOOLEAN,
         default: true
     },
     enablePluginPresetQuotes: {
-        description: "Enable the quotes preset by this plugin",
+        description: "Bu eklentinin hazır sözlerini etkinleştir",
         type: OptionType.BOOLEAN,
         default: true
     },
     enableDiscordPresetQuotes: {
-        description: "Enable Discord's preset quotes (including event quotes, during events)",
+        description: "Discord'un hazır sözlerini etkinleştir (etkinlikler sırasında etkinlik sözleri dahil)",
         type: OptionType.BOOLEAN,
         default: false
     },
     additionalQuotes: {
-        description: "Additional custom quotes to possibly appear, separated by the below delimiter",
+        description: "Gösterilebilecek ek özel sözler; aşağıdaki ayırıcıyla ayrılır",
         type: OptionType.STRING,
         default: "",
         multiline: true
     },
     additionalQuotesDelimiter: {
-        description: "Delimiter for additional quotes",
+        description: "Ek sözler için ayırıcı",
         type: OptionType.STRING,
         default: "|",
     },
@@ -56,7 +56,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "LoadingQuotes",
-    description: "Replace Discords loading quotes",
+    description: "Discord'un yükleme ekranı sözlerini değiştir",
     tags: ["Appearance", "Fun", "Customisation"],
     authors: [Devs.Ven, Devs.KraXen72, Devs.UlyssesZhan],
 

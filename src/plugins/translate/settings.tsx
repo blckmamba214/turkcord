@@ -25,66 +25,66 @@ import { openTranslateModal } from "./TranslateModal";
 export const settings = definePluginSettings({
     receivedInput: {
         type: OptionType.STRING,
-        description: "Language incoming messages are translated from",
+        description: "Gelen mesajların çevrileceği kaynak dil",
         default: "auto",
         hidden: true
     },
     receivedOutput: {
         type: OptionType.STRING,
-        description: "Language incoming messages are translated to",
+        description: "Gelen mesajların çevrileceği hedef dil",
         default: "en",
         hidden: true
     },
     sentInput: {
         type: OptionType.STRING,
-        description: "Language your messages are translated from",
+        description: "Mesajlarının çevrileceği kaynak dil",
         default: "auto",
         hidden: true
     },
     sentOutput: {
         type: OptionType.STRING,
-        description: "Language your messages are translated to",
+        description: "Mesajlarının çevrileceği hedef dil",
         default: "en",
         hidden: true
     },
     service: {
         type: OptionType.SELECT,
-        description: IS_WEB ? "Translation provider (not available on web)" : "Translation provider",
+        description: IS_WEB ? "Çeviri sağlayıcısı (web'de kullanılamaz)" : "Çeviri sağlayıcısı",
         hidden: IS_WEB,
         options: [
             { label: "Google Translate", value: "google", default: true },
-            { label: "DeepL Free — API key required", value: "deepl" },
-            { label: "DeepL Pro — API key required", value: "deepl-pro" },
-            { label: "Kagi Translate — API key required", value: "kagi" }
+            { label: "DeepL Free — API anahtarı gerekli", value: "deepl" },
+            { label: "DeepL Pro — API anahtarı gerekli", value: "deepl-pro" },
+            { label: "Kagi Translate — API anahtarı gerekli", value: "kagi" }
         ] as const,
         onChange: resetLanguageDefaults
     },
     deeplApiKey: {
         type: OptionType.STRING,
-        displayName: "DeepL API Key",
-        description: "Your DeepL API key (from deepl.com/your-account)",
+        displayName: "DeepL API Anahtarı",
+        description: "DeepL API anahtarın (deepl.com/your-account adresinden alınır)",
         default: ""
     },
     kagiSession: {
         type: OptionType.STRING,
-        description: "Your Kagi session token (from kagi.com/settings?p=user_details)",
+        description: "Kagi oturum token'ın (kagi.com/settings?p=user_details adresinden alınır)",
         default: ""
     },
     autoTranslate: {
         type: OptionType.BOOLEAN,
-        description: "Automatically translate your messages before sending. You can also Shift+click or right-click the translate button to toggle this",
+        description: "Mesajlarını göndermeden önce otomatik olarak çevirir. Bunu açıp kapatmak için çeviri butonuna Shift+tıklayabilir veya sağ tıklayabilirsin",
         default: false
     },
     showAutoTranslateTooltip: {
         type: OptionType.BOOLEAN,
-        description: "Show a tooltip on the chat bar button when a message is auto-translated",
+        description: "Bir mesaj otomatik çevrildiğinde sohbet çubuğu butonunda ipucu göster",
         default: true
     },
     manageTranslateSettings: {
         type: OptionType.COMPONENT,
         component: () => (
             <Button onClick={openTranslateModal}>
-                Customize translation languages & Auto-Translate
+                Çeviri dillerini ve Otomatik Çeviri'yi özelleştir
             </Button>
         )
     }

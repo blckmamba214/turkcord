@@ -114,15 +114,15 @@ async function doClone(guildId: string, sticker: PartialSticker) {
             }
         });
 
-        showToast({ text: `Successfully cloned ${sticker.name} to ${GuildStore.getGuild(guildId)?.name ?? "your server"}!`, variant: "success" });
+        showToast({ text: `${sticker.name} başarıyla klonlandı: ${GuildStore.getGuild(guildId)?.name ?? "sunucun"}`, variant: "success" });
     } catch (e: any) {
-        let message = "Something went wrong (check console!)";
+        let message = "Bir şeyler ters gitti (konsola bak!)";
         try {
             message = JSON.parse(e.text).message;
         } catch { }
 
         logger.error(`Failed to clone ${sticker.name} to guild ${guildId}`, e);
-        showToast({ text: `Failed to clone: ${message}`, variant: "critical" });
+        showToast({ text: `Klonlanamadı: ${message}`, variant: "critical" });
     }
 }
 
@@ -157,14 +157,14 @@ export function CloneModal({ sticker }: { sticker: PartialSticker; }) {
 
     return (
         <>
-            <Heading tag="h4" className={Margins.bottom8}>Custom Name</Heading>
+            <Heading tag="h4" className={Margins.bottom8}>Özel Ad</Heading>
             <CheckedTextInput
                 initialValue={name}
                 onChange={v => {
                     sticker.name = v;
                     setName(v);
                 }}
-                validate={v => (v.length >= 2 && v.length <= 30) || "Name must be between 2 and 30 characters and only contain alphanumeric characters"}
+                validate={v => (v.length >= 2 && v.length <= 30) || "Ad 2 ile 30 karakter arasında olmalı ve yalnızca harf ve rakam içermeli"}
             />
 
             <Flex flexWrap="wrap" justifyContent="center" alignItems="center" className={Margins.top16}>
@@ -231,7 +231,7 @@ function openCloneStickerModal(stickerData: PartialSticker) {
                             height={24}
                             width={24}
                         />
-                        <Heading>Clone {sticker.name}</Heading>
+                        <Heading>Klonla: {sticker.name}</Heading>
                     </Flex>
                 }
             >
@@ -242,7 +242,7 @@ function openCloneStickerModal(stickerData: PartialSticker) {
 }
 
 export const buildCloneStickerItem = (sticker: StickerItem) =>
-    buildCloneItem("Sticker", () => openCloneStickerModal(sticker));
+    buildCloneItem("Çıkartma", () => openCloneStickerModal(sticker));
 
 export const editSticker = (sticker: StickerItem, guildId: string) =>
     openModalLazy(async () => {
@@ -263,15 +263,15 @@ export function buildStickerLinkItems(sticker: StickerItem, ParentComponent = Me
             <Menu.MenuItem
                 id="vc-copy-sticker-link"
                 key="vc-copy-sticker-link"
-                label="Copy Sticker Link"
+                label="Çıkartma Bağlantısını Kopyala"
                 leadingAccessory={{ type: "icon", icon: LinkIcon }}
-                action={() => copyWithToast(formatStickerURL(sticker, 512), "Link copied!")}
+                action={() => copyWithToast(formatStickerURL(sticker, 512), "Bağlantı kopyalandı!")}
             />
 
             <Menu.MenuItem
                 id="vc-open-sticker-link"
                 key="vc-open-sticker-link"
-                label="Open Sticker Link"
+                label="Çıkartma Bağlantısını Aç"
                 leadingAccessory={{ type: "icon", icon: LinkIcon }}
                 trailingIndicator={{ type: "icon", icon: TopRightArrow }}
                 action={() => VencordNative.native.openExternal(formatStickerURL(sticker, 512))}

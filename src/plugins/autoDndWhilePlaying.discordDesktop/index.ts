@@ -17,23 +17,23 @@ const StatusSettings = getUserSettingLazy<string>("status", "status")!;
 const settings = definePluginSettings({
     statusToSet: {
         type: OptionType.SELECT,
-        description: "Status to set while playing a game",
+        description: "Oyun oynarken ayarlanacak durum",
         options: [
             {
-                label: "Online",
+                label: "Çevrimiçi",
                 value: "online",
             },
             {
-                label: "Idle",
+                label: "Boşta",
                 value: "idle",
             },
             {
-                label: "Do Not Disturb",
+                label: "Rahatsız Etmeyin",
                 value: "dnd",
                 default: true
             },
             {
-                label: "Invisible",
+                label: "Görünmez",
                 value: "invisible",
             }
         ]
@@ -59,7 +59,7 @@ async function setStatus(status: string) {
 
 export default definePlugin({
     name: "AutoDNDWhilePlaying",
-    description: "Automatically updates your online status (online, idle, dnd) when launching games",
+    description: "Oyun başlattığında çevrimiçi durumunu (çevrimiçi, boşta, rahatsız etmeyin) otomatik olarak günceller",
     tags: ["Activity", "Utility"],
     authors: [Devs.thororen],
     settings,

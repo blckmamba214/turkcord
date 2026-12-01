@@ -31,10 +31,10 @@ const settings = definePluginSettings({
     greetMode: {
         type: OptionType.SELECT,
         options: [
-            { label: "Greet (you can only greet 3 times)", value: GreetMode.Greet, default: true },
-            { label: "Normal Message (you can greet spam)", value: GreetMode.NormalMessage }
+            { label: "Selamlama (yalnızca 3 kez selamlayabilirsin)", value: GreetMode.Greet, default: true },
+            { label: "Normal Mesaj (sınırsızca selamlayabilirsin)", value: GreetMode.NormalMessage }
         ],
-        description: "Choose the greet mode"
+        description: "Selamlama modunu seç"
     }
 }).withPrivateSettings<{
     multiGreetChoices?: string[];
@@ -75,17 +75,17 @@ function GreetMenu({ channel, message }: { message: Message, channel: Channel; }
         <Menu.Menu
             navId="greet-sticker-picker"
             onClose={() => FluxDispatcher.dispatch({ type: "CONTEXT_MENU_CLOSE" })}
-            aria-label="Greet Sticker Picker"
+            aria-label="Selamlama Çıkartması Seçici"
         >
             <Menu.MenuGroup
-                label="Greet Mode"
+                label="Selamlama Modu"
             >
                 {Object.values(GreetMode).map(mode => (
                     <Menu.MenuRadioItem
                         key={mode}
                         group="greet-mode"
                         id={"greet-mode-" + mode}
-                        label={mode}
+                        label={mode === GreetMode.Greet ? "Selamlama" : "Mesaj"}
                         checked={mode === greetMode}
                         action={() => s.greetMode = mode}
                     />
@@ -95,7 +95,7 @@ function GreetMenu({ channel, message }: { message: Message, channel: Channel; }
             <Menu.MenuSeparator />
 
             <Menu.MenuGroup
-                label="Greet Stickers"
+                label="Selamlama Çıkartmaları"
             >
                 {WELCOME_STICKERS.map(sticker => (
                     <Menu.MenuItem
@@ -112,7 +112,7 @@ function GreetMenu({ channel, message }: { message: Message, channel: Channel; }
                     <Menu.MenuSeparator />
 
                     <Menu.MenuItem
-                        label="Unholy Multi-Greet"
+                        label="Uğursuz Çoklu Selamlama"
                         id="unholy-multi-greet"
                     >
                         {WELCOME_STICKERS.map(sticker => {
@@ -137,7 +137,7 @@ function GreetMenu({ channel, message }: { message: Message, channel: Channel; }
                         <Menu.MenuSeparator />
                         <Menu.MenuItem
                             id="multi-greet-submit"
-                            label="Send Greets"
+                            label="Selamları Gönder"
                             action={() => greet(channel, message, multiGreetChoices!)}
                             disabled={multiGreetChoices.length === 0}
                         />
@@ -151,7 +151,7 @@ function GreetMenu({ channel, message }: { message: Message, channel: Channel; }
 
 export default definePlugin({
     name: "GreetStickerPicker",
-    description: "Allows you to use any greet sticker instead of only the random one by right-clicking the 'Wave to say hi!' button",
+    description: "'Selam vermek için el salla!' butonuna sağ tıklayarak yalnızca rastgele olan yerine istediğin selamlama çıkartmasını kullanmanı sağlar",
     tags: ["Emotes", "Customisation"],
     authors: [Devs.Ven],
 

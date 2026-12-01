@@ -107,7 +107,7 @@ export const VoiceRecorderWeb: VoiceRecorder = ({ setAudioBlob, onRecordingChang
     return (
         <>
             <Button onClick={toggleRecording}>
-                {recording ? "Stop" : "Start"} recording
+                {recording ? "Kaydı Durdur" : "Kaydı Başlat"}
             </Button>
 
             <Button
@@ -118,7 +118,7 @@ export const VoiceRecorderWeb: VoiceRecorder = ({ setAudioBlob, onRecordingChang
                     else recorder?.pause();
                 }}
             >
-                {paused ? "Resume" : "Pause"} recording
+                {paused ? "Kaydı Sürdür" : "Kaydı Duraklat"}
             </Button>
         </>
     );

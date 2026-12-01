@@ -37,61 +37,61 @@ export const settings = definePluginSettings({
     },
     volume: {
         type: OptionType.SLIDER,
-        description: "Narrator Volume",
+        description: "Anlatıcı Ses Düzeyi",
         default: 1,
         markers: [0, 0.25, 0.5, 0.75, 1],
         stickToMarkers: false
     },
     rate: {
         type: OptionType.SLIDER,
-        description: "Narrator Speed",
+        description: "Anlatıcı Hızı",
         default: 1,
         markers: [0.1, 0.5, 1, 2, 5, 10],
         stickToMarkers: false
     },
     sayOwnName: {
-        description: "Say own name",
+        description: "Kendi adını da söyle",
         type: OptionType.BOOLEAN,
         default: false
     },
     latinOnly: {
-        description: "Strip non latin characters from names before saying them",
+        description: "İsimleri söylemeden önce Latin olmayan karakterleri çıkar",
         type: OptionType.BOOLEAN,
         default: false
     },
     joinMessage: {
         type: OptionType.STRING,
-        description: "Join Message",
+        description: "Katılma Mesajı",
         default: "{{USER}} joined"
     },
     leaveMessage: {
         type: OptionType.STRING,
-        description: "Leave Message",
+        description: "Ayrılma Mesajı",
         default: "{{USER}} left"
     },
     moveMessage: {
         type: OptionType.STRING,
-        description: "Move Message",
+        description: "Kanal Değiştirme Mesajı",
         default: "{{USER}} moved to {{CHANNEL}}"
     },
     muteMessage: {
         type: OptionType.STRING,
-        description: "Mute Message (only self for now)",
+        description: "Susturma Mesajı (şimdilik yalnızca kendin için)",
         default: "{{USER}} muted"
     },
     unmuteMessage: {
         type: OptionType.STRING,
-        description: "Unmute Message (only self for now)",
+        description: "Susturmayı Kaldırma Mesajı (şimdilik yalnızca kendin için)",
         default: "{{USER}} unmuted"
     },
     deafenMessage: {
         type: OptionType.STRING,
-        description: "Deafen Message (only self for now)",
+        description: "Sağırlaştırma Mesajı (şimdilik yalnızca kendin için)",
         default: "{{USER}} deafened"
     },
     undeafenMessage: {
         type: OptionType.STRING,
-        description: "Undeafen Message (only self for now)",
+        description: "Sağırlaştırmayı Kaldırma Mesajı (şimdilik yalnızca kendin için)",
         default: "{{USER}} undeafened"
     }
 });

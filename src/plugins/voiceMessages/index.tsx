@@ -68,7 +68,7 @@ const ctxMenuPatch: NavContextMenuPatchCallback = (children, props) => {
                 type: "icon",
                 icon: Microphone
             }}
-            label="Send Voice Message"
+            label="Sesli Mesaj Gönder"
             action={() =>
                 openModal(modalProps => <VoiceMessageModal modalProps={modalProps} />, {
                     onCloseCallback: () => FluxDispatcher.dispatch({ type: "VENCORD_STOP_RECORDING" })
@@ -80,7 +80,7 @@ const ctxMenuPatch: NavContextMenuPatchCallback = (children, props) => {
 
 export default definePlugin({
     name: "VoiceMessages",
-    description: "Allows you to send voice messages like on mobile. To do so, right click the upload button and click Send Voice Message",
+    description: "Mobildeki gibi sesli mesaj göndermeni sağlar. Bunun için yükleme butonuna sağ tıkla ve Sesli Mesaj Gönder'e bas",
     tags: ["Voice"],
     authors: [Devs.Ven, Devs.Vap, Devs.Nickyux],
     settings,
@@ -145,7 +145,7 @@ function sendAudio(blob: Blob, meta: AudioMetadata) {
             }
         });
     });
-    upload.on("error", () => showToast({ text: "Failed to upload voice message", variant: "critical" }));
+    upload.on("error", () => showToast({ text: "Sesli mesaj yüklenemedi", variant: "critical" }));
 
     upload.upload();
 }
@@ -214,14 +214,14 @@ function VoiceMessageModal({ modalProps }: { modalProps: RenderModalProps; }) {
     return (
         <Modal
             {...modalProps}
-            title="Record Voice Message"
+            title="Sesli Mesaj Kaydet"
             actions={[{
-                text: "Send",
+                text: "Gönder",
                 variant: "primary",
                 onClick: () => {
                     sendAudio(blob!, meta ?? EMPTY_META);
                     modalProps.onClose();
-                    showToast({ text: "Now sending voice message... Please be patient", icon: ClockIcon, iconColor: "var(--text-default)" });
+                    showToast({ text: "Sesli mesaj gönderiliyor... Lütfen sabırlı ol", icon: ClockIcon, iconColor: "var(--text-default)" });
                 },
                 disabled: !blob
             }]}
@@ -244,13 +244,13 @@ function VoiceMessageModal({ modalProps }: { modalProps: RenderModalProps; }) {
                         }
                     }}
                 >
-                    Upload File
+                    Dosya Yükle
                 </Button>
             </div>
 
-            <Heading className={Margins.bottom8}>Preview</Heading>
+            <Heading className={Margins.bottom8}>Önizleme</Heading>
             {metaError
-                ? <Paragraph className={cl("error")}>Failed to parse selected audio file: {metaError.message}</Paragraph>
+                ? <Paragraph className={cl("error")}>Seçilen ses dosyası çözümlenemedi: {metaError.message}</Paragraph>
                 : (
                     <VoicePreview
                         src={blobUrl}
@@ -261,10 +261,10 @@ function VoiceMessageModal({ modalProps }: { modalProps: RenderModalProps; }) {
 
             {isUnsupportedFormat && (
                 <Card variant="warning" className={Margins.top16} defaultPadding>
-                    <Paragraph>Voice Messages have to be OggOpus to be playable on iOS. This file is <code>{blob.type}</code> so it will not be playable on iOS.</Paragraph>
+                    <Paragraph>Sesli mesajların iOS'ta oynatılabilmesi için OggOpus biçiminde olması gerekir. Bu dosyanın biçimi <code>{blob.type}</code> olduğundan iOS'ta oynatılamayacak.</Paragraph>
 
                     <Paragraph className={Margins.top8}>
-                        To fix it, first convert it to OggOpus, for example using the <Link href="https://convertio.co/mp3-opus/">convertio web converter</Link>
+                        Düzeltmek için önce dosyayı OggOpus'a dönüştür; örneğin <Link href="https://convertio.co/mp3-opus/">convertio web dönüştürücüsünü</Link> kullanabilirsin
                     </Paragraph>
                 </Card>
             )}

@@ -34,7 +34,7 @@ const altKey = IS_MAC ? "opt" : "alt";
 
 export default definePlugin({
     name: "Experiments",
-    description: "Enable Access to Experiments & other dev-only features in Discord!",
+    description: "Discord'daki Deneyler'e ve yalnızca geliştiricilere özel diğer özelliklere erişimi açar!",
     tags: ["Developers", "Utility"],
     authors: [
         Devs.Megu,
@@ -121,7 +121,7 @@ export default definePlugin({
     settingsAboutComponent: () => {
         return (
             <Paragraph size="md">
-                Tip: You can open Discord's DevTools via {" "}
+                İpucu: Discord'un DevTools'unu şu kısayolla açabilirsin: {" "}
                 <div className={KbdStyles.combo} style={{ display: "inline-flex" }}>
                     <kbd className={KbdStyles.key}>{modKey}</kbd>{" "}
                     <kbd className={KbdStyles.key}>{altKey}</kbd>{" "}
@@ -134,20 +134,20 @@ export default definePlugin({
     WarningCard: ErrorBoundary.wrap(() => (
         <ErrorCard id="vc-experiments-warning-card" className={Margins.bottom16}>
             <Flex flexDirection="column" gap={8}>
-                <Heading tag="h3">Hold on!!</Heading>
+                <Heading tag="h3">Bir dakika!!</Heading>
 
                 <Paragraph>
-                    Experiments are unreleased Discord features. They might not work, or even break your client or get your account disabled.
+                    Deneyler, Discord'un henüz yayınlanmamış özellikleridir. Çalışmayabilir, hatta istemcini bozabilir veya hesabının devre dışı bırakılmasına yol açabilir.
                 </Paragraph>
 
                 <Paragraph>
-                    Only use experiments if you know what you're doing. Vencord is not responsible for any damage caused by enabling experiments.
+                    Deneyleri yalnızca ne yaptığını biliyorsan kullan. Türkcord, deneyleri etkinleştirmenin yol açtığı hiçbir zarardan sorumlu değildir.
 
-                    If you don't know what an experiment does, ignore it. Do not ask us what experiments do either, we probably don't know.
+                    Bir deneyin ne işe yaradığını bilmiyorsan ona dokunma. Deneylerin ne yaptığını bize de sorma, büyük ihtimalle biz de bilmiyoruz.
                 </Paragraph>
 
                 <Paragraph>
-                    <b>You cannot use server-side features like checking the "Send to Client" box.</b>
+                    <b>"Send to Client" kutusunu işaretlemek gibi sunucu taraflı özellikleri kullanamazsın.</b>
                 </Paragraph>
             </Flex>
         </ErrorCard>

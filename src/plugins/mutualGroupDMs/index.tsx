@@ -55,7 +55,7 @@ const isBotOrSelf = (user: User) => user.bot || user.id === UserStore.getCurrent
 
 function getMutualGDMCountText(user: User) {
     const count = getMutualGroupDms(user.id).length;
-    return `${count === 0 ? "No" : count} Mutual Group${count !== 1 ? "s" : ""}`;
+    return count === 0 ? "Ortak Grup Yok" : `${count} Ortak Grup`;
 }
 
 function renderClickableGDMs(mutualDms: Channel[], onClose?: () => void) {
@@ -76,7 +76,7 @@ function renderClickableGDMs(mutualDms: Channel[], onClose?: () => void) {
             </Avatar>
             <div className={MutualsListClasses.details}>
                 <div className={MutualsListClasses.name}>{getGroupDMName(c)}</div>
-                <Paragraph size="xs" weight="medium">{c.recipients.length + 1} Members</Paragraph>
+                <Paragraph size="xs" weight="medium">{c.recipients.length + 1} Üye</Paragraph>
             </div>
         </Clickable>
     ));
@@ -84,7 +84,7 @@ function renderClickableGDMs(mutualDms: Channel[], onClose?: () => void) {
 
 export default definePlugin({
     name: "MutualGroupDMs",
-    description: "Shows mutual group dms in profiles",
+    description: "Profillerde ortak grup DM'lerini gösterir",
     tags: ["Friends", "Appearance"],
     authors: [Devs.amia],
 
@@ -169,7 +169,7 @@ export default definePlugin({
                     : (
                         <div className={ProfileListClasses.empty}>
                             <div className={ProfileListClasses.textContainer}>
-                                <Heading style={{ color: "var(--text-strong)" }}>You don't have any group chats in common</Heading>
+                                <Heading style={{ color: "var(--text-strong)" }}>Ortak hiçbir grup sohbetiniz yok</Heading>
                             </div>
                         </div>
                     )

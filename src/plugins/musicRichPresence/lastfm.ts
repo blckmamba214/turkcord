@@ -45,9 +45,9 @@ export const LastFMScrobbler: ScrobblerBackend = {
 
             // why does the json api have xml structure
             return {
-                name: trackData.name || "Unknown",
+                name: trackData.name || "Bilinmiyor",
                 album: trackData.album["#text"],
-                artist: trackData.artist["#text"] || "Unknown",
+                artist: trackData.artist["#text"] || "Bilinmiyor",
                 trackURL: trackData.url,
                 artistURL: trackData.artist["#text"] ? url(`/music/${encodeURIComponent(trackData.artist["#text"])}`) : undefined,
                 albumURL: url(`/music/${encodeURIComponent(trackData.artist["#text"])}/${encodeURIComponent(trackData.album["#text"])}`),

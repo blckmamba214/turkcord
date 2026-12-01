@@ -67,6 +67,31 @@ export const PluginTags = [
 
 export type PluginTag = typeof PluginTags[number];
 
+/** Türkcord: etiketlerin arayüzde görünen Türkçe adları (değerler filtre anahtarı olarak aynı kalır) */
+export const PluginTagLabels: Record<PluginTag, string> = {
+    Accessibility: "Erişilebilirlik",
+    Activity: "Etkinlik",
+    Appearance: "Görünüm",
+    Chat: "Sohbet",
+    Commands: "Komutlar",
+    Console: "Konsol",
+    Customisation: "Özelleştirme",
+    Developers: "Geliştiriciler",
+    Emotes: "Emojiler",
+    Friends: "Arkadaşlar",
+    Fun: "Eğlence",
+    Media: "Medya",
+    Notifications: "Bildirimler",
+    Organisation: "Düzen",
+    Privacy: "Gizlilik",
+    Reactions: "Tepkiler",
+    Roles: "Roller",
+    Servers: "Sunucular",
+    Shortcuts: "Kısayollar",
+    Utility: "Araçlar",
+    Voice: "Ses"
+};
+
 export type ReplaceFn = (match: string, ...groups: string[]) => string;
 
 export interface PatchReplacement {

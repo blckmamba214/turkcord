@@ -46,11 +46,11 @@ const enum ShowMode {
 
 export const settings = definePluginSettings({
     showMode: {
-        description: "The mode used to display hidden channels.",
+        description: "Gizli kanalların gösterilme biçimi.",
         type: OptionType.SELECT,
         options: [
-            { label: "Plain style with Lock Icon instead", value: ShowMode.LockIcon, default: true },
-            { label: "Muted style with hidden eye icon on the right", value: ShowMode.HiddenIconWithMutedStyle },
+            { label: "Düz stil, kanal simgesi yerine kilit simgesi", value: ShowMode.LockIcon, default: true },
+            { label: "Susturulmuş stil, sağda gizli göz simgesi", value: ShowMode.HiddenIconWithMutedStyle },
         ],
         restartNeeded: true
     }
@@ -62,7 +62,7 @@ function isUncategorized(objChannel: { channel: Channel; comparator: number; }) 
 
 export default definePlugin({
     name: "ShowHiddenChannels",
-    description: "Shows hidden channels. Discord heavily limited this functionality. More info in the plugin settings.",
+    description: "Gizli kanalları gösterir. Discord bu işlevi büyük ölçüde kısıtladı. Daha fazla bilgi eklenti ayarlarında.",
     tags: ["Servers", "Utility"],
     authors: [Devs.BigDuck, Devs.AverageReactEnjoyer, Devs.D3SOX, Devs.Ven, Devs.Nuckyz, Devs.Nickyux, Devs.Rini],
     settings,
@@ -71,13 +71,13 @@ export default definePlugin({
         return (
             <Card variant="danger">
                 <Flex flexDirection="column" gap="0.5em">
-                    <Heading tag="h3">Limited Functionality</Heading>
+                    <Heading tag="h3">Kısıtlı İşlevsellik</Heading>
                     <Paragraph>
-                        Discord patched most of this plugin's functionality (<Link href="https://docs.discord.com/developers/change-log#channel-obfuscation-for-users-and-bots">read their announcement</Link>).
-                        Hidden channels now show up as "No Access" instead, and seeing things like the name, topic, or people with access is no longer possible.
+                        Discord bu eklentinin işlevlerinin çoğunu engelledi (<Link href="https://docs.discord.com/developers/change-log#channel-obfuscation-for-users-and-bots">duyurularını oku</Link>).
+                        Gizli kanallar artık "Erişim Yok" olarak görünüyor; kanalın adı, konusu veya erişimi olan kişiler gibi bilgileri görmek artık mümkün değil.
                     </Paragraph>
                     <Paragraph>
-                        There is nothing we can do to fix this. However, you can still know that channels exist and see who's connected to private voice channels.
+                        Bunu düzeltmek için yapabileceğimiz bir şey yok. Yine de kanalların var olduğunu öğrenebilir ve özel ses kanallarına kimlerin bağlı olduğunu görebilirsin.
                     </Paragraph>
                 </Flex>
             </Card>
@@ -450,7 +450,7 @@ export default definePlugin({
     ), { noop: true }),
 
     HiddenChannelIcon: ErrorBoundary.wrap(() => (
-        <Tooltip text="Hidden Channel">
+        <Tooltip text="Gizli Kanal">
             {({ onMouseLeave, onMouseEnter }) => (
                 <svg
                     onMouseLeave={onMouseLeave}

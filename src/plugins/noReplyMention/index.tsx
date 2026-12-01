@@ -25,35 +25,35 @@ import { ChannelStore, GuildMemberStore } from "@webpack/common";
 const settings = definePluginSettings({
     userList: {
         description:
-            "List of user ids to allow or exempt pings for (separated by commas or spaces)",
+            "Etiketlemeye izin verilecek veya muaf tutulacak kullanıcı ID'lerinin listesi (virgül veya boşlukla ayrılır)",
         type: OptionType.STRING,
         default: "1234567890123445,1234567890123445",
         multiline: true
     },
     roleList: {
         description:
-            "List of role ids to allow or exempt pings for (separated by commas or spaces)",
+            "Etiketlemeye izin verilecek veya muaf tutulacak rol ID'lerinin listesi (virgül veya boşlukla ayrılır)",
         type: OptionType.STRING,
         default: "1234567890123445,1234567890123445",
         multiline: true
     },
     shouldPingListed: {
-        description: "Behaviour",
+        description: "Davranış",
         type: OptionType.SELECT,
         options: [
             {
-                label: "Do not ping the listed users / roles",
+                label: "Listedeki kullanıcıları / rolleri etiketleme",
                 value: false,
             },
             {
-                label: "Only ping the listed users / roles",
+                label: "Yalnızca listedeki kullanıcıları / rolleri etiketle",
                 value: true,
                 default: true,
             },
         ],
     },
     inverseShiftReply: {
-        description: "Invert Discord's shift replying behaviour (enable to make shift reply mention user)",
+        description: "Discord'un Shift ile yanıtlama davranışını tersine çevir (etkinleştirirsen Shift ile yanıtlamak kullanıcıdan bahseder)",
         type: OptionType.BOOLEAN,
         default: false,
     }
@@ -61,7 +61,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "NoReplyMention",
-    description: "Disables reply pings by default",
+    description: "Yanıtlardaki etiketlemeyi varsayılan olarak kapatır",
     tags: ["Chat", "Notifications"],
     authors: [Devs.DustyAngel47, Devs.rae, Devs.pylix, Devs.outfoxxed],
     settings,

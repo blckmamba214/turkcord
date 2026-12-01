@@ -66,14 +66,14 @@ export async function syncAndRunChecks() {
         if (settings.store.groups && oldGroups?.size) {
             for (const [id, group] of oldGroups) {
                 if (!groups.has(id))
-                    notify(`You are no longer in the group ${group.name}.`, group.iconURL);
+                    notify(`Artık ${group.name} grubunda değilsin.`, group.iconURL);
             }
         }
 
         if (settings.store.servers && oldGuilds?.size) {
             for (const [id, guild] of oldGuilds) {
                 if (!guilds.has(id) && !GuildAvailabilityStore.isUnavailable(id))
-                    notify(`You are no longer in the server ${guild.name}.`, guild.iconURL);
+                    notify(`Artık ${guild.name} sunucusunda değilsin.`, guild.iconURL);
             }
         }
 
@@ -84,7 +84,7 @@ export async function syncAndRunChecks() {
                 const user = await UserUtils.getUser(id).catch(() => void 0);
                 if (user)
                     notify(
-                        `You are no longer friends with ${getUniqueUsername(user)}.`,
+                        `Artık ${getUniqueUsername(user)} ile arkadaş değilsin.`,
                         user.getAvatarURL(undefined, undefined, false),
                         () => openUserProfile(user.id)
                     );
@@ -101,7 +101,7 @@ export async function syncAndRunChecks() {
                 const user = await UserUtils.getUser(id).catch(() => void 0);
                 if (user)
                     notify(
-                        `Friend request from ${getUniqueUsername(user)} has been revoked.`,
+                        `${getUniqueUsername(user)} kullanıcısından gelen arkadaşlık isteği geri çekildi.`,
                         user.getAvatarURL(undefined, undefined, false),
                         () => openUserProfile(user.id)
                     );
@@ -118,7 +118,7 @@ export function notify(text: string, icon?: string, onClick?: () => void) {
         });
 
     showNotification({
-        title: "Relationship Notifier",
+        title: "İlişki Bildiricisi",
         body: text,
         icon,
         onClick

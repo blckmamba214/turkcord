@@ -60,13 +60,13 @@ export function authorize(callback?: () => void) {
 
                     if (!res.ok) {
                         const { message } = await res.json();
-                        showToast({ text: message ?? "An error occured while authorizing", variant: "critical" });
+                        showToast({ text: message ?? "Yetkilendirme sırasında bir hata oluştu", variant: "critical" });
                         return;
                     }
 
                     const { token } = await res.json();
                     updateAuth({ token });
-                    showToast({ text: "Successfully logged in!", variant: "success" });
+                    showToast({ text: "Başarıyla giriş yapıldı!", variant: "success" });
                     callback?.();
                 } catch (e) {
                     new Logger("ReviewDB").error("Failed to authorize", e);

@@ -24,20 +24,20 @@ const settings = definePluginSettings({
     domain: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Remove the untrusted domain popup when opening links",
+        description: "Bağlantıları açarken çıkan güvenilmeyen alan adı uyarısını kaldır",
         restartNeeded: true
     },
     file: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Remove the 'Potentially Dangerous Download' popup when opening links",
+        description: "Bağlantıları açarken çıkan 'Tehlikeli Olabilecek İndirme' uyarısını kaldır",
         restartNeeded: true
     }
 });
 
 export default definePlugin({
     name: "AlwaysTrust",
-    description: "Removes the annoying untrusted domain and suspicious file popup",
+    description: "Can sıkıcı güvenilmeyen alan adı ve şüpheli dosya uyarılarını kaldırır",
     tags: ["Utility"],
     authors: [Devs.zt, Devs.Trwy],
     patches: [

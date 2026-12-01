@@ -7,7 +7,6 @@
 import { ChatBarButton } from "@api/ChatButtons";
 import { ClockIcon, UploadIcon } from "@components/Icons";
 import { Devs } from "@utils/constants";
-import { pluralise } from "@utils/misc";
 import definePlugin from "@utils/types";
 import { Message } from "@vencord/discord-types";
 import { MessageFlags, MessageType } from "@vencord/discord-types/enums";
@@ -39,15 +38,15 @@ async function addAttachments(channelId: string, messageId: string, existingAtta
     if (files.length + existingAttachmentCount > 10) {
         const remaining = 10 - existingAttachmentCount;
         if (remaining <= 0) {
-            showToast({ text: "You cannot add more attachments to this message.", variant: "critical" });
+            showToast({ text: "Bu mesaja daha fazla ek ekleyemezsin.", variant: "critical" });
             return;
         }
 
-        showToast({ text: `You can only add ${pluralise(remaining, "more attachment")} to this message.`, variant: "critical" });
+        showToast({ text: `Bu mesaja yalnızca ${remaining} ek daha ekleyebilirsin.`, variant: "critical" });
         return;
     }
 
-    showToast({ text: "Uploading, this can take a while...", icon: ClockIcon, iconColor: "var(--text-default)" });
+    showToast({ text: "Yükleniyor, bu biraz sürebilir...", icon: ClockIcon, iconColor: "var(--text-default)" });
 
     const { body: { attachments } } = await RestAPI.post({
         url: `/channels/${channelId}/attachments`,
@@ -87,7 +86,7 @@ async function addAttachments(channelId: string, messageId: string, existingAtta
         }
     });
 
-    showToast({ text: `${files.length === 1 ? "Attachment" : "Attachments"} added successfully!`, variant: "success" });
+    showToast({ text: `${files.length === 1 ? "Ek" : "Ekler"} başarıyla eklendi!`, variant: "success" });
 }
 
 function canAddAttachments(msg: Message) {
@@ -113,7 +112,7 @@ function handlePaste(e: ClipboardEvent) {
 
 export default definePlugin({
     name: "AddAttachments",
-    description: "Allows you to add new attachments while editing messages",
+    description: "Mesajları düzenlerken yeni ekler eklemeni sağlar",
     authors: [Devs.Lumap],
 
     start() {
@@ -132,7 +131,7 @@ export default definePlugin({
             if (!channel.isPrivate() && !PermissionStore.can(PermissionsBits.SEND_MESSAGES, channel)) return null;
 
             return {
-                label: "Add Attachments",
+                label: "Ek Ekle",
                 icon: UploadIcon,
                 onClick: () => chooseAttachments(msg.channel_id, msg.id, msg.attachments.length)
             };
@@ -149,7 +148,7 @@ export default definePlugin({
 
             return (
                 <ChatBarButton
-                    tooltip="Add Attachments"
+                    tooltip="Ek Ekle"
                     onClick={() => chooseAttachments(msg.channel_id, msg.id, msg.attachments.length)}
                 >
                     <UploadIcon height={18} width={18} />

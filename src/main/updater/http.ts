@@ -17,8 +17,8 @@
 */
 
 import { fetchBuffer, fetchJson } from "@main/utils/http";
-import { VENCORD_USER_AGENT } from "@shared/vencordUserAgent";
-import { writeFile } from "fs/promises";
+import { createHash } from "crypto";
+import { rename, writeFile } from "fs/promises";
 import { join } from "path";
 
 import gitHash from "~git-hash";
@@ -27,61 +27,79 @@ import gitRemote from "~git-remote";
 import { Updater } from ".";
 import { VENCORD_FILES } from "./common";
 
-const API_BASE = `https://api.github.com/repos/${gitRemote}`;
-let PendingUpdates = [] as [string, string][];
+// Türkcord güncelleyicisi: derlenmiş dosyalar yayın deposunun "yayin" dalında durur.
+// surum.json en son sürümün hash'ini, dosya özetlerini ve değişiklik listesini içerir.
+// GitHub API'si kullanılmaz (istek sınırı yok), yalnızca raw.githubusercontent.com.
 
-async function githubGet<T = any>(endpoint: string) {
-    return fetchJson<T>(API_BASE + endpoint, {
-        headers: {
-            Accept: "application/vnd.github+json",
-            // "All API requests MUST include a valid User-Agent header.
-            // Requests with no User-Agent header will be rejected."
-            "User-Agent": VENCORD_USER_AGENT
-        }
-    });
+const YAYIN_DALI = "yayin";
+const HAM_KOK = `https://raw.githubusercontent.com/${gitRemote}/${YAYIN_DALI}`;
+
+interface Surum {
+    hash: string;
+    tarih: string;
+    dosyalar: Record<string, string>;
+    degisiklikler: Record<"hash" | "author" | "message", string>[];
+}
+
+let bekleyenSurum: Surum | null = null;
+
+async function surumuAl() {
+    // Önbelleği atlamak için zaman damgası eklenir
+    const surum = await fetchJson<Surum>(`${HAM_KOK}/surum.json?t=${Date.now()}`);
+
+    if (typeof surum?.hash !== "string" || typeof surum.dosyalar !== "object")
+        throw new Error("surum.json geçersiz");
+
+    return surum;
 }
 
 async function listUpdates() {
     const isOutdated = await fetchUpdate();
-    if (!isOutdated) return [];
+    if (!isOutdated || !bekleyenSurum) return [];
 
-    const data = await githubGet(`/compare/${gitHash}...HEAD`);
+    const { degisiklikler, hash } = bekleyenSurum;
 
-    return data.commits.map((c: any) => ({
-        // github api only sends the long sha
-        hash: c.sha.slice(0, 7),
-        author: c.author?.login ?? c.commit?.author?.name ?? "Unknown Author",
-        message: c.commit.message.split("\n")[0]
-    }));
+    return Array.isArray(degisiklikler) && degisiklikler.length
+        ? degisiklikler
+        : [{ hash, author: "Türkcord", message: "Yeni sürüm" }];
 }
 
 async function fetchUpdate() {
-    const data = await githubGet("/releases/latest");
+    const surum = await surumuAl();
 
-    const hash = data.name.slice(data.name.lastIndexOf(" ") + 1);
-    if (hash === gitHash)
+    if (surum.hash === gitHash) {
+        bekleyenSurum = null;
         return false;
+    }
 
-    data.assets.forEach(({ name, browser_download_url }) => {
-        if (VENCORD_FILES.some(s => name.startsWith(s))) {
-            PendingUpdates.push([name, browser_download_url]);
-        }
-    });
-
+    bekleyenSurum = surum;
     return true;
 }
 
 async function applyUpdate() {
-    const fileContents = await Promise.all(PendingUpdates.map(async ([name, url]) => {
-        const contents = await fetchBuffer(url);
-        return [join(__dirname, name), contents] as const;
+    const surum = bekleyenSurum;
+    if (!surum) return false;
+
+    // Önce hepsini indir ve doğrula; biri bile bozuksa hiçbir dosyaya dokunma
+    const indirilenler = await Promise.all(VENCORD_FILES.map(async ad => {
+        const beklenenOzet = surum.dosyalar[ad];
+        if (!beklenenOzet) throw new Error(`surum.json içinde ${ad} yok`);
+
+        const icerik = await fetchBuffer(`${HAM_KOK}/${ad}?v=${surum.hash}`);
+        const ozet = createHash("sha256").update(icerik).digest("hex");
+        if (ozet !== beklenenOzet) throw new Error(`${ad} doğrulanamadı (özet uyuşmuyor)`);
+
+        return [ad, icerik] as const;
     }));
 
-    await Promise.all(fileContents.map(async ([filename, contents]) =>
-        writeFile(filename, contents))
-    );
+    await Promise.all(indirilenler.map(async ([ad, icerik]) => {
+        const hedef = join(__dirname, ad);
+        const gecici = hedef + ".yeni";
+        await writeFile(gecici, icerik);
+        await rename(gecici, hedef);
+    }));
 
-    PendingUpdates = [];
+    bekleyenSurum = null;
     return true;
 }
 

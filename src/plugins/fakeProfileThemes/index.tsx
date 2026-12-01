@@ -75,11 +75,11 @@ function decode(bio: string): Array<number> | null {
 
 const settings = definePluginSettings({
     nitroFirst: {
-        description: "Default color source if both are present",
+        description: "İkisi de mevcutsa varsayılan renk kaynağı",
         type: OptionType.SELECT,
         options: [
-            { label: "Nitro colors", value: true, default: true },
-            { label: "Fake colors", value: false },
+            { label: "Nitro renkleri", value: true, default: true },
+            { label: "Sahte renkler", value: false },
         ]
     }
 });
@@ -116,22 +116,22 @@ function SettingsAboutComponent() {
 
     return (
         <section>
-            <Heading className={Margins.bottom8}>Usage</Heading>
+            <Heading className={Margins.bottom8}>Kullanım</Heading>
             <Paragraph>
-                After enabling this plugin, you will see custom colors in
-                the profiles of other people using compatible plugins.{" "}
+                Bu eklentiyi etkinleştirdikten sonra, uyumlu eklentileri kullanan
+                diğer kişilerin profillerinde özel renkleri görürsün.{" "}
             </Paragraph>
             <Text size="sm" className={Margins.top8}>
-                <strong>To set your own profile theme colors:</strong>
+                <strong>Kendi profil teması renklerini ayarlamak için:</strong>
                 <ul>
-                    <li>&mdash; use the color pickers below to choose your colors</li>
-                    <li>&mdash; click the "Copy 3y3" button</li>
-                    <li>&mdash; paste the invisible text anywhere in your bio</li>
+                    <li>&mdash; aşağıdaki renk seçicilerle renklerini seç</li>
+                    <li>&mdash; "3y3'ü Kopyala" butonuna tıkla</li>
+                    <li>&mdash; görünmez metni biyografinde herhangi bir yere yapıştır</li>
                 </ul>
                 <Divider
                     className={classes(Margins.top8, Margins.bottom8)}
                 />
-                <Heading className={Margins.bottom8}>Color pickers</Heading>
+                <Heading className={Margins.bottom8}>Renk seçiciler</Heading>
                 <Flex gap="1em">
                     <ColorPicker
                         color={color1}
@@ -140,7 +140,7 @@ function SettingsAboutComponent() {
                                 size="xs"
                                 style={{ marginTop: "4px" }}
                             >
-                                Primary
+                                Ana Renk
                             </Paragraph>
                         }
                         onChange={(color: number) => {
@@ -154,7 +154,7 @@ function SettingsAboutComponent() {
                                 size="xs"
                                 style={{ marginTop: "4px" }}
                             >
-                                Accent
+                                Vurgu Rengi
                             </Paragraph>
                         }
                         onChange={(color: number) => {
@@ -169,13 +169,13 @@ function SettingsAboutComponent() {
                         variant="secondary"
                         style={{ marginBottom: "auto" }}
                     >
-                        Copy 3y3
+                        3y3'ü Kopyala
                     </Button>
                 </Flex>
                 <Divider
                     className={classes(Margins.top8, Margins.bottom8)}
                 />
-                <Heading className={Margins.bottom8}>Preview</Heading>
+                <Heading className={Margins.bottom8}>Önizleme</Heading>
                 <div className="vc-fpt-preview">
                     <ProfileModal
                         user={UserStore.getCurrentUser()}
@@ -194,7 +194,7 @@ function SettingsAboutComponent() {
 
 export default definePlugin({
     name: "FakeProfileThemes",
-    description: "Allows profile theming by hiding the colors in your bio thanks to invisible 3y3 encoding",
+    description: "Görünmez 3y3 kodlaması sayesinde renkleri biyografine gizleyerek profil teması kullanmanı sağlar",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.Alyxia, Devs.Remty],
     settings,

@@ -61,14 +61,14 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
         { type: "separator" },
         {
             id: "vencord",
-            label: "Vencord",
+            label: "Türkcord",
             submenu: [
                 {
-                    label: "About Vencord",
+                    label: "Türkcord Hakkında",
                     click: () => openAboutWindow()
                 },
                 {
-                    label: "Update Vencord",
+                    label: "Türkcord'u Güncelle",
                     visible: !IS_UPDATER_DISABLED,
                     async click(_item, window) {
                         if (isUpdating) return;
@@ -77,19 +77,19 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
                         try {
                             const updateAvailable = await updater.fetchUpdate();
                             if (!updateAvailable) {
-                                return notify(window, "No Update Available", "You are already using the latest version of Vencord.");
+                                return notify(window, "Güncelleme Yok", "Zaten Türkcord'un en son sürümünü kullanıyorsun.");
                             }
 
                             const result = await updater.applyUpdate();
                             if (!result) {
-                                return notify(window, "Update Failed", "Failed to apply the update for Vencord.");
+                                return notify(window, "Güncelleme Başarısız", "Türkcord güncellemesi uygulanamadı.");
                             }
 
-                            await notify(window, "Update Successful", "Now relaunching Vencord to apply the update.");
+                            await notify(window, "Güncelleme Başarılı", "Güncellemeyi uygulamak için Türkcord şimdi yeniden başlatılıyor.");
                             app.relaunch();
                             app.exit();
                         } catch (e) {
-                            notify(window, "Update Error", `An error occurred while updating Vencord.\n\n${String(e)}`);
+                            notify(window, "Güncelleme Hatası", `Türkcord güncellenirken bir hata oluştu.\n\n${String(e)}`);
                         } finally {
                             isUpdating = false;
                         }
@@ -97,11 +97,11 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
                 },
                 { type: "separator" },
                 {
-                    label: "Open Settings Folder",
+                    label: "Ayarlar Klasörünü Aç",
                     click: () => shell.openPath(SETTINGS_DIR)
                 },
                 {
-                    label: "Open Themes Folder",
+                    label: "Temalar Klasörünü Aç",
                     click: () => shell.openPath(THEMES_DIR)
                 }
             ]

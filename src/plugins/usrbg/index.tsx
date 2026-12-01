@@ -32,15 +32,15 @@ interface UsrbgApiReturn {
 
 const settings = definePluginSettings({
     nitroFirst: {
-        description: "Banner to use if both Nitro and USRBG banners are present",
+        description: "Hem Nitro hem de USRBG afişi varsa kullanılacak afiş",
         type: OptionType.SELECT,
         options: [
-            { label: "Nitro banner", value: true, default: true },
-            { label: "USRBG banner", value: false },
+            { label: "Nitro afişi", value: true, default: true },
+            { label: "USRBG afişi", value: false },
         ]
     },
     voiceBackground: {
-        description: "Use USRBG banners as voice chat backgrounds",
+        description: "USRBG afişlerini sesli sohbet arka planı olarak kullan",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
@@ -49,7 +49,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "USRBG",
-    description: "Displays user banners from USRBG, allowing anyone to get a banner without Nitro",
+    description: "USRBG'deki kullanıcı afişlerini gösterir; böylece herkes Nitro olmadan afiş sahibi olabilir",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.AutumnVN, Devs.katlyn, Devs.pylix, Devs.TheKodeToad],
     settings,
@@ -88,7 +88,7 @@ export default definePlugin({
     settingsAboutComponent: () => {
         return (
             <LinkButton href="https://github.com/AutumnVN/usrbg#how-to-request-your-own-usrbg-banner" variant="primary">
-                Get your own USRBG banner
+                Kendi USRBG afişini al
             </LinkButton>
         );
     },

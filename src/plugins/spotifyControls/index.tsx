@@ -27,19 +27,19 @@ import { Player } from "./PlayerComponent";
 
 export const settings = definePluginSettings({
     hoverControls: {
-        description: "Show controls on hover",
+        description: "Kontrolleri yalnızca üzerine gelindiğinde göster",
         type: OptionType.BOOLEAN,
         default: false,
         onChange: v => toggleHoverControls(v)
     },
     useSpotifyUris: {
         type: OptionType.BOOLEAN,
-        description: "Open Spotify URIs instead of Spotify URLs. Will only work if you have Spotify installed and might not work on all platforms",
+        description: "Spotify URL'leri yerine Spotify URI'lerini aç. Yalnızca Spotify yüklüyse çalışır ve her platformda çalışmayabilir",
         default: false
     },
     previousButtonRestartsTrack: {
         type: OptionType.BOOLEAN,
-        description: "Restart currently playing track when pressing the previous button if playtime is >3s",
+        description: "Çalma süresi 3 saniyeyi geçtiyse önceki butonuna basıldığında çalan parçayı baştan başlat",
         default: true
     }
 });
@@ -50,7 +50,7 @@ function toggleHoverControls(value: boolean) {
 
 export default definePlugin({
     name: "SpotifyControls",
-    description: "Adds a Spotify player above the account panel",
+    description: "Hesap panelinin üstüne bir Spotify oynatıcı ekler",
     tags: ["Media", "Activity"],
     authors: [Devs.Ven, Devs.afn, Devs.KraXen72, Devs.Av32000, Devs.nin0dev],
     settings,
@@ -102,8 +102,8 @@ export default definePlugin({
                 <ErrorBoundary
                     fallback={() => (
                         <div className="vc-spotify-fallback">
-                            <p>Failed to render Spotify Modal :(</p>
-                            <p >Check the console for errors</p>
+                            <p>Spotify penceresi görüntülenemedi :(</p>
+                            <p >Hatalar için konsolu kontrol et</p>
                         </div>
                     )}
                 >
